@@ -40,21 +40,26 @@ public class PDentista extends javax.swing.JPanel {
         lblCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         lblID.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         jLabel3.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));
-//        btnIngresar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        btnActualizar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        btnEliminar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        btnLimpiarCampos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        txtNombres.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        txtApellidos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        txtDUI.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        txtCorreo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-//        cmbCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnIngresar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnActualizar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnEliminar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnLimpiarCampos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtNombres.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtApellidos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtDUI.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtCorreo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
     }
     
     void textPrompt(){
         TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
+        TextPrompt ph3 = new TextPrompt("Nombres", txtNombres);
+        TextPrompt ph4 = new TextPrompt("Apellidos", txtApellidos);
+        TextPrompt ph5 = new TextPrompt("Teléfono", txtTelefono);
+        TextPrompt ph6 = new TextPrompt("Correo", txtCorreo);
+        TextPrompt ph7 = new TextPrompt("DUI", txtDUI);
     }
 
     /**
@@ -102,7 +107,18 @@ public class PDentista extends javax.swing.JPanel {
         jLabel3 = new javax.swing.JLabel();
         panelRedondeado9 = new OtrasClases.PanelRedondeado();
         jPanel13 = new javax.swing.JPanel();
+        txtNombres = new OtrasClases.JtextFieldPersonalizado();
+        txtApellidos = new OtrasClases.JtextFieldPersonalizado();
+        txtTelefono = new OtrasClases.JtextFieldPersonalizado();
+        cmbGenero = new OtrasClases.Combobox();
+        txtCorreo = new OtrasClases.JtextFieldPersonalizado();
+        cmbCargo = new OtrasClases.Combobox();
+        txtDUI = new OtrasClases.JtextFieldPersonalizado();
         panelRedondeado10 = new OtrasClases.PanelRedondeado();
+        btnIngresar = new OtrasClases.BotonPersonalizado();
+        btnActualizar = new OtrasClases.BotonPersonalizado();
+        btnEliminar = new OtrasClases.BotonPersonalizado();
+        btnLimpiarCampos = new OtrasClases.BotonPersonalizado();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -326,34 +342,102 @@ public class PDentista extends javax.swing.JPanel {
 
         jPanel13.setBackground(new java.awt.Color(224, 244, 243));
         jPanel13.setPreferredSize(new java.awt.Dimension(485, 300));
+        jPanel13.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 20));
 
-        javax.swing.GroupLayout jPanel13Layout = new javax.swing.GroupLayout(jPanel13);
-        jPanel13.setLayout(jPanel13Layout);
-        jPanel13Layout.setHorizontalGroup(
-            jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 485, Short.MAX_VALUE)
-        );
-        jPanel13Layout.setVerticalGroup(
-            jPanel13Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        txtNombres.setBackground(new java.awt.Color(200, 240, 239));
+        txtNombres.setForeground(new java.awt.Color(47, 186, 181));
+        txtNombres.setOpaque(true);
+        txtNombres.setPreferredSize(new java.awt.Dimension(425, 38));
+        jPanel13.add(txtNombres);
+
+        txtApellidos.setBackground(new java.awt.Color(200, 240, 239));
+        txtApellidos.setForeground(new java.awt.Color(47, 186, 181));
+        txtApellidos.setOpaque(true);
+        txtApellidos.setPreferredSize(new java.awt.Dimension(425, 38));
+        jPanel13.add(txtApellidos);
+
+        txtTelefono.setBackground(new java.awt.Color(200, 240, 239));
+        txtTelefono.setForeground(new java.awt.Color(47, 186, 181));
+        txtTelefono.setOpaque(true);
+        txtTelefono.setPreferredSize(new java.awt.Dimension(213, 38));
+        jPanel13.add(txtTelefono);
+
+        cmbGenero.setBackground(new java.awt.Color(200, 240, 239));
+        cmbGenero.setLabeText("");
+        cmbGenero.setPreferredSize(new java.awt.Dimension(200, 35));
+        jPanel13.add(cmbGenero);
+
+        txtCorreo.setBackground(new java.awt.Color(200, 240, 239));
+        txtCorreo.setForeground(new java.awt.Color(47, 186, 181));
+        txtCorreo.setOpaque(true);
+        txtCorreo.setPreferredSize(new java.awt.Dimension(425, 38));
+        jPanel13.add(txtCorreo);
+
+        cmbCargo.setBackground(new java.awt.Color(200, 240, 239));
+        cmbCargo.setLabeText("");
+        cmbCargo.setPreferredSize(new java.awt.Dimension(200, 35));
+        jPanel13.add(cmbCargo);
+
+        txtDUI.setBackground(new java.awt.Color(200, 240, 239));
+        txtDUI.setForeground(new java.awt.Color(47, 186, 181));
+        txtDUI.setOpaque(true);
+        txtDUI.setPreferredSize(new java.awt.Dimension(213, 38));
+        jPanel13.add(txtDUI);
 
         panelRedondeado9.add(jPanel13, java.awt.BorderLayout.PAGE_START);
 
         panelRedondeado10.setBackground(new java.awt.Color(224, 244, 243));
         panelRedondeado10.setRoundBottomLeft(50);
         panelRedondeado10.setRoundBottomRight(50);
+        panelRedondeado10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 15, 15));
 
-        javax.swing.GroupLayout panelRedondeado10Layout = new javax.swing.GroupLayout(panelRedondeado10);
-        panelRedondeado10.setLayout(panelRedondeado10Layout);
-        panelRedondeado10Layout.setHorizontalGroup(
-            panelRedondeado10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 485, Short.MAX_VALUE)
-        );
-        panelRedondeado10Layout.setVerticalGroup(
-            panelRedondeado10Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 114, Short.MAX_VALUE)
-        );
+        btnIngresar.setBackground(new java.awt.Color(136, 201, 199));
+        btnIngresar.setBorder(null);
+        btnIngresar.setForeground(new java.awt.Color(255, 255, 255));
+        btnIngresar.setText("Ingresar");
+        btnIngresar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnIngresar.setColor(new java.awt.Color(136, 201, 199));
+        btnIngresar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnIngresar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnIngresar.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnIngresar.setRadius(15);
+        panelRedondeado10.add(btnIngresar);
+
+        btnActualizar.setBackground(new java.awt.Color(136, 201, 199));
+        btnActualizar.setBorder(null);
+        btnActualizar.setForeground(new java.awt.Color(255, 255, 255));
+        btnActualizar.setText("Actualizar");
+        btnActualizar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnActualizar.setColor(new java.awt.Color(136, 201, 199));
+        btnActualizar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnActualizar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnActualizar.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnActualizar.setRadius(15);
+        panelRedondeado10.add(btnActualizar);
+
+        btnEliminar.setBackground(new java.awt.Color(136, 201, 199));
+        btnEliminar.setBorder(null);
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminar.setText("Eliminar");
+        btnEliminar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnEliminar.setColor(new java.awt.Color(136, 201, 199));
+        btnEliminar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnEliminar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnEliminar.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnEliminar.setRadius(15);
+        panelRedondeado10.add(btnEliminar);
+
+        btnLimpiarCampos.setBackground(new java.awt.Color(136, 201, 199));
+        btnLimpiarCampos.setBorder(null);
+        btnLimpiarCampos.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpiarCampos.setText("Limpiar campos");
+        btnLimpiarCampos.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnLimpiarCampos.setColor(new java.awt.Color(136, 201, 199));
+        btnLimpiarCampos.setColorClick(new java.awt.Color(47, 186, 181));
+        btnLimpiarCampos.setColorOver(new java.awt.Color(47, 186, 181));
+        btnLimpiarCampos.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnLimpiarCampos.setRadius(15);
+        panelRedondeado10.add(btnLimpiarCampos);
 
         panelRedondeado9.add(panelRedondeado10, java.awt.BorderLayout.CENTER);
 
@@ -379,6 +463,12 @@ public class PDentista extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private OtrasClases.BotonPersonalizado btnActualizar;
+    private OtrasClases.BotonPersonalizado btnEliminar;
+    private OtrasClases.BotonPersonalizado btnIngresar;
+    private OtrasClases.BotonPersonalizado btnLimpiarCampos;
+    private OtrasClases.Combobox cmbCargo;
+    private OtrasClases.Combobox cmbGenero;
     private OtrasClases.ImagenUsuario fotoDentista;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
@@ -415,6 +505,11 @@ public class PDentista extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado7;
     private OtrasClases.PanelRedondeado panelRedondeado8;
     private OtrasClases.PanelRedondeado panelRedondeado9;
+    private OtrasClases.JtextFieldPersonalizado txtApellidos;
     private OtrasClases.JtextFieldPersonalizado txtBuscar;
+    private OtrasClases.JtextFieldPersonalizado txtCorreo;
+    private OtrasClases.JtextFieldPersonalizado txtDUI;
+    private OtrasClases.JtextFieldPersonalizado txtNombres;
+    private OtrasClases.JtextFieldPersonalizado txtTelefono;
     // End of variables declaration//GEN-END:variables
 }
