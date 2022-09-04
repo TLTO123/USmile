@@ -51,6 +51,7 @@ public class PDentista extends javax.swing.JPanel {
         txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnBuscarFoto.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));        
     }
     
     void textPrompt(){
@@ -88,6 +89,7 @@ public class PDentista extends javax.swing.JPanel {
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
         fotoDentista = new OtrasClases.ImagenUsuario();
+        btnBuscarFoto = new OtrasClases.BotonPersonalizado();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
         jPanel11 = new javax.swing.JPanel();
         lblNombreDentista = new javax.swing.JLabel();
@@ -218,15 +220,27 @@ public class PDentista extends javax.swing.JPanel {
         panelRedondeado1.setLayout(new java.awt.BorderLayout());
 
         panelRedondeado3.setBackground(new java.awt.Color(224, 244, 243));
-        panelRedondeado3.setPreferredSize(new java.awt.Dimension(400, 180));
+        panelRedondeado3.setPreferredSize(new java.awt.Dimension(400, 200));
         panelRedondeado3.setRoundTopLeft(50);
         panelRedondeado3.setRoundTopRight(50);
-        panelRedondeado3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 25));
+        panelRedondeado3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 70, 10));
 
         fotoDentista.setGradientColor1(new java.awt.Color(47, 186, 181));
         fotoDentista.setGradientColor2(new java.awt.Color(200, 240, 239));
         fotoDentista.setPreferredSize(new java.awt.Dimension(140, 140));
         panelRedondeado3.add(fotoDentista);
+
+        btnBuscarFoto.setBackground(new java.awt.Color(136, 201, 199));
+        btnBuscarFoto.setBorder(null);
+        btnBuscarFoto.setForeground(new java.awt.Color(255, 255, 255));
+        btnBuscarFoto.setText("Buscar foto");
+        btnBuscarFoto.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnBuscarFoto.setColor(new java.awt.Color(136, 201, 199));
+        btnBuscarFoto.setColorClick(new java.awt.Color(47, 186, 181));
+        btnBuscarFoto.setColorOver(new java.awt.Color(47, 186, 181));
+        btnBuscarFoto.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnBuscarFoto.setRadius(15);
+        panelRedondeado3.add(btnBuscarFoto);
 
         panelRedondeado1.add(panelRedondeado3, java.awt.BorderLayout.PAGE_START);
 
@@ -236,7 +250,8 @@ public class PDentista extends javax.swing.JPanel {
         panelRedondeado4.setLayout(new java.awt.BorderLayout());
 
         jPanel11.setBackground(new java.awt.Color(224, 244, 243));
-        jPanel11.setPreferredSize(new java.awt.Dimension(113, 35));
+        jPanel11.setPreferredSize(new java.awt.Dimension(113, 40));
+        jPanel11.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 15));
 
         lblNombreDentista.setForeground(new java.awt.Color(0, 0, 0));
         lblNombreDentista.setText("Nombre del dentista");
@@ -464,6 +479,7 @@ public class PDentista extends javax.swing.JPanel {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private OtrasClases.BotonPersonalizado btnActualizar;
+    private OtrasClases.BotonPersonalizado btnBuscarFoto;
     private OtrasClases.BotonPersonalizado btnEliminar;
     private OtrasClases.BotonPersonalizado btnIngresar;
     private OtrasClases.BotonPersonalizado btnLimpiarCampos;

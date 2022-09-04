@@ -60,6 +60,7 @@ public class PEmpleados extends javax.swing.JPanel {
         txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnBuscarFoto.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
     }
 
     /**
@@ -89,6 +90,7 @@ public class PEmpleados extends javax.swing.JPanel {
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
         fotoEmpleado = new OtrasClases.ImagenUsuario();
+        btnBuscarFoto = new OtrasClases.BotonPersonalizado();
         panelRedondeado5 = new OtrasClases.PanelRedondeado();
         lblNombreEmp = new javax.swing.JLabel();
         panelRedondeado6 = new OtrasClases.PanelRedondeado();
@@ -222,26 +224,40 @@ public class PEmpleados extends javax.swing.JPanel {
         panelRedondeado2.setLayout(new java.awt.BorderLayout());
 
         panelRedondeado3.setBackground(new java.awt.Color(200, 240, 239));
-        panelRedondeado3.setPreferredSize(new java.awt.Dimension(400, 215));
+        panelRedondeado3.setPreferredSize(new java.awt.Dimension(400, 235));
         panelRedondeado3.setRoundTopLeft(50);
         panelRedondeado3.setRoundTopRight(50);
         panelRedondeado3.setLayout(new java.awt.BorderLayout());
 
         panelRedondeado4.setBackground(new java.awt.Color(224, 244, 243));
-        panelRedondeado4.setPreferredSize(new java.awt.Dimension(400, 180));
+        panelRedondeado4.setPreferredSize(new java.awt.Dimension(400, 200));
         panelRedondeado4.setRoundTopLeft(50);
         panelRedondeado4.setRoundTopRight(50);
-        panelRedondeado4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 25));
+        panelRedondeado4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 70, 10));
 
         fotoEmpleado.setGradientColor1(new java.awt.Color(47, 186, 181));
         fotoEmpleado.setGradientColor2(new java.awt.Color(200, 240, 239));
         fotoEmpleado.setPreferredSize(new java.awt.Dimension(140, 140));
         panelRedondeado4.add(fotoEmpleado);
 
+        btnBuscarFoto.setBackground(new java.awt.Color(136, 201, 199));
+        btnBuscarFoto.setBorder(null);
+        btnBuscarFoto.setForeground(new java.awt.Color(255, 255, 255));
+        btnBuscarFoto.setText("Buscar foto");
+        btnBuscarFoto.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnBuscarFoto.setColor(new java.awt.Color(136, 201, 199));
+        btnBuscarFoto.setColorClick(new java.awt.Color(47, 186, 181));
+        btnBuscarFoto.setColorOver(new java.awt.Color(47, 186, 181));
+        btnBuscarFoto.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnBuscarFoto.setRadius(15);
+        panelRedondeado4.add(btnBuscarFoto);
+
         panelRedondeado3.add(panelRedondeado4, java.awt.BorderLayout.PAGE_START);
 
         panelRedondeado5.setBackground(new java.awt.Color(224, 244, 243));
         panelRedondeado5.setMinimumSize(new java.awt.Dimension(0, 0));
+        panelRedondeado5.setPreferredSize(new java.awt.Dimension(113, 40));
+        panelRedondeado5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 15));
 
         lblNombreEmp.setForeground(new java.awt.Color(0, 0, 0));
         lblNombreEmp.setText("Nombre del empleado");
@@ -465,6 +481,7 @@ public class PEmpleados extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel ListaEmp;
     private OtrasClases.BotonPersonalizado btnActualizar;
+    private OtrasClases.BotonPersonalizado btnBuscarFoto;
     private OtrasClases.BotonPersonalizado btnEliminar;
     private OtrasClases.BotonPersonalizado btnIngresar;
     private OtrasClases.BotonPersonalizado btnLimpiarCampos;
