@@ -154,7 +154,6 @@ public class PDentista extends javax.swing.JPanel {
 
         txtBuscar.setBackground(new java.awt.Color(200, 240, 239));
         txtBuscar.setForeground(new java.awt.Color(47, 186, 181));
-        txtBuscar.setOpaque(true);
         txtBuscar.setPreferredSize(new java.awt.Dimension(900, 36));
         jPanel4.add(txtBuscar);
 
@@ -361,19 +360,16 @@ public class PDentista extends javax.swing.JPanel {
 
         txtNombres.setBackground(new java.awt.Color(200, 240, 239));
         txtNombres.setForeground(new java.awt.Color(47, 186, 181));
-        txtNombres.setOpaque(true);
         txtNombres.setPreferredSize(new java.awt.Dimension(425, 38));
         jPanel13.add(txtNombres);
 
         txtApellidos.setBackground(new java.awt.Color(200, 240, 239));
         txtApellidos.setForeground(new java.awt.Color(47, 186, 181));
-        txtApellidos.setOpaque(true);
         txtApellidos.setPreferredSize(new java.awt.Dimension(425, 38));
         jPanel13.add(txtApellidos);
 
         txtTelefono.setBackground(new java.awt.Color(200, 240, 239));
         txtTelefono.setForeground(new java.awt.Color(47, 186, 181));
-        txtTelefono.setOpaque(true);
         txtTelefono.setPreferredSize(new java.awt.Dimension(213, 38));
         jPanel13.add(txtTelefono);
 
@@ -384,7 +380,6 @@ public class PDentista extends javax.swing.JPanel {
 
         txtCorreo.setBackground(new java.awt.Color(200, 240, 239));
         txtCorreo.setForeground(new java.awt.Color(47, 186, 181));
-        txtCorreo.setOpaque(true);
         txtCorreo.setPreferredSize(new java.awt.Dimension(425, 38));
         jPanel13.add(txtCorreo);
 
@@ -395,7 +390,6 @@ public class PDentista extends javax.swing.JPanel {
 
         txtDUI.setBackground(new java.awt.Color(200, 240, 239));
         txtDUI.setForeground(new java.awt.Color(47, 186, 181));
-        txtDUI.setOpaque(true);
         txtDUI.setPreferredSize(new java.awt.Dimension(213, 38));
         jPanel13.add(txtDUI);
 

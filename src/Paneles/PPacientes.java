@@ -42,12 +42,29 @@ public class PPacientes extends javax.swing.JPanel {
         lblNacimiento.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         lblID.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         jLabel3.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));
-
+        btnIngresar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnActualizar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnEliminar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnLimpiarCampos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtNombres.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtApellidos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtDUI.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtCorreo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtDireccion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        dcNacimiento.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
     }
     
     void textPrompt(){
       TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
-
+      TextPrompt ph3 = new TextPrompt("Nombres", txtNombres);
+      TextPrompt ph4 = new TextPrompt("Apellidos", txtApellidos);
+      TextPrompt ph5 = new TextPrompt("Teléfono", txtTelefono);
+      TextPrompt ph6 = new TextPrompt("Correo", txtCorreo);
+      TextPrompt ph7 = new TextPrompt("DUI", txtDUI);
+      TextPrompt ph8 = new TextPrompt("Dirección", txtDireccion);
+      
     }
 
     /**
@@ -94,16 +111,20 @@ public class PPacientes extends javax.swing.JPanel {
         jLabel3 = new javax.swing.JLabel();
         panelRedondeado8 = new OtrasClases.PanelRedondeado();
         jPanel10 = new javax.swing.JPanel();
-        jtextFieldPersonalizado1 = new OtrasClases.JtextFieldPersonalizado();
-        jtextFieldPersonalizado2 = new OtrasClases.JtextFieldPersonalizado();
-        jtextFieldPersonalizado3 = new OtrasClases.JtextFieldPersonalizado();
-        combobox1 = new OtrasClases.Combobox();
-        jtextFieldPersonalizado4 = new OtrasClases.JtextFieldPersonalizado();
-        rSDateChooser1 = new rojeru_san.componentes.RSDateChooser();
-        jtextFieldPersonalizado5 = new OtrasClases.JtextFieldPersonalizado();
-        jtextFieldPersonalizado6 = new OtrasClases.JtextFieldPersonalizado();
-        combobox2 = new OtrasClases.Combobox();
+        txtNombres = new OtrasClases.JtextFieldPersonalizado();
+        txtApellidos = new OtrasClases.JtextFieldPersonalizado();
+        txtTelefono = new OtrasClases.JtextFieldPersonalizado();
+        cmbGenero = new OtrasClases.Combobox();
+        txtCorreo = new OtrasClases.JtextFieldPersonalizado();
+        dcNacimiento = new rojeru_san.componentes.RSDateChooser();
+        txtDUI = new OtrasClases.JtextFieldPersonalizado();
+        txtDireccion = new OtrasClases.JtextFieldPersonalizado();
+        cmbEstadoCivil = new OtrasClases.Combobox();
         panelRedondeado9 = new OtrasClases.PanelRedondeado();
+        btnIngresar = new OtrasClases.BotonPersonalizado();
+        btnActualizar = new OtrasClases.BotonPersonalizado();
+        btnEliminar = new OtrasClases.BotonPersonalizado();
+        btnLimpiarCampos = new OtrasClases.BotonPersonalizado();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -122,7 +143,6 @@ public class PPacientes extends javax.swing.JPanel {
 
         txtBuscar.setBackground(new java.awt.Color(200, 240, 239));
         txtBuscar.setForeground(new java.awt.Color(47, 186, 181));
-        txtBuscar.setOpaque(true);
         txtBuscar.setPreferredSize(new java.awt.Dimension(900, 35));
         jPanel2.add(txtBuscar);
 
@@ -312,8 +332,7 @@ public class PPacientes extends javax.swing.JPanel {
         panelRedondeado7.setLayout(new java.awt.BorderLayout());
 
         jPanel9.setBackground(new java.awt.Color(224, 244, 243));
-        jPanel9.setPreferredSize(new java.awt.Dimension(485, 46));
-        jPanel9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 15));
+        jPanel9.setPreferredSize(new java.awt.Dimension(485, 25));
 
         jLabel3.setForeground(new java.awt.Color(0, 0, 0));
         jLabel3.setText("Información personal");
@@ -328,46 +347,55 @@ public class PPacientes extends javax.swing.JPanel {
 
         jPanel10.setBackground(new java.awt.Color(224, 244, 243));
         jPanel10.setPreferredSize(new java.awt.Dimension(485, 405));
-        jPanel10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 20));
+        jPanel10.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 18));
 
-        jtextFieldPersonalizado1.setText("jtextFieldPersonalizado1");
-        jtextFieldPersonalizado1.setOpaque(true);
-        jtextFieldPersonalizado1.setPreferredSize(new java.awt.Dimension(425, 38));
-        jPanel10.add(jtextFieldPersonalizado1);
+        txtNombres.setBackground(new java.awt.Color(200, 240, 239));
+        txtNombres.setForeground(new java.awt.Color(47, 186, 181));
+        txtNombres.setPreferredSize(new java.awt.Dimension(425, 38));
+        jPanel10.add(txtNombres);
 
-        jtextFieldPersonalizado2.setText("jtextFieldPersonalizado2");
-        jtextFieldPersonalizado2.setOpaque(true);
-        jtextFieldPersonalizado2.setPreferredSize(new java.awt.Dimension(425, 38));
-        jPanel10.add(jtextFieldPersonalizado2);
+        txtApellidos.setBackground(new java.awt.Color(200, 240, 239));
+        txtApellidos.setForeground(new java.awt.Color(47, 186, 181));
+        txtApellidos.setPreferredSize(new java.awt.Dimension(425, 38));
+        jPanel10.add(txtApellidos);
 
-        jtextFieldPersonalizado3.setText("jtextFieldPersonalizado3");
-        jtextFieldPersonalizado3.setOpaque(true);
-        jtextFieldPersonalizado3.setPreferredSize(new java.awt.Dimension(213, 38));
-        jPanel10.add(jtextFieldPersonalizado3);
+        txtTelefono.setBackground(new java.awt.Color(200, 240, 239));
+        txtTelefono.setForeground(new java.awt.Color(47, 186, 181));
+        txtTelefono.setPreferredSize(new java.awt.Dimension(213, 38));
+        jPanel10.add(txtTelefono);
 
-        combobox1.setPreferredSize(new java.awt.Dimension(200, 35));
-        jPanel10.add(combobox1);
+        cmbGenero.setBackground(new java.awt.Color(200, 240, 239));
+        cmbGenero.setLabeText("");
+        cmbGenero.setPreferredSize(new java.awt.Dimension(200, 35));
+        jPanel10.add(cmbGenero);
 
-        jtextFieldPersonalizado4.setText("jtextFieldPersonalizado4");
-        jtextFieldPersonalizado4.setPreferredSize(new java.awt.Dimension(425, 38));
-        jPanel10.add(jtextFieldPersonalizado4);
+        txtCorreo.setBackground(new java.awt.Color(200, 240, 239));
+        txtCorreo.setForeground(new java.awt.Color(47, 186, 181));
+        txtCorreo.setPreferredSize(new java.awt.Dimension(425, 38));
+        jPanel10.add(txtCorreo);
 
-        rSDateChooser1.setColorBackground(new java.awt.Color(136, 201, 199));
-        rSDateChooser1.setColorForeground(new java.awt.Color(47, 186, 181));
-        rSDateChooser1.setPreferredSize(new java.awt.Dimension(213, 38));
-        jPanel10.add(rSDateChooser1);
+        dcNacimiento.setForeground(new java.awt.Color(47, 186, 181));
+        dcNacimiento.setColorBackground(new java.awt.Color(136, 201, 199));
+        dcNacimiento.setColorForeground(new java.awt.Color(47, 186, 181));
+        dcNacimiento.setPlaceholder("Fecha de nacimiento");
+        dcNacimiento.setPreferredSize(new java.awt.Dimension(213, 38));
+        jPanel10.add(dcNacimiento);
 
-        jtextFieldPersonalizado5.setText("jtextFieldPersonalizado5");
-        jtextFieldPersonalizado5.setPreferredSize(new java.awt.Dimension(200, 38));
-        jPanel10.add(jtextFieldPersonalizado5);
+        txtDUI.setBackground(new java.awt.Color(200, 240, 239));
+        txtDUI.setForeground(new java.awt.Color(47, 186, 181));
+        txtDUI.setPreferredSize(new java.awt.Dimension(200, 38));
+        jPanel10.add(txtDUI);
 
-        jtextFieldPersonalizado6.setText("jtextFieldPersonalizado6");
-        jtextFieldPersonalizado6.setPreferredSize(new java.awt.Dimension(425, 38));
-        jPanel10.add(jtextFieldPersonalizado6);
+        txtDireccion.setBackground(new java.awt.Color(200, 240, 239));
+        txtDireccion.setForeground(new java.awt.Color(47, 186, 181));
+        txtDireccion.setPreferredSize(new java.awt.Dimension(425, 38));
+        jPanel10.add(txtDireccion);
 
-        combobox2.setName(""); // NOI18N
-        combobox2.setPreferredSize(new java.awt.Dimension(425, 35));
-        jPanel10.add(combobox2);
+        cmbEstadoCivil.setBackground(new java.awt.Color(200, 240, 239));
+        cmbEstadoCivil.setLabeText("");
+        cmbEstadoCivil.setName(""); // NOI18N
+        cmbEstadoCivil.setPreferredSize(new java.awt.Dimension(425, 35));
+        jPanel10.add(cmbEstadoCivil);
 
         panelRedondeado8.add(jPanel10, java.awt.BorderLayout.PAGE_START);
 
@@ -376,17 +404,55 @@ public class PPacientes extends javax.swing.JPanel {
         panelRedondeado9.setPreferredSize(new java.awt.Dimension(675, 65));
         panelRedondeado9.setRoundBottomLeft(50);
         panelRedondeado9.setRoundBottomRight(50);
+        panelRedondeado9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 15, 10));
 
-        javax.swing.GroupLayout panelRedondeado9Layout = new javax.swing.GroupLayout(panelRedondeado9);
-        panelRedondeado9.setLayout(panelRedondeado9Layout);
-        panelRedondeado9Layout.setHorizontalGroup(
-            panelRedondeado9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 485, Short.MAX_VALUE)
-        );
-        panelRedondeado9Layout.setVerticalGroup(
-            panelRedondeado9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 99, Short.MAX_VALUE)
-        );
+        btnIngresar.setBackground(new java.awt.Color(136, 201, 199));
+        btnIngresar.setBorder(null);
+        btnIngresar.setForeground(new java.awt.Color(255, 255, 255));
+        btnIngresar.setText("Ingresar");
+        btnIngresar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnIngresar.setColor(new java.awt.Color(136, 201, 199));
+        btnIngresar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnIngresar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnIngresar.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnIngresar.setRadius(15);
+        panelRedondeado9.add(btnIngresar);
+
+        btnActualizar.setBackground(new java.awt.Color(136, 201, 199));
+        btnActualizar.setBorder(null);
+        btnActualizar.setForeground(new java.awt.Color(255, 255, 255));
+        btnActualizar.setText("Actualizar");
+        btnActualizar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnActualizar.setColor(new java.awt.Color(136, 201, 199));
+        btnActualizar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnActualizar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnActualizar.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnActualizar.setRadius(15);
+        panelRedondeado9.add(btnActualizar);
+
+        btnEliminar.setBackground(new java.awt.Color(136, 201, 199));
+        btnEliminar.setBorder(null);
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminar.setText("Eliminar");
+        btnEliminar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnEliminar.setColor(new java.awt.Color(136, 201, 199));
+        btnEliminar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnEliminar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnEliminar.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnEliminar.setRadius(15);
+        panelRedondeado9.add(btnEliminar);
+
+        btnLimpiarCampos.setBackground(new java.awt.Color(136, 201, 199));
+        btnLimpiarCampos.setBorder(null);
+        btnLimpiarCampos.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpiarCampos.setText("Limpiar campos");
+        btnLimpiarCampos.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnLimpiarCampos.setColor(new java.awt.Color(136, 201, 199));
+        btnLimpiarCampos.setColorClick(new java.awt.Color(47, 186, 181));
+        btnLimpiarCampos.setColorOver(new java.awt.Color(47, 186, 181));
+        btnLimpiarCampos.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnLimpiarCampos.setRadius(15);
+        panelRedondeado9.add(btnLimpiarCampos);
 
         panelRedondeado8.add(panelRedondeado9, java.awt.BorderLayout.CENTER);
 
@@ -403,9 +469,14 @@ public class PPacientes extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private OtrasClases.BotonPersonalizado btnActualizar;
     private OtrasClases.BotonPersonalizado btnBuscarFoto;
-    private OtrasClases.Combobox combobox1;
-    private OtrasClases.Combobox combobox2;
+    private OtrasClases.BotonPersonalizado btnEliminar;
+    private OtrasClases.BotonPersonalizado btnIngresar;
+    private OtrasClases.BotonPersonalizado btnLimpiarCampos;
+    private OtrasClases.Combobox cmbEstadoCivil;
+    private OtrasClases.Combobox cmbGenero;
+    private rojeru_san.componentes.RSDateChooser dcNacimiento;
     private OtrasClases.ImagenUsuario imagenUsuario1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
@@ -419,12 +490,6 @@ public class PPacientes extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private OtrasClases.JtextFieldPersonalizado jtextFieldPersonalizado1;
-    private OtrasClases.JtextFieldPersonalizado jtextFieldPersonalizado2;
-    private OtrasClases.JtextFieldPersonalizado jtextFieldPersonalizado3;
-    private OtrasClases.JtextFieldPersonalizado jtextFieldPersonalizado4;
-    private OtrasClases.JtextFieldPersonalizado jtextFieldPersonalizado5;
-    private OtrasClases.JtextFieldPersonalizado jtextFieldPersonalizado6;
     private javax.swing.JLabel lblApellidos;
     private javax.swing.JLabel lblCorreo;
     private javax.swing.JLabel lblDUI;
@@ -446,7 +511,12 @@ public class PPacientes extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado7;
     private OtrasClases.PanelRedondeado panelRedondeado8;
     private OtrasClases.PanelRedondeado panelRedondeado9;
-    private rojeru_san.componentes.RSDateChooser rSDateChooser1;
+    private OtrasClases.JtextFieldPersonalizado txtApellidos;
     private OtrasClases.JtextFieldPersonalizado txtBuscar;
+    private OtrasClases.JtextFieldPersonalizado txtCorreo;
+    private OtrasClases.JtextFieldPersonalizado txtDUI;
+    private OtrasClases.JtextFieldPersonalizado txtDireccion;
+    private OtrasClases.JtextFieldPersonalizado txtNombres;
+    private OtrasClases.JtextFieldPersonalizado txtTelefono;
     // End of variables declaration//GEN-END:variables
 }
