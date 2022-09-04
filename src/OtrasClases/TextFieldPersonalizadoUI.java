@@ -41,7 +41,7 @@ public class TextFieldPersonalizadoUI extends MetalTextFieldUI{
         border= new Border(10);
         border.setRound(round);
         textField.setBorder(border);
-        textField.setOpaque(false);
+        textField.setOpaque(true);
         textField.setSelectedTextColor(Color.WHITE);
         textField.setSelectionColor(new  Color(54,189,248));
         textField.addFocusListener(new FocusAdapter() {
