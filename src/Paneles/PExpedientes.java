@@ -18,7 +18,11 @@ public class PExpedientes extends javax.swing.JPanel {
     }
     
     void fuentes(){
+       
+    }
     
+    void textPrompt(){
+        
     }
 
     /**
