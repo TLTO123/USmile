@@ -6,6 +6,10 @@ package Paneles;
 
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
+import java.awt.Font;
+import java.awt.font.TextAttribute;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -187,11 +191,29 @@ public class PPacientes extends javax.swing.JPanel {
         lblVerResponsables.setForeground(new java.awt.Color(47, 186, 181));
         lblVerResponsables.setText("Ver responsables");
         lblVerResponsables.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        lblVerResponsables.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblVerResponsables.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                lblVerResponsablesMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                lblVerResponsablesMouseExited(evt);
+            }
+        });
         jPanel8.add(lblVerResponsables, java.awt.BorderLayout.LINE_START);
 
         lblVerListaPacientes.setForeground(new java.awt.Color(47, 186, 181));
         lblVerListaPacientes.setText("Ver lista de pacientes");
         lblVerListaPacientes.setVerticalAlignment(javax.swing.SwingConstants.TOP);
+        lblVerListaPacientes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblVerListaPacientes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                lblVerListaPacientesMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                lblVerListaPacientesMouseExited(evt);
+            }
+        });
         jPanel8.add(lblVerListaPacientes, java.awt.BorderLayout.LINE_END);
 
         jPanel5.add(jPanel8, java.awt.BorderLayout.CENTER);
@@ -466,6 +488,38 @@ public class PPacientes extends javax.swing.JPanel {
 
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void lblVerResponsablesMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerResponsablesMouseEntered
+        // TODO add your handling code here:
+         Font font = lblVerResponsables.getFont();
+               Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+               attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+               lblVerResponsables.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_lblVerResponsablesMouseEntered
+
+    private void lblVerResponsablesMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerResponsablesMouseExited
+        // TODO add your handling code here:
+        Font font = lblVerResponsables.getFont();
+                Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+                attributes.put(TextAttribute.UNDERLINE, -1);
+                lblVerResponsables.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_lblVerResponsablesMouseExited
+
+    private void lblVerListaPacientesMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerListaPacientesMouseEntered
+        // TODO add your handling code here:
+         Font font = lblVerListaPacientes.getFont();
+               Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+               attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+               lblVerListaPacientes.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_lblVerListaPacientesMouseEntered
+
+    private void lblVerListaPacientesMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerListaPacientesMouseExited
+        // TODO add your handling code here:
+        Font font = lblVerListaPacientes.getFont();
+                Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+                attributes.put(TextAttribute.UNDERLINE, -1);
+                lblVerListaPacientes.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_lblVerListaPacientesMouseExited
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

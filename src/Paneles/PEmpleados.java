@@ -8,6 +8,10 @@ import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import Vista.FrmPrincipal;
+import java.awt.Font;
+import java.awt.font.TextAttribute;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -154,7 +158,6 @@ public class PEmpleados extends javax.swing.JPanel {
 
         txtBuscar.setBackground(new java.awt.Color(200, 240, 239));
         txtBuscar.setForeground(new java.awt.Color(47, 186, 181));
-        txtBuscar.setOpaque(true);
         txtBuscar.setPreferredSize(new java.awt.Dimension(900, 36));
         jPanel4.add(txtBuscar);
 
@@ -206,6 +209,14 @@ public class PEmpleados extends javax.swing.JPanel {
         ListaEmp.setText("Ver lista de empleados");
         ListaEmp.setToolTipText("");
         ListaEmp.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        ListaEmp.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                ListaEmpMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                ListaEmpMouseExited(evt);
+            }
+        });
         jPanel10.add(ListaEmp, java.awt.BorderLayout.EAST);
 
         jPanel6.add(jPanel10, java.awt.BorderLayout.CENTER);
@@ -367,17 +378,14 @@ public class PEmpleados extends javax.swing.JPanel {
 
         txtNombres.setBackground(new java.awt.Color(200, 240, 239));
         txtNombres.setForeground(new java.awt.Color(47, 186, 181));
-        txtNombres.setOpaque(true);
         txtNombres.setPreferredSize(new java.awt.Dimension(425, 38));
         jPanel12.add(txtNombres);
 
         txtApellidos.setBackground(new java.awt.Color(200, 240, 239));
-        txtApellidos.setOpaque(true);
         txtApellidos.setPreferredSize(new java.awt.Dimension(425, 38));
         jPanel12.add(txtApellidos);
 
         txtTelefono.setBackground(new java.awt.Color(200, 240, 239));
-        txtTelefono.setOpaque(true);
         txtTelefono.setPreferredSize(new java.awt.Dimension(213, 38));
         jPanel12.add(txtTelefono);
 
@@ -387,7 +395,6 @@ public class PEmpleados extends javax.swing.JPanel {
         jPanel12.add(cmbGenero);
 
         txtCorreo.setBackground(new java.awt.Color(200, 240, 239));
-        txtCorreo.setOpaque(true);
         txtCorreo.setPreferredSize(new java.awt.Dimension(425, 38));
         jPanel12.add(txtCorreo);
 
@@ -397,7 +404,6 @@ public class PEmpleados extends javax.swing.JPanel {
         jPanel12.add(cmbCargo);
 
         txtDUI.setBackground(new java.awt.Color(200, 240, 239));
-        txtDUI.setOpaque(true);
         txtDUI.setPreferredSize(new java.awt.Dimension(213, 38));
         jPanel12.add(txtDUI);
 
@@ -476,6 +482,22 @@ public class PEmpleados extends javax.swing.JPanel {
         // TODO add your handling code here:
         new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PMenuEmpleados());
     }//GEN-LAST:event_jLabel1MouseClicked
+
+    private void ListaEmpMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ListaEmpMouseEntered
+        // TODO add your handling code here:
+         Font font = ListaEmp.getFont();
+               Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+               attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+               ListaEmp.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_ListaEmpMouseEntered
+
+    private void ListaEmpMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ListaEmpMouseExited
+        // TODO add your handling code here:
+        Font font = ListaEmp.getFont();
+                Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+                attributes.put(TextAttribute.UNDERLINE, -1);
+                ListaEmp.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_ListaEmpMouseExited
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

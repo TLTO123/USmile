@@ -8,6 +8,10 @@ import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import Vista.FrmPrincipal;
+import java.awt.Font;
+import java.awt.font.TextAttribute;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -201,6 +205,15 @@ public class PDentista extends javax.swing.JPanel {
 
         listaEmp.setForeground(new java.awt.Color(47, 186, 181));
         listaEmp.setText("Ver lista de dentistas");
+        listaEmp.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        listaEmp.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                listaEmpMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                listaEmpMouseExited(evt);
+            }
+        });
         jPanel9.add(listaEmp, java.awt.BorderLayout.EAST);
 
         jPanel6.add(jPanel9, java.awt.BorderLayout.CENTER);
@@ -469,6 +482,22 @@ public class PDentista extends javax.swing.JPanel {
         // TODO add your handling code here:
         new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PMenuEmpleados());
     }//GEN-LAST:event_jLabel1MouseClicked
+
+    private void listaEmpMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_listaEmpMouseEntered
+        // TODO add your handling code here:
+        Font font = listaEmp.getFont();
+               Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+               attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+               listaEmp.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_listaEmpMouseEntered
+
+    private void listaEmpMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_listaEmpMouseExited
+        // TODO add your handling code here:
+         Font font = listaEmp.getFont();
+                Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+                attributes.put(TextAttribute.UNDERLINE, -1);
+                listaEmp.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_listaEmpMouseExited
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
