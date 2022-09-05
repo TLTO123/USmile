@@ -26,8 +26,10 @@ public class PExpedientes extends javax.swing.JPanel {
     }
     
     void lamonapelada(){
-    
+        
     }
+    
+    int peregrino;
 
     /**
      * This method is called from within the constructor to initialize the form.
