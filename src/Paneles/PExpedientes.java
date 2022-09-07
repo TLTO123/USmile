@@ -323,11 +323,13 @@ public class PExpedientes extends javax.swing.JPanel {
         comboboxRosado1.setBounds(30, 50, 200, 34);
 
         textAreaRedondeado1.setBackground(new java.awt.Color(227, 209, 232));
+        textAreaRedondeado1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
         textAreaRedondeado1.setForeground(new java.awt.Color(132, 116, 161));
         textAreaRedondeado1.setLineWrap(true);
         textAreaRedondeado1.setRows(3);
         textAreaRedondeado1.setMaximumSize(new java.awt.Dimension(999, 999));
         textAreaRedondeado1.setMinimumSize(new java.awt.Dimension(250, 200));
+        textAreaRedondeado1.setPreferredSize(new java.awt.Dimension(250, 125));
         textAreaRedondeado1.setRadius(15);
         jScrollPane1.setViewportView(textAreaRedondeado1);
 
