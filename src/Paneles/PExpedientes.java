@@ -29,6 +29,23 @@ public class PExpedientes extends javax.swing.JPanel {
     void fuentes(){
        tipoFuente = new Fuentes();
        lblVerOdontograma.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+       lblNombres.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       btnGuardar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       btnVerAntecedente.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       btnVerPaciente.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       btnVerResponsable.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       lblApellidos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       lblDUI.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       lblGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       lblNPaciente.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       txtNombres.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       txtApellidos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       txtDUI.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       txtParentesco.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       txtNPaciente.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       lblParentesco.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       
     }
     
     void textPrompt(){
@@ -54,16 +71,31 @@ public class PExpedientes extends javax.swing.JPanel {
         jPanel5 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
         jPanel7 = new javax.swing.JPanel();
-        botonPersonalizado1 = new OtrasClases.BotonPersonalizado();
-        botonPersonalizado2 = new OtrasClases.BotonPersonalizado();
-        botonPersonalizado3 = new OtrasClases.BotonPersonalizado();
-        botonPersonalizado4 = new OtrasClases.BotonPersonalizado();
+        btnGuardar = new OtrasClases.BotonPersonalizado();
+        btnVerPaciente = new OtrasClases.BotonPersonalizado();
+        btnVerResponsable = new OtrasClases.BotonPersonalizado();
+        btnVerAntecedente = new OtrasClases.BotonPersonalizado();
         jPanel8 = new javax.swing.JPanel();
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
         imagenUsuario1 = new OtrasClases.ImagenUsuario();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
+        txtNombres = new OtrasClases.JtextFieldPersonalizado();
+        txtApellidos = new OtrasClases.JtextFieldPersonalizado();
+        txtParentesco = new OtrasClases.JtextFieldPersonalizado();
+        txtDUI = new OtrasClases.JtextFieldPersonalizado();
+        txtNPaciente = new OtrasClases.JtextFieldPersonalizado();
+        lblNombres = new javax.swing.JLabel();
+        lblApellidos = new javax.swing.JLabel();
+        lblParentesco = new javax.swing.JLabel();
+        cmbGenero = new OtrasClases.Combobox();
+        lblGenero = new javax.swing.JLabel();
+        lblDUI = new javax.swing.JLabel();
+        lblNPaciente = new javax.swing.JLabel();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
+        comboboxRosado1 = new OtrasClases.ComboboxRosado();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        textAreaRedondeado1 = new OtrasClases.TextAreaRedondeado();
 
         setMinimumSize(new java.awt.Dimension(1134, 733));
         setPreferredSize(new java.awt.Dimension(1134, 733));
@@ -128,53 +160,53 @@ public class PExpedientes extends javax.swing.JPanel {
         jPanel7.setPreferredSize(new java.awt.Dimension(1134, 60));
         jPanel7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 70, 15));
 
-        botonPersonalizado1.setBackground(new java.awt.Color(204, 171, 216));
-        botonPersonalizado1.setBorder(null);
-        botonPersonalizado1.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado1.setText("Guardar");
-        botonPersonalizado1.setBorderColor(new java.awt.Color(204, 171, 216));
-        botonPersonalizado1.setColor(new java.awt.Color(204, 171, 216));
-        botonPersonalizado1.setColorClick(new java.awt.Color(132, 116, 161));
-        botonPersonalizado1.setColorOver(new java.awt.Color(132, 116, 161));
-        botonPersonalizado1.setPreferredSize(new java.awt.Dimension(150, 35));
-        botonPersonalizado1.setRadius(15);
-        jPanel7.add(botonPersonalizado1);
+        btnGuardar.setBackground(new java.awt.Color(204, 171, 216));
+        btnGuardar.setBorder(null);
+        btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
+        btnGuardar.setText("Guardar");
+        btnGuardar.setBorderColor(new java.awt.Color(204, 171, 216));
+        btnGuardar.setColor(new java.awt.Color(204, 171, 216));
+        btnGuardar.setColorClick(new java.awt.Color(132, 116, 161));
+        btnGuardar.setColorOver(new java.awt.Color(132, 116, 161));
+        btnGuardar.setPreferredSize(new java.awt.Dimension(180, 35));
+        btnGuardar.setRadius(15);
+        jPanel7.add(btnGuardar);
 
-        botonPersonalizado2.setBackground(new java.awt.Color(204, 171, 216));
-        botonPersonalizado2.setBorder(null);
-        botonPersonalizado2.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado2.setText("Ver paciente");
-        botonPersonalizado2.setBorderColor(new java.awt.Color(204, 171, 216));
-        botonPersonalizado2.setColor(new java.awt.Color(204, 171, 216));
-        botonPersonalizado2.setColorClick(new java.awt.Color(132, 116, 161));
-        botonPersonalizado2.setColorOver(new java.awt.Color(132, 116, 161));
-        botonPersonalizado2.setPreferredSize(new java.awt.Dimension(150, 35));
-        botonPersonalizado2.setRadius(15);
-        jPanel7.add(botonPersonalizado2);
+        btnVerPaciente.setBackground(new java.awt.Color(204, 171, 216));
+        btnVerPaciente.setBorder(null);
+        btnVerPaciente.setForeground(new java.awt.Color(255, 255, 255));
+        btnVerPaciente.setText("Ver paciente");
+        btnVerPaciente.setBorderColor(new java.awt.Color(204, 171, 216));
+        btnVerPaciente.setColor(new java.awt.Color(204, 171, 216));
+        btnVerPaciente.setColorClick(new java.awt.Color(132, 116, 161));
+        btnVerPaciente.setColorOver(new java.awt.Color(132, 116, 161));
+        btnVerPaciente.setPreferredSize(new java.awt.Dimension(180, 35));
+        btnVerPaciente.setRadius(15);
+        jPanel7.add(btnVerPaciente);
 
-        botonPersonalizado3.setBackground(new java.awt.Color(204, 171, 216));
-        botonPersonalizado3.setBorder(null);
-        botonPersonalizado3.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado3.setText("Ver responsable");
-        botonPersonalizado3.setBorderColor(new java.awt.Color(204, 171, 216));
-        botonPersonalizado3.setColor(new java.awt.Color(204, 171, 216));
-        botonPersonalizado3.setColorClick(new java.awt.Color(132, 116, 161));
-        botonPersonalizado3.setColorOver(new java.awt.Color(132, 116, 161));
-        botonPersonalizado3.setPreferredSize(new java.awt.Dimension(150, 35));
-        botonPersonalizado3.setRadius(15);
-        jPanel7.add(botonPersonalizado3);
+        btnVerResponsable.setBackground(new java.awt.Color(204, 171, 216));
+        btnVerResponsable.setBorder(null);
+        btnVerResponsable.setForeground(new java.awt.Color(255, 255, 255));
+        btnVerResponsable.setText("Ver responsable");
+        btnVerResponsable.setBorderColor(new java.awt.Color(204, 171, 216));
+        btnVerResponsable.setColor(new java.awt.Color(204, 171, 216));
+        btnVerResponsable.setColorClick(new java.awt.Color(132, 116, 161));
+        btnVerResponsable.setColorOver(new java.awt.Color(132, 116, 161));
+        btnVerResponsable.setPreferredSize(new java.awt.Dimension(180, 35));
+        btnVerResponsable.setRadius(15);
+        jPanel7.add(btnVerResponsable);
 
-        botonPersonalizado4.setBackground(new java.awt.Color(204, 171, 216));
-        botonPersonalizado4.setBorder(null);
-        botonPersonalizado4.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado4.setText("Ver antecedente");
-        botonPersonalizado4.setBorderColor(new java.awt.Color(204, 171, 216));
-        botonPersonalizado4.setColor(new java.awt.Color(204, 171, 216));
-        botonPersonalizado4.setColorClick(new java.awt.Color(132, 116, 161));
-        botonPersonalizado4.setColorOver(new java.awt.Color(132, 116, 161));
-        botonPersonalizado4.setPreferredSize(new java.awt.Dimension(150, 35));
-        botonPersonalizado4.setRadius(15);
-        jPanel7.add(botonPersonalizado4);
+        btnVerAntecedente.setBackground(new java.awt.Color(204, 171, 216));
+        btnVerAntecedente.setBorder(null);
+        btnVerAntecedente.setForeground(new java.awt.Color(255, 255, 255));
+        btnVerAntecedente.setText("Ver antecedente");
+        btnVerAntecedente.setBorderColor(new java.awt.Color(204, 171, 216));
+        btnVerAntecedente.setColor(new java.awt.Color(204, 171, 216));
+        btnVerAntecedente.setColorClick(new java.awt.Color(132, 116, 161));
+        btnVerAntecedente.setColorOver(new java.awt.Color(132, 116, 161));
+        btnVerAntecedente.setPreferredSize(new java.awt.Dimension(180, 35));
+        btnVerAntecedente.setRadius(15);
+        jPanel7.add(btnVerAntecedente);
 
         jPanel6.add(jPanel7, java.awt.BorderLayout.PAGE_START);
 
@@ -205,17 +237,74 @@ public class PExpedientes extends javax.swing.JPanel {
         panelRedondeado4.setBackground(new java.awt.Color(224, 244, 243));
         panelRedondeado4.setRoundBottomLeft(50);
         panelRedondeado4.setRoundTopLeft(50);
+        panelRedondeado4.setLayout(null);
 
-        javax.swing.GroupLayout panelRedondeado4Layout = new javax.swing.GroupLayout(panelRedondeado4);
-        panelRedondeado4.setLayout(panelRedondeado4Layout);
-        panelRedondeado4Layout.setHorizontalGroup(
-            panelRedondeado4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 650, Short.MAX_VALUE)
-        );
-        panelRedondeado4Layout.setVerticalGroup(
-            panelRedondeado4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 225, Short.MAX_VALUE)
-        );
+        txtNombres.setBackground(new java.awt.Color(200, 240, 239));
+        txtNombres.setForeground(new java.awt.Color(47, 186, 181));
+        txtNombres.setPreferredSize(new java.awt.Dimension(180, 38));
+        panelRedondeado4.add(txtNombres);
+        txtNombres.setBounds(30, 50, 180, 38);
+
+        txtApellidos.setBackground(new java.awt.Color(200, 240, 239));
+        txtApellidos.setForeground(new java.awt.Color(47, 186, 181));
+        txtApellidos.setPreferredSize(new java.awt.Dimension(180, 38));
+        panelRedondeado4.add(txtApellidos);
+        txtApellidos.setBounds(235, 50, 180, 38);
+
+        txtParentesco.setBackground(new java.awt.Color(200, 240, 239));
+        txtParentesco.setForeground(new java.awt.Color(47, 186, 181));
+        txtParentesco.setPreferredSize(new java.awt.Dimension(180, 38));
+        panelRedondeado4.add(txtParentesco);
+        txtParentesco.setBounds(440, 50, 180, 38);
+
+        txtDUI.setBackground(new java.awt.Color(200, 240, 239));
+        txtDUI.setForeground(new java.awt.Color(47, 186, 181));
+        txtDUI.setPreferredSize(new java.awt.Dimension(180, 38));
+        panelRedondeado4.add(txtDUI);
+        txtDUI.setBounds(235, 138, 180, 38);
+
+        txtNPaciente.setBackground(new java.awt.Color(200, 240, 239));
+        txtNPaciente.setForeground(new java.awt.Color(47, 186, 181));
+        txtNPaciente.setPreferredSize(new java.awt.Dimension(180, 38));
+        panelRedondeado4.add(txtNPaciente);
+        txtNPaciente.setBounds(440, 138, 180, 38);
+
+        lblNombres.setForeground(new java.awt.Color(1, 111, 107));
+        lblNombres.setText("Nombres");
+        panelRedondeado4.add(lblNombres);
+        lblNombres.setBounds(30, 20, 180, 15);
+
+        lblApellidos.setForeground(new java.awt.Color(1, 111, 107));
+        lblApellidos.setText("Apellidos");
+        panelRedondeado4.add(lblApellidos);
+        lblApellidos.setBounds(240, 20, 180, 15);
+
+        lblParentesco.setForeground(new java.awt.Color(1, 111, 107));
+        lblParentesco.setText("Parentesco");
+        panelRedondeado4.add(lblParentesco);
+        lblParentesco.setBounds(440, 20, 180, 15);
+
+        cmbGenero.setBackground(new java.awt.Color(200, 240, 239));
+        cmbGenero.setForeground(new java.awt.Color(47, 185, 180));
+        cmbGenero.setLabeText("");
+        cmbGenero.setPreferredSize(new java.awt.Dimension(200, 34));
+        panelRedondeado4.add(cmbGenero);
+        cmbGenero.setBounds(30, 140, 180, 35);
+
+        lblGenero.setForeground(new java.awt.Color(1, 111, 107));
+        lblGenero.setText("Género");
+        panelRedondeado4.add(lblGenero);
+        lblGenero.setBounds(30, 110, 180, 15);
+
+        lblDUI.setForeground(new java.awt.Color(1, 111, 107));
+        lblDUI.setText("DUI");
+        panelRedondeado4.add(lblDUI);
+        lblDUI.setBounds(240, 110, 180, 15);
+
+        lblNPaciente.setForeground(new java.awt.Color(1, 111, 107));
+        lblNPaciente.setText("N° de paciente");
+        panelRedondeado4.add(lblNPaciente);
+        lblNPaciente.setBounds(442, 110, 180, 15);
 
         panelRedondeado1.add(panelRedondeado4, java.awt.BorderLayout.CENTER);
 
@@ -227,17 +316,23 @@ public class PExpedientes extends javax.swing.JPanel {
         panelRedondeado2.setRoundBottomRight(50);
         panelRedondeado2.setRoundTopLeft(50);
         panelRedondeado2.setRoundTopRight(50);
+        panelRedondeado2.setLayout(null);
 
-        javax.swing.GroupLayout panelRedondeado2Layout = new javax.swing.GroupLayout(panelRedondeado2);
-        panelRedondeado2.setLayout(panelRedondeado2Layout);
-        panelRedondeado2Layout.setHorizontalGroup(
-            panelRedondeado2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 850, Short.MAX_VALUE)
-        );
-        panelRedondeado2Layout.setVerticalGroup(
-            panelRedondeado2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 225, Short.MAX_VALUE)
-        );
+        comboboxRosado1.setPreferredSize(new java.awt.Dimension(200, 34));
+        panelRedondeado2.add(comboboxRosado1);
+        comboboxRosado1.setBounds(30, 50, 200, 34);
+
+        textAreaRedondeado1.setBackground(new java.awt.Color(227, 209, 232));
+        textAreaRedondeado1.setForeground(new java.awt.Color(132, 116, 161));
+        textAreaRedondeado1.setLineWrap(true);
+        textAreaRedondeado1.setRows(3);
+        textAreaRedondeado1.setMaximumSize(new java.awt.Dimension(999, 999));
+        textAreaRedondeado1.setMinimumSize(new java.awt.Dimension(250, 200));
+        textAreaRedondeado1.setRadius(15);
+        jScrollPane1.setViewportView(textAreaRedondeado1);
+
+        panelRedondeado2.add(jScrollPane1);
+        jScrollPane1.setBounds(30, 120, 720, 90);
 
         jPanel8.add(panelRedondeado2);
 
@@ -266,10 +361,12 @@ public class PExpedientes extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private OtrasClases.BotonPersonalizado botonPersonalizado1;
-    private OtrasClases.BotonPersonalizado botonPersonalizado2;
-    private OtrasClases.BotonPersonalizado botonPersonalizado3;
-    private OtrasClases.BotonPersonalizado botonPersonalizado4;
+    private OtrasClases.BotonPersonalizado btnGuardar;
+    private OtrasClases.BotonPersonalizado btnVerAntecedente;
+    private OtrasClases.BotonPersonalizado btnVerPaciente;
+    private OtrasClases.BotonPersonalizado btnVerResponsable;
+    private OtrasClases.Combobox cmbGenero;
+    private OtrasClases.ComboboxRosado comboboxRosado1;
     private OtrasClases.ImagenUsuario imagenUsuario1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
@@ -280,10 +377,23 @@ public class PExpedientes extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblApellidos;
+    private javax.swing.JLabel lblDUI;
+    private javax.swing.JLabel lblGenero;
+    private javax.swing.JLabel lblNPaciente;
+    private javax.swing.JLabel lblNombres;
+    private javax.swing.JLabel lblParentesco;
     private javax.swing.JLabel lblVerOdontograma;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private OtrasClases.PanelRedondeado panelRedondeado2;
     private OtrasClases.PanelRedondeado panelRedondeado3;
     private OtrasClases.PanelRedondeado panelRedondeado4;
+    private OtrasClases.TextAreaRedondeado textAreaRedondeado1;
+    private OtrasClases.JtextFieldPersonalizado txtApellidos;
+    private OtrasClases.JtextFieldPersonalizado txtDUI;
+    private OtrasClases.JtextFieldPersonalizado txtNPaciente;
+    private OtrasClases.JtextFieldPersonalizado txtNombres;
+    private OtrasClases.JtextFieldPersonalizado txtParentesco;
     // End of variables declaration//GEN-END:variables
 }
