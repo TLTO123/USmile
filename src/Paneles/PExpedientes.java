@@ -5,6 +5,10 @@
 package Paneles;
 
 import OtrasClases.Fuentes;
+import java.awt.Font;
+import java.awt.font.TextAttribute;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -19,13 +23,13 @@ public class PExpedientes extends javax.swing.JPanel {
      */
     public PExpedientes() {
         initComponents();
-//        fuentes();
+        fuentes();
     }
     
-//    void fuentes(){
-//       tipoFuente = new Fuentes();
-//       lblVerOdontograma.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-//    }
+    void fuentes(){
+       tipoFuente = new Fuentes();
+       lblVerOdontograma.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+    }
     
     void textPrompt(){
         
@@ -43,7 +47,23 @@ public class PExpedientes extends javax.swing.JPanel {
 
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        lblVerOdontograma = new javax.swing.JLabel();
+        jPanel4 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jPanel5 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
+        jPanel7 = new javax.swing.JPanel();
+        botonPersonalizado1 = new OtrasClases.BotonPersonalizado();
+        botonPersonalizado2 = new OtrasClases.BotonPersonalizado();
+        botonPersonalizado3 = new OtrasClases.BotonPersonalizado();
+        botonPersonalizado4 = new OtrasClases.BotonPersonalizado();
+        jPanel8 = new javax.swing.JPanel();
+        panelRedondeado1 = new OtrasClases.PanelRedondeado();
+        panelRedondeado3 = new OtrasClases.PanelRedondeado();
+        imagenUsuario1 = new OtrasClases.ImagenUsuario();
+        panelRedondeado4 = new OtrasClases.PanelRedondeado();
+        panelRedondeado2 = new OtrasClases.PanelRedondeado();
 
         setMinimumSize(new java.awt.Dimension(1134, 733));
         setPreferredSize(new java.awt.Dimension(1134, 733));
@@ -54,30 +74,216 @@ public class PExpedientes extends javax.swing.JPanel {
 
         jPanel2.setPreferredSize(new java.awt.Dimension(1134, 60));
         jPanel2.setLayout(new java.awt.BorderLayout());
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setPreferredSize(new java.awt.Dimension(160, 60));
+        jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 20, 20));
+
+        lblVerOdontograma.setForeground(new java.awt.Color(132, 116, 161));
+        lblVerOdontograma.setText("Ver odontograma");
+        lblVerOdontograma.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblVerOdontograma.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                lblVerOdontogramaMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                lblVerOdontogramaMouseExited(evt);
+            }
+        });
+        jPanel3.add(lblVerOdontograma);
+
+        jPanel2.add(jPanel3, java.awt.BorderLayout.LINE_START);
+
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setPreferredSize(new java.awt.Dimension(150, 60));
+        jPanel4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 20, 10));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/flechaMoradaReves.png"))); // NOI18N
+        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jPanel4.add(jLabel1);
+
+        jPanel2.add(jPanel4, java.awt.BorderLayout.LINE_END);
+
+        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+
+        javax.swing.GroupLayout jPanel5Layout = new javax.swing.GroupLayout(jPanel5);
+        jPanel5.setLayout(jPanel5Layout);
+        jPanel5Layout.setHorizontalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 824, Short.MAX_VALUE)
+        );
+        jPanel5Layout.setVerticalGroup(
+            jPanel5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 60, Short.MAX_VALUE)
+        );
+
+        jPanel2.add(jPanel5, java.awt.BorderLayout.CENTER);
+
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
 
         jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel6.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
-        jPanel6.setLayout(jPanel6Layout);
-        jPanel6Layout.setHorizontalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1134, Short.MAX_VALUE)
+        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel7.setPreferredSize(new java.awt.Dimension(1134, 60));
+        jPanel7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 70, 15));
+
+        botonPersonalizado1.setBackground(new java.awt.Color(204, 171, 216));
+        botonPersonalizado1.setBorder(null);
+        botonPersonalizado1.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado1.setText("Guardar");
+        botonPersonalizado1.setBorderColor(new java.awt.Color(204, 171, 216));
+        botonPersonalizado1.setColor(new java.awt.Color(204, 171, 216));
+        botonPersonalizado1.setColorClick(new java.awt.Color(132, 116, 161));
+        botonPersonalizado1.setColorOver(new java.awt.Color(132, 116, 161));
+        botonPersonalizado1.setPreferredSize(new java.awt.Dimension(150, 35));
+        botonPersonalizado1.setRadius(15);
+        jPanel7.add(botonPersonalizado1);
+
+        botonPersonalizado2.setBackground(new java.awt.Color(204, 171, 216));
+        botonPersonalizado2.setBorder(null);
+        botonPersonalizado2.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado2.setText("Ver paciente");
+        botonPersonalizado2.setBorderColor(new java.awt.Color(204, 171, 216));
+        botonPersonalizado2.setColor(new java.awt.Color(204, 171, 216));
+        botonPersonalizado2.setColorClick(new java.awt.Color(132, 116, 161));
+        botonPersonalizado2.setColorOver(new java.awt.Color(132, 116, 161));
+        botonPersonalizado2.setPreferredSize(new java.awt.Dimension(150, 35));
+        botonPersonalizado2.setRadius(15);
+        jPanel7.add(botonPersonalizado2);
+
+        botonPersonalizado3.setBackground(new java.awt.Color(204, 171, 216));
+        botonPersonalizado3.setBorder(null);
+        botonPersonalizado3.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado3.setText("Ver responsable");
+        botonPersonalizado3.setBorderColor(new java.awt.Color(204, 171, 216));
+        botonPersonalizado3.setColor(new java.awt.Color(204, 171, 216));
+        botonPersonalizado3.setColorClick(new java.awt.Color(132, 116, 161));
+        botonPersonalizado3.setColorOver(new java.awt.Color(132, 116, 161));
+        botonPersonalizado3.setPreferredSize(new java.awt.Dimension(150, 35));
+        botonPersonalizado3.setRadius(15);
+        jPanel7.add(botonPersonalizado3);
+
+        botonPersonalizado4.setBackground(new java.awt.Color(204, 171, 216));
+        botonPersonalizado4.setBorder(null);
+        botonPersonalizado4.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado4.setText("Ver antecedente");
+        botonPersonalizado4.setBorderColor(new java.awt.Color(204, 171, 216));
+        botonPersonalizado4.setColor(new java.awt.Color(204, 171, 216));
+        botonPersonalizado4.setColorClick(new java.awt.Color(132, 116, 161));
+        botonPersonalizado4.setColorOver(new java.awt.Color(132, 116, 161));
+        botonPersonalizado4.setPreferredSize(new java.awt.Dimension(150, 35));
+        botonPersonalizado4.setRadius(15);
+        jPanel7.add(botonPersonalizado4);
+
+        jPanel6.add(jPanel7, java.awt.BorderLayout.PAGE_START);
+
+        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 35));
+
+        panelRedondeado1.setBackground(new java.awt.Color(224, 244, 243));
+        panelRedondeado1.setPreferredSize(new java.awt.Dimension(850, 225));
+        panelRedondeado1.setRoundBottomLeft(50);
+        panelRedondeado1.setRoundBottomRight(50);
+        panelRedondeado1.setRoundTopLeft(50);
+        panelRedondeado1.setRoundTopRight(50);
+        panelRedondeado1.setLayout(new java.awt.BorderLayout());
+
+        panelRedondeado3.setBackground(new java.awt.Color(224, 244, 243));
+        panelRedondeado3.setPreferredSize(new java.awt.Dimension(200, 225));
+        panelRedondeado3.setRoundBottomRight(50);
+        panelRedondeado3.setRoundTopRight(50);
+        panelRedondeado3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 40));
+
+        imagenUsuario1.setGradientColor1(new java.awt.Color(47, 186, 181));
+        imagenUsuario1.setGradientColor2(new java.awt.Color(200, 240, 239));
+        imagenUsuario1.setPreferredSize(new java.awt.Dimension(140, 140));
+        panelRedondeado3.add(imagenUsuario1);
+
+        panelRedondeado1.add(panelRedondeado3, java.awt.BorderLayout.LINE_END);
+
+        panelRedondeado4.setBackground(new java.awt.Color(224, 244, 243));
+        panelRedondeado4.setRoundBottomLeft(50);
+        panelRedondeado4.setRoundTopLeft(50);
+
+        javax.swing.GroupLayout panelRedondeado4Layout = new javax.swing.GroupLayout(panelRedondeado4);
+        panelRedondeado4.setLayout(panelRedondeado4Layout);
+        panelRedondeado4Layout.setHorizontalGroup(
+            panelRedondeado4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 650, Short.MAX_VALUE)
         );
-        jPanel6Layout.setVerticalGroup(
-            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 673, Short.MAX_VALUE)
+        panelRedondeado4Layout.setVerticalGroup(
+            panelRedondeado4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 225, Short.MAX_VALUE)
         );
+
+        panelRedondeado1.add(panelRedondeado4, java.awt.BorderLayout.CENTER);
+
+        jPanel8.add(panelRedondeado1);
+
+        panelRedondeado2.setBackground(new java.awt.Color(243, 235, 243));
+        panelRedondeado2.setPreferredSize(new java.awt.Dimension(850, 225));
+        panelRedondeado2.setRoundBottomLeft(50);
+        panelRedondeado2.setRoundBottomRight(50);
+        panelRedondeado2.setRoundTopLeft(50);
+        panelRedondeado2.setRoundTopRight(50);
+
+        javax.swing.GroupLayout panelRedondeado2Layout = new javax.swing.GroupLayout(panelRedondeado2);
+        panelRedondeado2.setLayout(panelRedondeado2Layout);
+        panelRedondeado2Layout.setHorizontalGroup(
+            panelRedondeado2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 850, Short.MAX_VALUE)
+        );
+        panelRedondeado2Layout.setVerticalGroup(
+            panelRedondeado2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 225, Short.MAX_VALUE)
+        );
+
+        jPanel8.add(panelRedondeado2);
+
+        jPanel6.add(jPanel8, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel6, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void lblVerOdontogramaMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerOdontogramaMouseEntered
+        // TODO add your handling code here:
+        Font font = lblVerOdontograma.getFont();
+               Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+               attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+               lblVerOdontograma.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_lblVerOdontogramaMouseEntered
+
+    private void lblVerOdontogramaMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerOdontogramaMouseExited
+        // TODO add your handling code here:
+        Font font = lblVerOdontograma.getFont();
+                Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+                attributes.put(TextAttribute.UNDERLINE, -1);
+                lblVerOdontograma.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_lblVerOdontogramaMouseExited
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private OtrasClases.BotonPersonalizado botonPersonalizado1;
+    private OtrasClases.BotonPersonalizado botonPersonalizado2;
+    private OtrasClases.BotonPersonalizado botonPersonalizado3;
+    private OtrasClases.BotonPersonalizado botonPersonalizado4;
+    private OtrasClases.ImagenUsuario imagenUsuario1;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JLabel lblVerOdontograma;
+    private OtrasClases.PanelRedondeado panelRedondeado1;
+    private OtrasClases.PanelRedondeado panelRedondeado2;
+    private OtrasClases.PanelRedondeado panelRedondeado3;
+    private OtrasClases.PanelRedondeado panelRedondeado4;
     // End of variables declaration//GEN-END:variables
 }
