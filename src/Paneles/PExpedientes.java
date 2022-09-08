@@ -47,6 +47,8 @@ public class PExpedientes extends javax.swing.JPanel {
        lblParentesco.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
        lblPatologia.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
        lblReceta.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       cmbPatologia.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       txtReceta.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
        
     }
     
@@ -95,9 +97,9 @@ public class PExpedientes extends javax.swing.JPanel {
         lblDUI = new javax.swing.JLabel();
         lblNPaciente = new javax.swing.JLabel();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
-        comboboxRosado1 = new OtrasClases.ComboboxRosado();
+        cmbPatologia = new OtrasClases.ComboboxRosado();
         jScrollPane2 = new javax.swing.JScrollPane();
-        jTextArea1 = new javax.swing.JTextArea();
+        txtReceta = new javax.swing.JTextArea();
         lblPatologia = new javax.swing.JLabel();
         lblReceta = new javax.swing.JLabel();
 
@@ -322,21 +324,21 @@ public class PExpedientes extends javax.swing.JPanel {
         panelRedondeado2.setRoundTopRight(50);
         panelRedondeado2.setLayout(null);
 
-        comboboxRosado1.setBackground(new java.awt.Color(227, 209, 232));
-        comboboxRosado1.setLabeText("");
-        comboboxRosado1.setPreferredSize(new java.awt.Dimension(200, 34));
-        panelRedondeado2.add(comboboxRosado1);
-        comboboxRosado1.setBounds(30, 50, 200, 34);
+        cmbPatologia.setBackground(new java.awt.Color(227, 209, 232));
+        cmbPatologia.setLabeText("");
+        cmbPatologia.setPreferredSize(new java.awt.Dimension(200, 34));
+        panelRedondeado2.add(cmbPatologia);
+        cmbPatologia.setBounds(30, 50, 200, 34);
 
         jScrollPane2.setBorder(null);
         jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
         jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
-        jTextArea1.setBackground(new java.awt.Color(227, 209, 232));
-        jTextArea1.setColumns(20);
-        jTextArea1.setForeground(new java.awt.Color(132, 116, 161));
-        jTextArea1.setRows(5);
-        jScrollPane2.setViewportView(jTextArea1);
+        txtReceta.setBackground(new java.awt.Color(227, 209, 232));
+        txtReceta.setColumns(20);
+        txtReceta.setForeground(new java.awt.Color(132, 116, 161));
+        txtReceta.setRows(5);
+        jScrollPane2.setViewportView(txtReceta);
 
         panelRedondeado2.add(jScrollPane2);
         jScrollPane2.setBounds(30, 140, 770, 60);
@@ -383,7 +385,7 @@ public class PExpedientes extends javax.swing.JPanel {
     private OtrasClases.BotonPersonalizado btnVerPaciente;
     private OtrasClases.BotonPersonalizado btnVerResponsable;
     private OtrasClases.Combobox cmbGenero;
-    private OtrasClases.ComboboxRosado comboboxRosado1;
+    private OtrasClases.ComboboxRosado cmbPatologia;
     private OtrasClases.ImagenUsuario imagenUsuario1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
@@ -395,7 +397,6 @@ public class PExpedientes extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblApellidos;
     private javax.swing.JLabel lblDUI;
     private javax.swing.JLabel lblGenero;
@@ -414,5 +415,6 @@ public class PExpedientes extends javax.swing.JPanel {
     private OtrasClases.JtextFieldPersonalizado txtNPaciente;
     private OtrasClases.JtextFieldPersonalizado txtNombres;
     private OtrasClases.JtextFieldPersonalizado txtParentesco;
+    private javax.swing.JTextArea txtReceta;
     // End of variables declaration//GEN-END:variables
 }
