@@ -45,6 +45,8 @@ public class PExpedientes extends javax.swing.JPanel {
        txtParentesco.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
        txtNPaciente.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
        lblParentesco.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       lblPatologia.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+       lblReceta.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
        
     }
     
@@ -94,8 +96,10 @@ public class PExpedientes extends javax.swing.JPanel {
         lblNPaciente = new javax.swing.JLabel();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
         comboboxRosado1 = new OtrasClases.ComboboxRosado();
-        jScrollPane1 = new javax.swing.JScrollPane();
-        textAreaRedondeado1 = new OtrasClases.TextAreaRedondeado();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
+        lblPatologia = new javax.swing.JLabel();
+        lblReceta = new javax.swing.JLabel();
 
         setMinimumSize(new java.awt.Dimension(1134, 733));
         setPreferredSize(new java.awt.Dimension(1134, 733));
@@ -318,23 +322,34 @@ public class PExpedientes extends javax.swing.JPanel {
         panelRedondeado2.setRoundTopRight(50);
         panelRedondeado2.setLayout(null);
 
+        comboboxRosado1.setBackground(new java.awt.Color(227, 209, 232));
+        comboboxRosado1.setLabeText("");
         comboboxRosado1.setPreferredSize(new java.awt.Dimension(200, 34));
         panelRedondeado2.add(comboboxRosado1);
         comboboxRosado1.setBounds(30, 50, 200, 34);
 
-        textAreaRedondeado1.setBackground(new java.awt.Color(227, 209, 232));
-        textAreaRedondeado1.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(0, 0, 0), 1, true));
-        textAreaRedondeado1.setForeground(new java.awt.Color(132, 116, 161));
-        textAreaRedondeado1.setLineWrap(true);
-        textAreaRedondeado1.setRows(3);
-        textAreaRedondeado1.setMaximumSize(new java.awt.Dimension(999, 999));
-        textAreaRedondeado1.setMinimumSize(new java.awt.Dimension(250, 200));
-        textAreaRedondeado1.setPreferredSize(new java.awt.Dimension(250, 125));
-        textAreaRedondeado1.setRadius(15);
-        jScrollPane1.setViewportView(textAreaRedondeado1);
+        jScrollPane2.setBorder(null);
+        jScrollPane2.setHorizontalScrollBarPolicy(javax.swing.ScrollPaneConstants.HORIZONTAL_SCROLLBAR_NEVER);
+        jScrollPane2.setVerticalScrollBarPolicy(javax.swing.ScrollPaneConstants.VERTICAL_SCROLLBAR_NEVER);
 
-        panelRedondeado2.add(jScrollPane1);
-        jScrollPane1.setBounds(30, 120, 720, 90);
+        jTextArea1.setBackground(new java.awt.Color(227, 209, 232));
+        jTextArea1.setColumns(20);
+        jTextArea1.setForeground(new java.awt.Color(132, 116, 161));
+        jTextArea1.setRows(5);
+        jScrollPane2.setViewportView(jTextArea1);
+
+        panelRedondeado2.add(jScrollPane2);
+        jScrollPane2.setBounds(30, 140, 770, 60);
+
+        lblPatologia.setForeground(new java.awt.Color(132, 116, 161));
+        lblPatologia.setText("Tipo de patología");
+        panelRedondeado2.add(lblPatologia);
+        lblPatologia.setBounds(30, 20, 180, 15);
+
+        lblReceta.setForeground(new java.awt.Color(132, 116, 161));
+        lblReceta.setText("Recetas/Medicamentos");
+        panelRedondeado2.add(lblReceta);
+        lblReceta.setBounds(30, 110, 180, 15);
 
         jPanel8.add(panelRedondeado2);
 
@@ -379,19 +394,21 @@ public class PExpedientes extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel6;
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
-    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTextArea jTextArea1;
     private javax.swing.JLabel lblApellidos;
     private javax.swing.JLabel lblDUI;
     private javax.swing.JLabel lblGenero;
     private javax.swing.JLabel lblNPaciente;
     private javax.swing.JLabel lblNombres;
     private javax.swing.JLabel lblParentesco;
+    private javax.swing.JLabel lblPatologia;
+    private javax.swing.JLabel lblReceta;
     private javax.swing.JLabel lblVerOdontograma;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private OtrasClases.PanelRedondeado panelRedondeado2;
     private OtrasClases.PanelRedondeado panelRedondeado3;
     private OtrasClases.PanelRedondeado panelRedondeado4;
-    private OtrasClases.TextAreaRedondeado textAreaRedondeado1;
     private OtrasClases.JtextFieldPersonalizado txtApellidos;
     private OtrasClases.JtextFieldPersonalizado txtDUI;
     private OtrasClases.JtextFieldPersonalizado txtNPaciente;
