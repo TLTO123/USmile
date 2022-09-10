@@ -36,6 +36,15 @@ public class FrmLogin extends javax.swing.JFrame {
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
         jLabel2 = new javax.swing.JLabel();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
+        jPanel6 = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        txtUsuario = new javax.swing.JTextField();
+        jPasswordField1 = new javax.swing.JPasswordField();
+        verClave = new javax.swing.JLabel();
+        panelRedondeado4 = new OtrasClases.PanelRedondeado();
+        botonPersonalizado1 = new OtrasClases.BotonPersonalizado();
+        lblRecuperarClave = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setMaximumSize(new java.awt.Dimension(966, 639));
@@ -113,17 +122,57 @@ public class FrmLogin extends javax.swing.JFrame {
         panelRedondeado3.setBackground(new java.awt.Color(200, 240, 239));
         panelRedondeado3.setRoundBottomLeft(50);
         panelRedondeado3.setRoundBottomRight(50);
+        panelRedondeado3.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado3Layout = new javax.swing.GroupLayout(panelRedondeado3);
-        panelRedondeado3.setLayout(panelRedondeado3Layout);
-        panelRedondeado3Layout.setHorizontalGroup(
-            panelRedondeado3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 360, Short.MAX_VALUE)
-        );
-        panelRedondeado3Layout.setVerticalGroup(
-            panelRedondeado3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 390, Short.MAX_VALUE)
-        );
+        jPanel6.setBackground(new java.awt.Color(200, 240, 239));
+        jPanel6.setPreferredSize(new java.awt.Dimension(360, 250));
+        jPanel6.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 1.png"))); // NOI18N
+        jPanel6.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 90, -1, 20));
+
+        jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 1.png"))); // NOI18N
+        jPanel6.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 190, -1, 20));
+
+        txtUsuario.setBackground(new java.awt.Color(200, 240, 239));
+        txtUsuario.setForeground(new java.awt.Color(0, 0, 0));
+        txtUsuario.setBorder(null);
+        jPanel6.add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, 200, -1));
+
+        jPasswordField1.setBackground(new java.awt.Color(200, 240, 239));
+        jPasswordField1.setBorder(null);
+        jPasswordField1.setPreferredSize(new java.awt.Dimension(200, 15));
+        jPanel6.add(jPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 170, -1, 20));
+
+        verClave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/visibility.png"))); // NOI18N
+        jPanel6.add(verClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 170, -1, -1));
+
+        panelRedondeado3.add(jPanel6, java.awt.BorderLayout.PAGE_START);
+
+        panelRedondeado4.setBackground(new java.awt.Color(200, 240, 239));
+        panelRedondeado4.setRoundBottomLeft(50);
+        panelRedondeado4.setRoundBottomRight(50);
+        panelRedondeado4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 10));
+
+        botonPersonalizado1.setBackground(new java.awt.Color(47, 186, 181));
+        botonPersonalizado1.setBorder(null);
+        botonPersonalizado1.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado1.setText("Entrar");
+        botonPersonalizado1.setBorderColor(new java.awt.Color(47, 186, 181));
+        botonPersonalizado1.setColor(new java.awt.Color(47, 186, 181));
+        botonPersonalizado1.setColorClick(new java.awt.Color(12, 177, 172));
+        botonPersonalizado1.setColorOver(new java.awt.Color(12, 177, 172));
+        botonPersonalizado1.setPreferredSize(new java.awt.Dimension(170, 40));
+        botonPersonalizado1.setRadius(15);
+        panelRedondeado4.add(botonPersonalizado1);
+
+        lblRecuperarClave.setForeground(new java.awt.Color(47, 186, 181));
+        lblRecuperarClave.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblRecuperarClave.setText("¿Olvidaste tu contraseña?");
+        lblRecuperarClave.setPreferredSize(new java.awt.Dimension(190, 15));
+        panelRedondeado4.add(lblRecuperarClave);
+
+        panelRedondeado3.add(panelRedondeado4, java.awt.BorderLayout.CENTER);
 
         panelRedondeado1.add(panelRedondeado3, java.awt.BorderLayout.CENTER);
 
@@ -179,15 +228,24 @@ public class FrmLogin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private OtrasClases.BotonPersonalizado botonPersonalizado1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPasswordField jPasswordField1;
+    private javax.swing.JLabel lblRecuperarClave;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private OtrasClases.PanelRedondeado panelRedondeado2;
     private OtrasClases.PanelRedondeado panelRedondeado3;
+    private OtrasClases.PanelRedondeado panelRedondeado4;
+    private javax.swing.JTextField txtUsuario;
+    private javax.swing.JLabel verClave;
     // End of variables declaration//GEN-END:variables
 }
