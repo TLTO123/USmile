@@ -53,11 +53,40 @@ public class PAgenda extends javax.swing.JPanel {
       fuentesDias(diaJueves3);
       fuentesDias(diaViernes3);
       fuentesDias(diaSabado3);
-      fuentesDias(diaDomingo3);     
+      fuentesDias(diaDomingo4);
+      fuentesDias(diaLunes4);
+      fuentesDias(diaMartes4);
+      fuentesDias(diaMiercoles4);
+      fuentesDias(diaJueves4);
+      fuentesDias(diaViernes4);
+      fuentesDias(diaSabado4);
+      fuentesDias(diaDomingo5);
+      fuentesDias(diaLunes5);
+      fuentesDias(diaMartes5);
+      fuentesDias(diaMiercoles5);
+      fuentesDias(diaJueves5);
+      fuentesDias(diaViernes5);
+      fuentesDias(diaSabado5);
+      fuentesInfo(lblFecha1);
+      fuentesInfo(lblHora1);
+      fuentesInfo(lblPaciente1);
+      fuentesInfo(lblEstado1);
+      fuentesInfo(lblFecha2);
+      fuentesInfo(lblHora2);
+      fuentesInfo(lblPaciente2);
+      fuentesInfo(lblEstado2);
+      fuentesInfo(lblFecha3);
+      fuentesInfo(lblHora3);
+      fuentesInfo(lblPaciente3);
+      fuentesInfo(lblEstado3);
     }
     
     void fuentesDias(JLabel label){
         label.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
+    }
+    
+    void fuentesInfo(JLabel label){
+        label.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));        
     }
 
     /**
@@ -116,10 +145,36 @@ public class PAgenda extends javax.swing.JPanel {
         diaViernes3 = new javax.swing.JLabel();
         diaSabado3 = new javax.swing.JLabel();
         diaDomingo3 = new javax.swing.JLabel();
+        diaLunes4 = new javax.swing.JLabel();
+        diaMartes4 = new javax.swing.JLabel();
+        diaMiercoles4 = new javax.swing.JLabel();
+        diaJueves4 = new javax.swing.JLabel();
+        diaViernes4 = new javax.swing.JLabel();
+        diaSabado4 = new javax.swing.JLabel();
+        diaDomingo4 = new javax.swing.JLabel();
+        diaLunes5 = new javax.swing.JLabel();
+        diaMartes5 = new javax.swing.JLabel();
+        diaMiercoles5 = new javax.swing.JLabel();
+        diaJueves5 = new javax.swing.JLabel();
+        diaViernes5 = new javax.swing.JLabel();
+        diaSabado5 = new javax.swing.JLabel();
+        diaDomingo5 = new javax.swing.JLabel();
         jPanel7 = new javax.swing.JPanel();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
+        lblFecha1 = new javax.swing.JLabel();
+        lblHora1 = new javax.swing.JLabel();
+        lblPaciente1 = new javax.swing.JLabel();
+        lblEstado1 = new javax.swing.JLabel();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
+        lblFecha2 = new javax.swing.JLabel();
+        lblHora2 = new javax.swing.JLabel();
+        lblPaciente2 = new javax.swing.JLabel();
+        lblEstado2 = new javax.swing.JLabel();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
+        lblFecha3 = new javax.swing.JLabel();
+        lblHora3 = new javax.swing.JLabel();
+        lblPaciente3 = new javax.swing.JLabel();
+        lblEstado3 = new javax.swing.JLabel();
 
         setMaximumSize(new java.awt.Dimension(1134, 733));
         setMinimumSize(new java.awt.Dimension(1134, 733));
@@ -193,7 +248,7 @@ public class PAgenda extends javax.swing.JPanel {
         jPanel9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 15));
 
         panelRedondeado1.setBackground(new java.awt.Color(224, 244, 243));
-        panelRedondeado1.setPreferredSize(new java.awt.Dimension(655, 460));
+        panelRedondeado1.setPreferredSize(new java.awt.Dimension(655, 465));
         panelRedondeado1.setRoundBottomLeft(50);
         panelRedondeado1.setRoundBottomRight(50);
         panelRedondeado1.setRoundTopLeft(50);
@@ -201,32 +256,32 @@ public class PAgenda extends javax.swing.JPanel {
         panelRedondeado1.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 5.png"))); // NOI18N
-        jLabel2.setPreferredSize(new java.awt.Dimension(10, 460));
+        jLabel2.setPreferredSize(new java.awt.Dimension(10, 465));
         panelRedondeado1.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(85, 0, -1, -1));
 
         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 5.png"))); // NOI18N
         jLabel3.setText("jLabel3");
-        jLabel3.setPreferredSize(new java.awt.Dimension(10, 460));
+        jLabel3.setPreferredSize(new java.awt.Dimension(10, 465));
         panelRedondeado1.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(180, 0, -1, -1));
 
         jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 5.png"))); // NOI18N
         jLabel4.setText("jLabel4");
-        jLabel4.setPreferredSize(new java.awt.Dimension(10, 460));
+        jLabel4.setPreferredSize(new java.awt.Dimension(10, 465));
         panelRedondeado1.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(275, 0, -1, -1));
 
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 5.png"))); // NOI18N
         jLabel5.setText("jLabel5");
-        jLabel5.setPreferredSize(new java.awt.Dimension(10, 460));
+        jLabel5.setPreferredSize(new java.awt.Dimension(10, 465));
         panelRedondeado1.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(370, 0, -1, -1));
 
         jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 5.png"))); // NOI18N
         jLabel6.setText("jLabel6");
-        jLabel6.setPreferredSize(new java.awt.Dimension(10, 460));
+        jLabel6.setPreferredSize(new java.awt.Dimension(10, 465));
         panelRedondeado1.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(465, 0, -1, -1));
 
         jLabel7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 5.png"))); // NOI18N
         jLabel7.setText("jLabel7");
-        jLabel7.setPreferredSize(new java.awt.Dimension(10, 460));
+        jLabel7.setPreferredSize(new java.awt.Dimension(10, 465));
         panelRedondeado1.add(jLabel7, new org.netbeans.lib.awtextra.AbsoluteConstraints(560, 0, -1, -1));
 
         jLabel9.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Line 9.png"))); // NOI18N
@@ -382,6 +437,90 @@ public class PAgenda extends javax.swing.JPanel {
         diaDomingo3.setPreferredSize(new java.awt.Dimension(70, 15));
         panelRedondeado1.add(diaDomingo3, new org.netbeans.lib.awtextra.AbsoluteConstraints(565, 280, -1, -1));
 
+        diaLunes4.setForeground(new java.awt.Color(44, 175, 170));
+        diaLunes4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaLunes4.setText("17");
+        diaLunes4.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaLunes4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 360, -1, -1));
+
+        diaMartes4.setForeground(new java.awt.Color(44, 175, 170));
+        diaMartes4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaMartes4.setText("18");
+        diaMartes4.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaMartes4, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 360, -1, -1));
+
+        diaMiercoles4.setForeground(new java.awt.Color(44, 175, 170));
+        diaMiercoles4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaMiercoles4.setText("19");
+        diaMiercoles4.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaMiercoles4, new org.netbeans.lib.awtextra.AbsoluteConstraints(185, 360, -1, -1));
+
+        diaJueves4.setForeground(new java.awt.Color(44, 175, 170));
+        diaJueves4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaJueves4.setText("20");
+        diaJueves4.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaJueves4, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 360, -1, -1));
+
+        diaViernes4.setForeground(new java.awt.Color(44, 175, 170));
+        diaViernes4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaViernes4.setText("21");
+        diaViernes4.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaViernes4, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 360, -1, -1));
+
+        diaSabado4.setForeground(new java.awt.Color(44, 175, 170));
+        diaSabado4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaSabado4.setText("22");
+        diaSabado4.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaSabado4, new org.netbeans.lib.awtextra.AbsoluteConstraints(472, 360, -1, -1));
+
+        diaDomingo4.setForeground(new java.awt.Color(44, 175, 170));
+        diaDomingo4.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaDomingo4.setText("23");
+        diaDomingo4.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaDomingo4, new org.netbeans.lib.awtextra.AbsoluteConstraints(566, 360, -1, -1));
+
+        diaLunes5.setForeground(new java.awt.Color(44, 175, 170));
+        diaLunes5.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaLunes5.setText("24");
+        diaLunes5.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaLunes5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 440, -1, -1));
+
+        diaMartes5.setForeground(new java.awt.Color(44, 175, 170));
+        diaMartes5.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaMartes5.setText("25");
+        diaMartes5.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaMartes5, new org.netbeans.lib.awtextra.AbsoluteConstraints(90, 440, -1, -1));
+
+        diaMiercoles5.setForeground(new java.awt.Color(44, 175, 170));
+        diaMiercoles5.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaMiercoles5.setText("26");
+        diaMiercoles5.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaMiercoles5, new org.netbeans.lib.awtextra.AbsoluteConstraints(185, 440, -1, -1));
+
+        diaJueves5.setForeground(new java.awt.Color(44, 175, 170));
+        diaJueves5.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaJueves5.setText("27");
+        diaJueves5.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaJueves5, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 440, -1, -1));
+
+        diaViernes5.setForeground(new java.awt.Color(44, 175, 170));
+        diaViernes5.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaViernes5.setText("28");
+        diaViernes5.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaViernes5, new org.netbeans.lib.awtextra.AbsoluteConstraints(375, 440, -1, -1));
+
+        diaSabado5.setForeground(new java.awt.Color(44, 175, 170));
+        diaSabado5.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaSabado5.setText("29");
+        diaSabado5.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaSabado5, new org.netbeans.lib.awtextra.AbsoluteConstraints(470, 440, -1, -1));
+
+        diaDomingo5.setForeground(new java.awt.Color(44, 175, 170));
+        diaDomingo5.setHorizontalAlignment(javax.swing.SwingConstants.TRAILING);
+        diaDomingo5.setText("30");
+        diaDomingo5.setPreferredSize(new java.awt.Dimension(70, 15));
+        panelRedondeado1.add(diaDomingo5, new org.netbeans.lib.awtextra.AbsoluteConstraints(567, 440, -1, -1));
+
         jPanel9.add(panelRedondeado1);
 
         jPanel6.add(jPanel9, java.awt.BorderLayout.CENTER);
@@ -397,17 +536,27 @@ public class PAgenda extends javax.swing.JPanel {
         panelRedondeado2.setRoundBottomRight(50);
         panelRedondeado2.setRoundTopLeft(50);
         panelRedondeado2.setRoundTopRight(50);
+        panelRedondeado2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 30, 18));
 
-        javax.swing.GroupLayout panelRedondeado2Layout = new javax.swing.GroupLayout(panelRedondeado2);
-        panelRedondeado2.setLayout(panelRedondeado2Layout);
-        panelRedondeado2Layout.setHorizontalGroup(
-            panelRedondeado2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
-        panelRedondeado2Layout.setVerticalGroup(
-            panelRedondeado2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 150, Short.MAX_VALUE)
-        );
+        lblFecha1.setForeground(new java.awt.Color(255, 255, 255));
+        lblFecha1.setText("Fecha:");
+        lblFecha1.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado2.add(lblFecha1);
+
+        lblHora1.setForeground(new java.awt.Color(255, 255, 255));
+        lblHora1.setText("Hora:");
+        lblHora1.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado2.add(lblHora1);
+
+        lblPaciente1.setForeground(new java.awt.Color(255, 255, 255));
+        lblPaciente1.setText("Paciente:");
+        lblPaciente1.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado2.add(lblPaciente1);
+
+        lblEstado1.setForeground(new java.awt.Color(255, 255, 255));
+        lblEstado1.setText("Estado:");
+        lblEstado1.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado2.add(lblEstado1);
 
         jPanel7.add(panelRedondeado2);
 
@@ -417,17 +566,27 @@ public class PAgenda extends javax.swing.JPanel {
         panelRedondeado3.setRoundBottomRight(50);
         panelRedondeado3.setRoundTopLeft(50);
         panelRedondeado3.setRoundTopRight(50);
+        panelRedondeado3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 30, 18));
 
-        javax.swing.GroupLayout panelRedondeado3Layout = new javax.swing.GroupLayout(panelRedondeado3);
-        panelRedondeado3.setLayout(panelRedondeado3Layout);
-        panelRedondeado3Layout.setHorizontalGroup(
-            panelRedondeado3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
-        panelRedondeado3Layout.setVerticalGroup(
-            panelRedondeado3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 150, Short.MAX_VALUE)
-        );
+        lblFecha2.setForeground(new java.awt.Color(255, 255, 255));
+        lblFecha2.setText("Fecha:");
+        lblFecha2.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado3.add(lblFecha2);
+
+        lblHora2.setForeground(new java.awt.Color(255, 255, 255));
+        lblHora2.setText("Hora:");
+        lblHora2.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado3.add(lblHora2);
+
+        lblPaciente2.setForeground(new java.awt.Color(255, 255, 255));
+        lblPaciente2.setText("Paciente:");
+        lblPaciente2.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado3.add(lblPaciente2);
+
+        lblEstado2.setForeground(new java.awt.Color(255, 255, 255));
+        lblEstado2.setText("Estado:");
+        lblEstado2.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado3.add(lblEstado2);
 
         jPanel7.add(panelRedondeado3);
 
@@ -437,17 +596,27 @@ public class PAgenda extends javax.swing.JPanel {
         panelRedondeado4.setRoundBottomRight(50);
         panelRedondeado4.setRoundTopLeft(50);
         panelRedondeado4.setRoundTopRight(50);
+        panelRedondeado4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 30, 18));
 
-        javax.swing.GroupLayout panelRedondeado4Layout = new javax.swing.GroupLayout(panelRedondeado4);
-        panelRedondeado4.setLayout(panelRedondeado4Layout);
-        panelRedondeado4Layout.setHorizontalGroup(
-            panelRedondeado4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
-        panelRedondeado4Layout.setVerticalGroup(
-            panelRedondeado4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 150, Short.MAX_VALUE)
-        );
+        lblFecha3.setForeground(new java.awt.Color(255, 255, 255));
+        lblFecha3.setText("Fecha:");
+        lblFecha3.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado4.add(lblFecha3);
+
+        lblHora3.setForeground(new java.awt.Color(255, 255, 255));
+        lblHora3.setText("Hora:");
+        lblHora3.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado4.add(lblHora3);
+
+        lblPaciente3.setForeground(new java.awt.Color(255, 255, 255));
+        lblPaciente3.setText("Paciente:");
+        lblPaciente3.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado4.add(lblPaciente3);
+
+        lblEstado3.setForeground(new java.awt.Color(255, 255, 255));
+        lblEstado3.setText("Estado:");
+        lblEstado3.setPreferredSize(new java.awt.Dimension(250, 15));
+        panelRedondeado4.add(lblEstado3);
 
         jPanel7.add(panelRedondeado4);
 
@@ -467,19 +636,33 @@ public class PAgenda extends javax.swing.JPanel {
     private javax.swing.JLabel diaDomingo1;
     private javax.swing.JLabel diaDomingo2;
     private javax.swing.JLabel diaDomingo3;
+    private javax.swing.JLabel diaDomingo4;
+    private javax.swing.JLabel diaDomingo5;
     private javax.swing.JLabel diaJueves2;
     private javax.swing.JLabel diaJueves3;
+    private javax.swing.JLabel diaJueves4;
+    private javax.swing.JLabel diaJueves5;
     private javax.swing.JLabel diaLunes2;
     private javax.swing.JLabel diaLunes3;
+    private javax.swing.JLabel diaLunes4;
+    private javax.swing.JLabel diaLunes5;
     private javax.swing.JLabel diaMartes2;
     private javax.swing.JLabel diaMartes3;
+    private javax.swing.JLabel diaMartes4;
+    private javax.swing.JLabel diaMartes5;
     private javax.swing.JLabel diaMiercoles2;
     private javax.swing.JLabel diaMiercoles3;
+    private javax.swing.JLabel diaMiercoles4;
+    private javax.swing.JLabel diaMiercoles5;
     private javax.swing.JLabel diaSabado1;
     private javax.swing.JLabel diaSabado2;
     private javax.swing.JLabel diaSabado3;
+    private javax.swing.JLabel diaSabado4;
+    private javax.swing.JLabel diaSabado5;
     private javax.swing.JLabel diaViernes2;
     private javax.swing.JLabel diaViernes3;
+    private javax.swing.JLabel diaViernes4;
+    private javax.swing.JLabel diaViernes5;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
@@ -502,11 +685,23 @@ public class PAgenda extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JLabel lblDomingo;
+    private javax.swing.JLabel lblEstado1;
+    private javax.swing.JLabel lblEstado2;
+    private javax.swing.JLabel lblEstado3;
+    private javax.swing.JLabel lblFecha1;
+    private javax.swing.JLabel lblFecha2;
+    private javax.swing.JLabel lblFecha3;
+    private javax.swing.JLabel lblHora1;
+    private javax.swing.JLabel lblHora2;
+    private javax.swing.JLabel lblHora3;
     private javax.swing.JLabel lblJueves;
     private javax.swing.JLabel lblLunes;
     private javax.swing.JLabel lblMartes;
     private javax.swing.JLabel lblMesAnio;
     private javax.swing.JLabel lblMiercoles;
+    private javax.swing.JLabel lblPaciente1;
+    private javax.swing.JLabel lblPaciente2;
+    private javax.swing.JLabel lblPaciente3;
     private javax.swing.JLabel lblSabado;
     private javax.swing.JLabel lblViernes;
     private OtrasClases.PanelRedondeado panelRedondeado1;
