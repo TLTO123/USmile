@@ -561,6 +561,11 @@ public class FrmPrincipal extends javax.swing.JFrame {
         CerrarSesion.setBackground(new java.awt.Color(47, 186, 181));
         CerrarSesion.setMinimumSize(new java.awt.Dimension(232, 48));
         CerrarSesion.setPreferredSize(new java.awt.Dimension(232, 48));
+        CerrarSesion.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                CerrarSesionMouseClicked(evt);
+            }
+        });
         CerrarSesion.setLayout(null);
 
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -959,6 +964,13 @@ public class FrmPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
          setExtendedState(FrmPrincipal.CROSSHAIR_CURSOR);
     }//GEN-LAST:event_MinimizarMouseClicked
+
+    private void CerrarSesionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CerrarSesionMouseClicked
+        // TODO add your handling code here:
+        FrmLogin login = new FrmLogin();
+        login.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_CerrarSesionMouseClicked
 
     /**
      * @param args the command line arguments

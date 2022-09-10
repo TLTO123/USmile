@@ -4,17 +4,44 @@
  */
 package Vista;
 
+import OtrasClases.Fuentes;
+import OtrasClases.TextPrompt;
+import java.awt.Shape;
+import java.awt.geom.RoundRectangle2D;
+
 /**
  *
  * @author alexm
  */
 public class FrmLogin extends javax.swing.JFrame {
 
+    Fuentes tipoFuente;
+
     /**
      * Creates new form FrmLogin
      */
     public FrmLogin() {
         initComponents();
+        setBounds(0,0, 966,639 );
+        //posicion al centro de la pantalla
+        setLocationRelativeTo(null);
+        Shape forma = new RoundRectangle2D.Double(0,0,this.getBounds().width,this.getBounds().height,27,27);
+        this.setShape(forma);
+        fuentes();
+        TextPrompt ph1 = new TextPrompt("Usuario", txtUsuario);
+        TextPrompt ph2 = new TextPrompt("Contraseña", txtClave);
+        txtClave.setEchoChar('•');
+        
+    }
+    
+    void fuentes(){
+        tipoFuente = new Fuentes();
+        InicioSesion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 26));
+        btnEntrar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        lblRecuperarClave.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        txtUsuario.setFont(tipoFuente.fuente(tipoFuente.DonegalOne, 0, 15));
+        txtClave.setFont(tipoFuente.fuente(tipoFuente.DonegalOne, 0, 15));
+
     }
 
     /**
@@ -27,6 +54,8 @@ public class FrmLogin extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        jPanel7 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
         jPanel2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
@@ -34,36 +63,36 @@ public class FrmLogin extends javax.swing.JFrame {
         jPanel5 = new javax.swing.JPanel();
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
-        jLabel2 = new javax.swing.JLabel();
+        InicioSesion = new javax.swing.JLabel();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
         jPanel6 = new javax.swing.JPanel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         txtUsuario = new javax.swing.JTextField();
-        jPasswordField1 = new javax.swing.JPasswordField();
+        txtClave = new javax.swing.JPasswordField();
         verClave = new javax.swing.JLabel();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
-        botonPersonalizado1 = new OtrasClases.BotonPersonalizado();
+        btnEntrar = new OtrasClases.BotonPersonalizado();
         lblRecuperarClave = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setMaximumSize(new java.awt.Dimension(966, 639));
         setMinimumSize(new java.awt.Dimension(966, 639));
         setUndecorated(true);
 
         jPanel1.setBackground(new java.awt.Color(12, 177, 172));
         jPanel1.setPreferredSize(new java.awt.Dimension(966, 27));
+        jPanel1.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 966, Short.MAX_VALUE)
-        );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 27, Short.MAX_VALUE)
-        );
+        jPanel7.setBackground(new java.awt.Color(12, 177, 172));
+        jPanel7.setPreferredSize(new java.awt.Dimension(50, 30));
+        jPanel7.setLayout(new java.awt.BorderLayout());
+
+        jLabel2.setBackground(new java.awt.Color(12, 177, 172));
+        jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/X.png"))); // NOI18N
+        jPanel7.add(jLabel2, java.awt.BorderLayout.CENTER);
+
+        jPanel1.add(jPanel7, java.awt.BorderLayout.EAST);
 
         getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
@@ -112,10 +141,10 @@ public class FrmLogin extends javax.swing.JFrame {
         panelRedondeado2.setRoundTopRight(50);
         panelRedondeado2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 60));
 
-        jLabel2.setFont(new java.awt.Font("Dialog", 0, 24)); // NOI18N
-        jLabel2.setForeground(new java.awt.Color(47, 186, 181));
-        jLabel2.setText("INICIO DE SESIÓN");
-        panelRedondeado2.add(jLabel2);
+        InicioSesion.setFont(new java.awt.Font("Dialog", 0, 24)); // NOI18N
+        InicioSesion.setForeground(new java.awt.Color(47, 186, 181));
+        InicioSesion.setText("INICIO DE SESIÓN");
+        panelRedondeado2.add(InicioSesion);
 
         panelRedondeado1.add(panelRedondeado2, java.awt.BorderLayout.PAGE_START);
 
@@ -139,10 +168,10 @@ public class FrmLogin extends javax.swing.JFrame {
         txtUsuario.setBorder(null);
         jPanel6.add(txtUsuario, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 70, 200, -1));
 
-        jPasswordField1.setBackground(new java.awt.Color(200, 240, 239));
-        jPasswordField1.setBorder(null);
-        jPasswordField1.setPreferredSize(new java.awt.Dimension(200, 15));
-        jPanel6.add(jPasswordField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 170, -1, 20));
+        txtClave.setBackground(new java.awt.Color(200, 240, 239));
+        txtClave.setBorder(null);
+        txtClave.setPreferredSize(new java.awt.Dimension(200, 15));
+        jPanel6.add(txtClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 170, -1, 20));
 
         verClave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/visibility.png"))); // NOI18N
         jPanel6.add(verClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 170, -1, -1));
@@ -154,17 +183,17 @@ public class FrmLogin extends javax.swing.JFrame {
         panelRedondeado4.setRoundBottomRight(50);
         panelRedondeado4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 10));
 
-        botonPersonalizado1.setBackground(new java.awt.Color(47, 186, 181));
-        botonPersonalizado1.setBorder(null);
-        botonPersonalizado1.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado1.setText("Entrar");
-        botonPersonalizado1.setBorderColor(new java.awt.Color(47, 186, 181));
-        botonPersonalizado1.setColor(new java.awt.Color(47, 186, 181));
-        botonPersonalizado1.setColorClick(new java.awt.Color(12, 177, 172));
-        botonPersonalizado1.setColorOver(new java.awt.Color(12, 177, 172));
-        botonPersonalizado1.setPreferredSize(new java.awt.Dimension(170, 40));
-        botonPersonalizado1.setRadius(15);
-        panelRedondeado4.add(botonPersonalizado1);
+        btnEntrar.setBackground(new java.awt.Color(47, 186, 181));
+        btnEntrar.setBorder(null);
+        btnEntrar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEntrar.setText("Entrar");
+        btnEntrar.setBorderColor(new java.awt.Color(47, 186, 181));
+        btnEntrar.setColor(new java.awt.Color(47, 186, 181));
+        btnEntrar.setColorClick(new java.awt.Color(12, 177, 172));
+        btnEntrar.setColorOver(new java.awt.Color(12, 177, 172));
+        btnEntrar.setPreferredSize(new java.awt.Dimension(170, 40));
+        btnEntrar.setRadius(15);
+        panelRedondeado4.add(btnEntrar);
 
         lblRecuperarClave.setForeground(new java.awt.Color(47, 186, 181));
         lblRecuperarClave.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
@@ -228,7 +257,8 @@ public class FrmLogin extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private OtrasClases.BotonPersonalizado botonPersonalizado1;
+    private javax.swing.JLabel InicioSesion;
+    private OtrasClases.BotonPersonalizado btnEntrar;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -239,12 +269,13 @@ public class FrmLogin extends javax.swing.JFrame {
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
     private javax.swing.JPanel jPanel6;
-    private javax.swing.JPasswordField jPasswordField1;
+    private javax.swing.JPanel jPanel7;
     private javax.swing.JLabel lblRecuperarClave;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private OtrasClases.PanelRedondeado panelRedondeado2;
     private OtrasClases.PanelRedondeado panelRedondeado3;
     private OtrasClases.PanelRedondeado panelRedondeado4;
+    private javax.swing.JPasswordField txtClave;
     private javax.swing.JTextField txtUsuario;
     private javax.swing.JLabel verClave;
     // End of variables declaration//GEN-END:variables
