@@ -246,7 +246,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
         Configuracion = new javax.swing.JPanel();
         jLabel20 = new javax.swing.JLabel();
         lblConfiguracion = new javax.swing.JLabel();
-        Espacio2 = new javax.swing.JPanel();
         CerrarSesion = new javax.swing.JPanel();
         jLabel24 = new javax.swing.JLabel();
         lblCerrarSesion = new javax.swing.JLabel();
@@ -551,13 +550,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
         OpcionesMenu.add(Configuracion);
         Configuracion.setBounds(0, 393, 232, 48);
 
-        Espacio2.setBackground(new java.awt.Color(47, 186, 181));
-        Espacio2.setMinimumSize(new java.awt.Dimension(232, 48));
-        Espacio2.setPreferredSize(new java.awt.Dimension(232, 48));
-        Espacio2.setLayout(null);
-        OpcionesMenu.add(Espacio2);
-        Espacio2.setBounds(0, 442, 232, 48);
-
         CerrarSesion.setBackground(new java.awt.Color(47, 186, 181));
         CerrarSesion.setMinimumSize(new java.awt.Dimension(232, 48));
         CerrarSesion.setPreferredSize(new java.awt.Dimension(232, 48));
@@ -571,9 +563,9 @@ public class FrmPrincipal extends javax.swing.JFrame {
         jLabel24.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/exit.png"))); // NOI18N
         jLabel24.setToolTipText("");
-        jLabel24.setPreferredSize(new java.awt.Dimension(48, 48));
+        jLabel24.setPreferredSize(new java.awt.Dimension(45, 48));
         CerrarSesion.add(jLabel24);
-        jLabel24.setBounds(5, 0, 48, 48);
+        jLabel24.setBounds(5, 0, 45, 48);
 
         lblCerrarSesion.setForeground(new java.awt.Color(255, 255, 255));
         lblCerrarSesion.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -944,7 +936,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
     private void ConfiguracionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ConfiguracionMouseClicked
         // TODO add your handling code here:
-         menupanel=false;
+        menupanel=false;
         Configuracion.setBackground(Color.white);
         Color color1= new Color(41,186,181);
         jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/confiAzul.png")));
@@ -967,6 +959,20 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
     private void CerrarSesionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_CerrarSesionMouseClicked
         // TODO add your handling code here:
+        menupanel=false;
+        CerrarSesion.setBackground(Color.white);
+        Color color1= new Color(41,186,181);
+        jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/exit azul.png")));
+        lblCerrarSesion.setForeground(color1);
+        HomeAzul();
+        EmpleadosAzul();
+        PacientesAzul();
+        ExpedientesAzul();
+        AgendaAzul();
+        ConsultaAzul();
+        FacturasAzul();
+        UsuariosAzul();
+        ConfiguracionAzul();
         FrmLogin login = new FrmLogin();
         login.setVisible(true);
         this.dispose();
@@ -1019,7 +1025,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
     public static javax.swing.JPanel ContenedorPaneles;
     private javax.swing.JPanel Desplegable;
     private javax.swing.JPanel Empleados;
-    private javax.swing.JPanel Espacio2;
     private javax.swing.JPanel Expedientes;
     private javax.swing.JPanel Facturas;
     private javax.swing.JPanel Home;

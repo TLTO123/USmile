@@ -4,10 +4,16 @@
  */
 package Vista;
 
+import FiveCodMover.FiveCodMoverJFrame;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
+import java.awt.Color;
+import java.awt.Font;
 import java.awt.Shape;
+import java.awt.font.TextAttribute;
 import java.awt.geom.RoundRectangle2D;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  *
@@ -16,6 +22,7 @@ import java.awt.geom.RoundRectangle2D;
 public class FrmLogin extends javax.swing.JFrame {
 
     Fuentes tipoFuente;
+    boolean visibilidadClave=false;
 
     /**
      * Creates new form FrmLogin
@@ -38,7 +45,7 @@ public class FrmLogin extends javax.swing.JFrame {
         tipoFuente = new Fuentes();
         InicioSesion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 26));
         btnEntrar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-        lblRecuperarClave.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        lblRecuperarClave.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
         txtUsuario.setFont(tipoFuente.fuente(tipoFuente.DonegalOne, 0, 15));
         txtClave.setFont(tipoFuente.fuente(tipoFuente.DonegalOne, 0, 15));
 
@@ -81,10 +88,31 @@ public class FrmLogin extends javax.swing.JFrame {
 
         jPanel1.setBackground(new java.awt.Color(12, 177, 172));
         jPanel1.setPreferredSize(new java.awt.Dimension(966, 27));
+        jPanel1.addMouseMotionListener(new java.awt.event.MouseMotionAdapter() {
+            public void mouseDragged(java.awt.event.MouseEvent evt) {
+                jPanel1MouseDragged(evt);
+            }
+        });
+        jPanel1.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mousePressed(java.awt.event.MouseEvent evt) {
+                jPanel1MousePressed(evt);
+            }
+        });
         jPanel1.setLayout(new java.awt.BorderLayout());
 
         jPanel7.setBackground(new java.awt.Color(12, 177, 172));
         jPanel7.setPreferredSize(new java.awt.Dimension(50, 30));
+        jPanel7.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jPanel7MouseClicked(evt);
+            }
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                jPanel7MouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                jPanel7MouseExited(evt);
+            }
+        });
         jPanel7.setLayout(new java.awt.BorderLayout());
 
         jLabel2.setBackground(new java.awt.Color(12, 177, 172));
@@ -173,7 +201,12 @@ public class FrmLogin extends javax.swing.JFrame {
         txtClave.setPreferredSize(new java.awt.Dimension(200, 15));
         jPanel6.add(txtClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 170, -1, 20));
 
-        verClave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/visibility.png"))); // NOI18N
+        verClave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/visibility2.png"))); // NOI18N
+        verClave.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                verClaveMouseClicked(evt);
+            }
+        });
         jPanel6.add(verClave, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 170, -1, -1));
 
         panelRedondeado3.add(jPanel6, java.awt.BorderLayout.PAGE_START);
@@ -181,7 +214,7 @@ public class FrmLogin extends javax.swing.JFrame {
         panelRedondeado4.setBackground(new java.awt.Color(200, 240, 239));
         panelRedondeado4.setRoundBottomLeft(50);
         panelRedondeado4.setRoundBottomRight(50);
-        panelRedondeado4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 10));
+        panelRedondeado4.setLayout(null);
 
         btnEntrar.setBackground(new java.awt.Color(47, 186, 181));
         btnEntrar.setBorder(null);
@@ -194,12 +227,23 @@ public class FrmLogin extends javax.swing.JFrame {
         btnEntrar.setPreferredSize(new java.awt.Dimension(170, 40));
         btnEntrar.setRadius(15);
         panelRedondeado4.add(btnEntrar);
+        btnEntrar.setBounds(95, 10, 170, 40);
 
         lblRecuperarClave.setForeground(new java.awt.Color(47, 186, 181));
         lblRecuperarClave.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         lblRecuperarClave.setText("¿Olvidaste tu contraseña?");
+        lblRecuperarClave.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblRecuperarClave.setPreferredSize(new java.awt.Dimension(190, 15));
+        lblRecuperarClave.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseEntered(java.awt.event.MouseEvent evt) {
+                lblRecuperarClaveMouseEntered(evt);
+            }
+            public void mouseExited(java.awt.event.MouseEvent evt) {
+                lblRecuperarClaveMouseExited(evt);
+            }
+        });
         panelRedondeado4.add(lblRecuperarClave);
+        lblRecuperarClave.setBounds(85, 70, 190, 15);
 
         panelRedondeado3.add(panelRedondeado4, java.awt.BorderLayout.CENTER);
 
@@ -213,6 +257,65 @@ public class FrmLogin extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jPanel1MousePressed(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel1MousePressed
+        // TODO add your handling code here:
+        FiveCodMoverJFrame.MousePressed(evt);
+
+    }//GEN-LAST:event_jPanel1MousePressed
+
+    private void jPanel1MouseDragged(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel1MouseDragged
+        // TODO add your handling code here:
+        FiveCodMoverJFrame.MouseDraggedFrame(evt,this);
+        
+    }//GEN-LAST:event_jPanel1MouseDragged
+
+    private void jPanel7MouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel7MouseEntered
+        // TODO add your handling code here:
+        Color col1 = new Color(47,186,181);
+        jPanel7.setBackground(col1);
+    }//GEN-LAST:event_jPanel7MouseEntered
+
+    private void jPanel7MouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel7MouseExited
+        // TODO add your handling code here:
+        Color col2 = new Color(12,177,172);
+        jPanel7.setBackground(col2);
+    }//GEN-LAST:event_jPanel7MouseExited
+
+    private void jPanel7MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel7MouseClicked
+        // TODO add your handling code here:
+        System.exit(0);
+    }//GEN-LAST:event_jPanel7MouseClicked
+
+    private void lblRecuperarClaveMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblRecuperarClaveMouseEntered
+        // TODO add your handling code here:
+        Font font = lblRecuperarClave.getFont();
+               Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+               attributes.put(TextAttribute.UNDERLINE, TextAttribute.UNDERLINE_ON);
+               lblRecuperarClave.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_lblRecuperarClaveMouseEntered
+
+    private void lblRecuperarClaveMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblRecuperarClaveMouseExited
+        // TODO add your handling code here:
+        Font font = lblRecuperarClave.getFont();
+                Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+                attributes.put(TextAttribute.UNDERLINE, -1);
+                lblRecuperarClave.setFont(font.deriveFont(attributes));
+    }//GEN-LAST:event_lblRecuperarClaveMouseExited
+
+    private void verClaveMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_verClaveMouseClicked
+        // TODO add your handling code here:
+        if (visibilidadClave==false)
+        {
+            visibilidadClave=true;
+            verClave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/visibility_off.png")));
+            txtClave.setEchoChar((char)0); 
+        }else{
+            visibilidadClave=false;
+            verClave.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/visibility2.png")));
+            txtClave.setEchoChar('•');
+        }
+    }//GEN-LAST:event_verClaveMouseClicked
 
     /**
      * @param args the command line arguments
