@@ -27,27 +27,133 @@ public class PConsultas extends javax.swing.JPanel {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
+        jPanel2 = new javax.swing.JPanel();
+        jPanel4 = new javax.swing.JPanel();
+        panelRedondeado1 = new OtrasClases.PanelRedondeado();
+        jPanel5 = new javax.swing.JPanel();
+        botonPersonalizado1 = new OtrasClases.BotonPersonalizado();
+        botonPersonalizado2 = new OtrasClases.BotonPersonalizado();
+        botonPersonalizado3 = new OtrasClases.BotonPersonalizado();
+        botonPersonalizado4 = new OtrasClases.BotonPersonalizado();
+        jPanel3 = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        rSTableMetro1 = new rojerusan.RSTableMetro();
 
         setLayout(new java.awt.BorderLayout());
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel1.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
-        jPanel1.setLayout(jPanel1Layout);
-        jPanel1Layout.setHorizontalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 1134, Short.MAX_VALUE)
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setPreferredSize(new java.awt.Dimension(1134, 400));
+        jPanel2.setLayout(new java.awt.BorderLayout());
+
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setPreferredSize(new java.awt.Dimension(700, 400));
+        jPanel4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 30));
+
+        panelRedondeado1.setBackground(new java.awt.Color(224, 244, 243));
+        panelRedondeado1.setPreferredSize(new java.awt.Dimension(600, 325));
+        panelRedondeado1.setRoundBottomLeft(50);
+        panelRedondeado1.setRoundBottomRight(50);
+        panelRedondeado1.setRoundTopLeft(50);
+        panelRedondeado1.setRoundTopRight(50);
+
+        javax.swing.GroupLayout panelRedondeado1Layout = new javax.swing.GroupLayout(panelRedondeado1);
+        panelRedondeado1.setLayout(panelRedondeado1Layout);
+        panelRedondeado1Layout.setHorizontalGroup(
+            panelRedondeado1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 600, Short.MAX_VALUE)
         );
-        jPanel1Layout.setVerticalGroup(
-            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 733, Short.MAX_VALUE)
+        panelRedondeado1Layout.setVerticalGroup(
+            panelRedondeado1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 325, Short.MAX_VALUE)
         );
+
+        jPanel4.add(panelRedondeado1);
+
+        jPanel2.add(jPanel4, java.awt.BorderLayout.LINE_START);
+
+        jPanel5.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 80, 45));
+
+        botonPersonalizado1.setBackground(new java.awt.Color(136, 201, 199));
+        botonPersonalizado1.setBorder(null);
+        botonPersonalizado1.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado1.setText("Editar consulta");
+        botonPersonalizado1.setBorderColor(new java.awt.Color(136, 201, 199));
+        botonPersonalizado1.setPreferredSize(new java.awt.Dimension(150, 35));
+        botonPersonalizado1.setRadius(15);
+        jPanel5.add(botonPersonalizado1);
+
+        botonPersonalizado2.setBackground(new java.awt.Color(136, 201, 199));
+        botonPersonalizado2.setBorder(null);
+        botonPersonalizado2.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado2.setText("Nueva consulta");
+        botonPersonalizado2.setBorderColor(new java.awt.Color(136, 201, 199));
+        botonPersonalizado2.setPreferredSize(new java.awt.Dimension(150, 35));
+        botonPersonalizado2.setRadius(15);
+        jPanel5.add(botonPersonalizado2);
+
+        botonPersonalizado3.setBackground(new java.awt.Color(136, 201, 199));
+        botonPersonalizado3.setBorder(null);
+        botonPersonalizado3.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado3.setText("Eliminar");
+        botonPersonalizado3.setBorderColor(new java.awt.Color(136, 201, 199));
+        botonPersonalizado3.setPreferredSize(new java.awt.Dimension(150, 35));
+        botonPersonalizado3.setRadius(15);
+        jPanel5.add(botonPersonalizado3);
+
+        botonPersonalizado4.setBackground(new java.awt.Color(136, 201, 199));
+        botonPersonalizado4.setBorder(null);
+        botonPersonalizado4.setForeground(new java.awt.Color(255, 255, 255));
+        botonPersonalizado4.setText("Limpiar campos");
+        botonPersonalizado4.setBorderColor(new java.awt.Color(136, 201, 199));
+        botonPersonalizado4.setPreferredSize(new java.awt.Dimension(150, 35));
+        botonPersonalizado4.setRadius(15);
+        jPanel5.add(botonPersonalizado4);
+
+        jPanel2.add(jPanel5, java.awt.BorderLayout.CENTER);
+
+        jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
+
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        rSTableMetro1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        rSTableMetro1.setPreferredSize(new java.awt.Dimension(500, 30));
+        jScrollPane1.setViewportView(rSTableMetro1);
+
+        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 20, 980, 300));
+
+        jPanel1.add(jPanel3, java.awt.BorderLayout.CENTER);
 
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private OtrasClases.BotonPersonalizado botonPersonalizado1;
+    private OtrasClases.BotonPersonalizado botonPersonalizado2;
+    private OtrasClases.BotonPersonalizado botonPersonalizado3;
+    private OtrasClases.BotonPersonalizado botonPersonalizado4;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JPanel jPanel5;
+    private javax.swing.JScrollPane jScrollPane1;
+    private OtrasClases.PanelRedondeado panelRedondeado1;
+    private rojerusan.RSTableMetro rSTableMetro1;
     // End of variables declaration//GEN-END:variables
 }

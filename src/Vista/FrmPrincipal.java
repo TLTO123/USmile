@@ -896,6 +896,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        new CambiaPanel(ContenedorPaneles, new Paneles.PConsultas());
+        PanelSuperiorBlanco();
     }//GEN-LAST:event_ConsultasMouseClicked
 
     private void FacturasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_FacturasMouseClicked
