@@ -4,17 +4,30 @@
  */
 package Paneles;
 
+import OtrasClases.Fuentes;
+
 /**
  *
  * @author alexm
  */
 public class PConsultas extends javax.swing.JPanel {
 
+       Fuentes tipoFuente;
+    
     /**
      * Creates new form PConsultas
      */
     public PConsultas() {
         initComponents();
+        fuentes();
+    }
+    
+    void fuentes(){
+        tipoFuente = new Fuentes();
+        btnEliminar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnAgregar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnEditar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnLimpiar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
     }
 
     /**
@@ -29,13 +42,27 @@ public class PConsultas extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
+        jPanel11 = new javax.swing.JPanel();
+        jPanel12 = new javax.swing.JPanel();
+        jPanel13 = new javax.swing.JPanel();
+        jPanel14 = new javax.swing.JPanel();
+        jPanel15 = new javax.swing.JPanel();
+        jPanel16 = new javax.swing.JPanel();
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
         jPanel5 = new javax.swing.JPanel();
-        botonPersonalizado1 = new OtrasClases.BotonPersonalizado();
-        botonPersonalizado2 = new OtrasClases.BotonPersonalizado();
-        botonPersonalizado3 = new OtrasClases.BotonPersonalizado();
-        botonPersonalizado4 = new OtrasClases.BotonPersonalizado();
+        jPanel17 = new javax.swing.JPanel();
+        jPanel18 = new javax.swing.JPanel();
+        jPanel19 = new javax.swing.JPanel();
+        btnEditar = new OtrasClases.BotonPersonalizado();
+        btnAgregar = new OtrasClases.BotonPersonalizado();
+        btnEliminar = new OtrasClases.BotonPersonalizado();
+        btnLimpiar = new OtrasClases.BotonPersonalizado();
         jPanel3 = new javax.swing.JPanel();
+        jPanel6 = new javax.swing.JPanel();
+        jPanel7 = new javax.swing.JPanel();
+        jPanel8 = new javax.swing.JPanel();
+        jPanel9 = new javax.swing.JPanel();
+        jPanel10 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
         rSTableMetro1 = new rojerusan.RSTableMetro();
 
@@ -49,11 +76,59 @@ public class PConsultas extends javax.swing.JPanel {
         jPanel2.setLayout(new java.awt.BorderLayout());
 
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel4.setPreferredSize(new java.awt.Dimension(700, 400));
-        jPanel4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 30));
+        jPanel4.setPreferredSize(new java.awt.Dimension(750, 400));
+        jPanel4.setLayout(new java.awt.BorderLayout());
+
+        jPanel11.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel11.setPreferredSize(new java.awt.Dimension(30, 400));
+        jPanel11.setLayout(new java.awt.BorderLayout());
+        jPanel4.add(jPanel11, java.awt.BorderLayout.LINE_START);
+
+        jPanel12.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel12.setPreferredSize(new java.awt.Dimension(30, 400));
+        jPanel12.setLayout(new java.awt.BorderLayout());
+        jPanel4.add(jPanel12, java.awt.BorderLayout.LINE_END);
+
+        jPanel13.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel13.setLayout(new java.awt.BorderLayout());
+
+        jPanel14.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel14.setPreferredSize(new java.awt.Dimension(690, 20));
+
+        javax.swing.GroupLayout jPanel14Layout = new javax.swing.GroupLayout(jPanel14);
+        jPanel14.setLayout(jPanel14Layout);
+        jPanel14Layout.setHorizontalGroup(
+            jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 690, Short.MAX_VALUE)
+        );
+        jPanel14Layout.setVerticalGroup(
+            jPanel14Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 20, Short.MAX_VALUE)
+        );
+
+        jPanel13.add(jPanel14, java.awt.BorderLayout.PAGE_START);
+
+        jPanel15.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel15.setPreferredSize(new java.awt.Dimension(690, 20));
+
+        javax.swing.GroupLayout jPanel15Layout = new javax.swing.GroupLayout(jPanel15);
+        jPanel15.setLayout(jPanel15Layout);
+        jPanel15Layout.setHorizontalGroup(
+            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 690, Short.MAX_VALUE)
+        );
+        jPanel15Layout.setVerticalGroup(
+            jPanel15Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 20, Short.MAX_VALUE)
+        );
+
+        jPanel13.add(jPanel15, java.awt.BorderLayout.PAGE_END);
+
+        jPanel16.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel16.setLayout(new java.awt.BorderLayout());
 
         panelRedondeado1.setBackground(new java.awt.Color(224, 244, 243));
-        panelRedondeado1.setPreferredSize(new java.awt.Dimension(600, 325));
+        panelRedondeado1.setPreferredSize(new java.awt.Dimension(675, 325));
         panelRedondeado1.setRoundBottomLeft(50);
         panelRedondeado1.setRoundBottomRight(50);
         panelRedondeado1.setRoundTopLeft(50);
@@ -63,62 +138,169 @@ public class PConsultas extends javax.swing.JPanel {
         panelRedondeado1.setLayout(panelRedondeado1Layout);
         panelRedondeado1Layout.setHorizontalGroup(
             panelRedondeado1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 600, Short.MAX_VALUE)
+            .addGap(0, 690, Short.MAX_VALUE)
         );
         panelRedondeado1Layout.setVerticalGroup(
             panelRedondeado1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 325, Short.MAX_VALUE)
+            .addGap(0, 360, Short.MAX_VALUE)
         );
 
-        jPanel4.add(panelRedondeado1);
+        jPanel16.add(panelRedondeado1, java.awt.BorderLayout.CENTER);
+
+        jPanel13.add(jPanel16, java.awt.BorderLayout.CENTER);
+
+        jPanel4.add(jPanel13, java.awt.BorderLayout.CENTER);
 
         jPanel2.add(jPanel4, java.awt.BorderLayout.LINE_START);
 
         jPanel5.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 80, 45));
+        jPanel5.setLayout(new java.awt.BorderLayout());
 
-        botonPersonalizado1.setBackground(new java.awt.Color(136, 201, 199));
-        botonPersonalizado1.setBorder(null);
-        botonPersonalizado1.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado1.setText("Editar consulta");
-        botonPersonalizado1.setBorderColor(new java.awt.Color(136, 201, 199));
-        botonPersonalizado1.setPreferredSize(new java.awt.Dimension(150, 35));
-        botonPersonalizado1.setRadius(15);
-        jPanel5.add(botonPersonalizado1);
+        jPanel17.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel17.setPreferredSize(new java.awt.Dimension(30, 400));
 
-        botonPersonalizado2.setBackground(new java.awt.Color(136, 201, 199));
-        botonPersonalizado2.setBorder(null);
-        botonPersonalizado2.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado2.setText("Nueva consulta");
-        botonPersonalizado2.setBorderColor(new java.awt.Color(136, 201, 199));
-        botonPersonalizado2.setPreferredSize(new java.awt.Dimension(150, 35));
-        botonPersonalizado2.setRadius(15);
-        jPanel5.add(botonPersonalizado2);
+        javax.swing.GroupLayout jPanel17Layout = new javax.swing.GroupLayout(jPanel17);
+        jPanel17.setLayout(jPanel17Layout);
+        jPanel17Layout.setHorizontalGroup(
+            jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 30, Short.MAX_VALUE)
+        );
+        jPanel17Layout.setVerticalGroup(
+            jPanel17Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
 
-        botonPersonalizado3.setBackground(new java.awt.Color(136, 201, 199));
-        botonPersonalizado3.setBorder(null);
-        botonPersonalizado3.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado3.setText("Eliminar");
-        botonPersonalizado3.setBorderColor(new java.awt.Color(136, 201, 199));
-        botonPersonalizado3.setPreferredSize(new java.awt.Dimension(150, 35));
-        botonPersonalizado3.setRadius(15);
-        jPanel5.add(botonPersonalizado3);
+        jPanel5.add(jPanel17, java.awt.BorderLayout.LINE_START);
 
-        botonPersonalizado4.setBackground(new java.awt.Color(136, 201, 199));
-        botonPersonalizado4.setBorder(null);
-        botonPersonalizado4.setForeground(new java.awt.Color(255, 255, 255));
-        botonPersonalizado4.setText("Limpiar campos");
-        botonPersonalizado4.setBorderColor(new java.awt.Color(136, 201, 199));
-        botonPersonalizado4.setPreferredSize(new java.awt.Dimension(150, 35));
-        botonPersonalizado4.setRadius(15);
-        jPanel5.add(botonPersonalizado4);
+        jPanel18.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel18.setPreferredSize(new java.awt.Dimension(30, 400));
+
+        javax.swing.GroupLayout jPanel18Layout = new javax.swing.GroupLayout(jPanel18);
+        jPanel18.setLayout(jPanel18Layout);
+        jPanel18Layout.setHorizontalGroup(
+            jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 30, Short.MAX_VALUE)
+        );
+        jPanel18Layout.setVerticalGroup(
+            jPanel18Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 400, Short.MAX_VALUE)
+        );
+
+        jPanel5.add(jPanel18, java.awt.BorderLayout.LINE_END);
+
+        jPanel19.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel19.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 70, 45));
+
+        btnEditar.setBackground(new java.awt.Color(136, 201, 199));
+        btnEditar.setBorder(null);
+        btnEditar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEditar.setText("Editar consulta");
+        btnEditar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnEditar.setColor(new java.awt.Color(136, 201, 199));
+        btnEditar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnEditar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnEditar.setPreferredSize(new java.awt.Dimension(200, 35));
+        btnEditar.setRadius(15);
+        jPanel19.add(btnEditar);
+
+        btnAgregar.setBackground(new java.awt.Color(136, 201, 199));
+        btnAgregar.setBorder(null);
+        btnAgregar.setForeground(new java.awt.Color(255, 255, 255));
+        btnAgregar.setText("Nueva consulta");
+        btnAgregar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnAgregar.setColor(new java.awt.Color(136, 201, 199));
+        btnAgregar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnAgregar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnAgregar.setPreferredSize(new java.awt.Dimension(200, 35));
+        btnAgregar.setRadius(15);
+        jPanel19.add(btnAgregar);
+
+        btnEliminar.setBackground(new java.awt.Color(136, 201, 199));
+        btnEliminar.setBorder(null);
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminar.setText("Eliminar");
+        btnEliminar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnEliminar.setColor(new java.awt.Color(136, 201, 199));
+        btnEliminar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnEliminar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnEliminar.setPreferredSize(new java.awt.Dimension(200, 35));
+        btnEliminar.setRadius(15);
+        jPanel19.add(btnEliminar);
+
+        btnLimpiar.setBackground(new java.awt.Color(136, 201, 199));
+        btnLimpiar.setBorder(null);
+        btnLimpiar.setForeground(new java.awt.Color(255, 255, 255));
+        btnLimpiar.setText("Limpiar campos");
+        btnLimpiar.setBorderColor(new java.awt.Color(136, 201, 199));
+        btnLimpiar.setColor(new java.awt.Color(136, 201, 199));
+        btnLimpiar.setColorClick(new java.awt.Color(47, 186, 181));
+        btnLimpiar.setColorOver(new java.awt.Color(47, 186, 181));
+        btnLimpiar.setPreferredSize(new java.awt.Dimension(200, 35));
+        btnLimpiar.setRadius(15);
+        jPanel19.add(btnLimpiar);
+
+        jPanel5.add(jPanel19, java.awt.BorderLayout.CENTER);
 
         jPanel2.add(jPanel5, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
 
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jPanel3.setLayout(new java.awt.BorderLayout());
+
+        jPanel6.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel6.setPreferredSize(new java.awt.Dimension(120, 333));
+
+        javax.swing.GroupLayout jPanel6Layout = new javax.swing.GroupLayout(jPanel6);
+        jPanel6.setLayout(jPanel6Layout);
+        jPanel6Layout.setHorizontalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 120, Short.MAX_VALUE)
+        );
+        jPanel6Layout.setVerticalGroup(
+            jPanel6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 333, Short.MAX_VALUE)
+        );
+
+        jPanel3.add(jPanel6, java.awt.BorderLayout.LINE_START);
+
+        jPanel7.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel7.setPreferredSize(new java.awt.Dimension(120, 333));
+
+        javax.swing.GroupLayout jPanel7Layout = new javax.swing.GroupLayout(jPanel7);
+        jPanel7.setLayout(jPanel7Layout);
+        jPanel7Layout.setHorizontalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 120, Short.MAX_VALUE)
+        );
+        jPanel7Layout.setVerticalGroup(
+            jPanel7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 333, Short.MAX_VALUE)
+        );
+
+        jPanel3.add(jPanel7, java.awt.BorderLayout.LINE_END);
+
+        jPanel8.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel8.setLayout(new java.awt.BorderLayout());
+
+        jPanel9.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel9.setPreferredSize(new java.awt.Dimension(894, 30));
+
+        javax.swing.GroupLayout jPanel9Layout = new javax.swing.GroupLayout(jPanel9);
+        jPanel9.setLayout(jPanel9Layout);
+        jPanel9Layout.setHorizontalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 894, Short.MAX_VALUE)
+        );
+        jPanel9Layout.setVerticalGroup(
+            jPanel9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 30, Short.MAX_VALUE)
+        );
+
+        jPanel8.add(jPanel9, java.awt.BorderLayout.PAGE_END);
+
+        jPanel10.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel10.setLayout(new java.awt.BorderLayout());
 
         rSTableMetro1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -131,10 +313,23 @@ public class PConsultas extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        rSTableMetro1.setPreferredSize(new java.awt.Dimension(500, 30));
+        rSTableMetro1.setColorBackgoundHead(new java.awt.Color(204, 171, 216));
+        rSTableMetro1.setColorBordeFilas(new java.awt.Color(151, 73, 178));
+        rSTableMetro1.setColorBordeHead(new java.awt.Color(151, 73, 178));
+        rSTableMetro1.setColorFilasBackgound1(new java.awt.Color(230, 214, 234));
+        rSTableMetro1.setColorFilasBackgound2(new java.awt.Color(230, 214, 234));
+        rSTableMetro1.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
+        rSTableMetro1.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
+        rSTableMetro1.setColorSelBackgound(new java.awt.Color(230, 214, 234));
+        rSTableMetro1.setColorSelForeground(new java.awt.Color(0, 0, 0));
+        rSTableMetro1.setPreferredSize(new java.awt.Dimension(500, 20));
         jScrollPane1.setViewportView(rSTableMetro1);
 
-        jPanel3.add(jScrollPane1, new org.netbeans.lib.awtextra.AbsoluteConstraints(70, 20, 980, 300));
+        jPanel10.add(jScrollPane1, java.awt.BorderLayout.CENTER);
+
+        jPanel8.add(jPanel10, java.awt.BorderLayout.CENTER);
+
+        jPanel3.add(jPanel8, java.awt.BorderLayout.CENTER);
 
         jPanel1.add(jPanel3, java.awt.BorderLayout.CENTER);
 
@@ -143,15 +338,29 @@ public class PConsultas extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private OtrasClases.BotonPersonalizado botonPersonalizado1;
-    private OtrasClases.BotonPersonalizado botonPersonalizado2;
-    private OtrasClases.BotonPersonalizado botonPersonalizado3;
-    private OtrasClases.BotonPersonalizado botonPersonalizado4;
+    private OtrasClases.BotonPersonalizado btnAgregar;
+    private OtrasClases.BotonPersonalizado btnEditar;
+    private OtrasClases.BotonPersonalizado btnEliminar;
+    private OtrasClases.BotonPersonalizado btnLimpiar;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JPanel jPanel10;
+    private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel12;
+    private javax.swing.JPanel jPanel13;
+    private javax.swing.JPanel jPanel14;
+    private javax.swing.JPanel jPanel15;
+    private javax.swing.JPanel jPanel16;
+    private javax.swing.JPanel jPanel17;
+    private javax.swing.JPanel jPanel18;
+    private javax.swing.JPanel jPanel19;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
+    private javax.swing.JPanel jPanel6;
+    private javax.swing.JPanel jPanel7;
+    private javax.swing.JPanel jPanel8;
+    private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private rojerusan.RSTableMetro rSTableMetro1;
