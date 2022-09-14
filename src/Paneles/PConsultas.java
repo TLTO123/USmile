@@ -5,6 +5,7 @@
 package Paneles;
 
 import OtrasClases.Fuentes;
+import OtrasClases.TextPrompt;
 
 /**
  *
@@ -20,6 +21,7 @@ public class PConsultas extends javax.swing.JPanel {
     public PConsultas() {
         initComponents();
         fuentes();
+        TextPrompt ph3 = new TextPrompt("Motivo de la consulta", txtMotivo);
     }
     
     void fuentes(){
@@ -28,6 +30,10 @@ public class PConsultas extends javax.swing.JPanel {
         btnAgregar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         btnEditar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         btnLimpiar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        lblD.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));    
+        jLabel1.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));        
+        txtMotivo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        
     }
 
     /**
@@ -49,6 +55,16 @@ public class PConsultas extends javax.swing.JPanel {
         jPanel15 = new javax.swing.JPanel();
         jPanel16 = new javax.swing.JPanel();
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
+        panelRedondeado2 = new OtrasClases.PanelRedondeado();
+        panelRedondeado4 = new OtrasClases.PanelRedondeado();
+        lblD = new javax.swing.JLabel();
+        panelRedondeado3 = new OtrasClases.PanelRedondeado();
+        jPanel20 = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        panelRedondeado5 = new OtrasClases.PanelRedondeado();
+        txtMotivo = new OtrasClases.JtextFieldPersonalizado();
+        cmbExpediente = new OtrasClases.Combobox();
+        cmbCita = new OtrasClases.Combobox();
         jPanel5 = new javax.swing.JPanel();
         jPanel17 = new javax.swing.JPanel();
         jPanel18 = new javax.swing.JPanel();
@@ -133,17 +149,66 @@ public class PConsultas extends javax.swing.JPanel {
         panelRedondeado1.setRoundBottomRight(50);
         panelRedondeado1.setRoundTopLeft(50);
         panelRedondeado1.setRoundTopRight(50);
+        panelRedondeado1.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado1Layout = new javax.swing.GroupLayout(panelRedondeado1);
-        panelRedondeado1.setLayout(panelRedondeado1Layout);
-        panelRedondeado1Layout.setHorizontalGroup(
-            panelRedondeado1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 690, Short.MAX_VALUE)
-        );
-        panelRedondeado1Layout.setVerticalGroup(
-            panelRedondeado1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 360, Short.MAX_VALUE)
-        );
+        panelRedondeado2.setBackground(new java.awt.Color(224, 244, 243));
+        panelRedondeado2.setPreferredSize(new java.awt.Dimension(690, 50));
+        panelRedondeado2.setRoundTopLeft(50);
+        panelRedondeado2.setRoundTopRight(50);
+        panelRedondeado2.setLayout(new java.awt.BorderLayout());
+
+        panelRedondeado4.setBackground(new java.awt.Color(255, 255, 255));
+        panelRedondeado4.setPreferredSize(new java.awt.Dimension(85, 50));
+        panelRedondeado4.setRoundTopLeft(50);
+        panelRedondeado4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 20));
+
+        lblD.setForeground(new java.awt.Color(47, 186, 181));
+        lblD.setText("1");
+        panelRedondeado4.add(lblD);
+
+        panelRedondeado2.add(panelRedondeado4, java.awt.BorderLayout.LINE_START);
+
+        panelRedondeado1.add(panelRedondeado2, java.awt.BorderLayout.PAGE_START);
+
+        panelRedondeado3.setBackground(new java.awt.Color(224, 244, 243));
+        panelRedondeado3.setRoundBottomLeft(50);
+        panelRedondeado3.setRoundBottomRight(50);
+        panelRedondeado3.setLayout(new java.awt.BorderLayout());
+
+        jPanel20.setBackground(new java.awt.Color(224, 244, 243));
+        jPanel20.setPreferredSize(new java.awt.Dimension(690, 60));
+        jPanel20.setLayout(new java.awt.BorderLayout());
+
+        jLabel1.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel1.setText("Información de la consulta");
+        jPanel20.add(jLabel1, java.awt.BorderLayout.CENTER);
+
+        panelRedondeado3.add(jPanel20, java.awt.BorderLayout.PAGE_START);
+
+        panelRedondeado5.setBackground(new java.awt.Color(224, 244, 243));
+        panelRedondeado5.setRoundBottomLeft(50);
+        panelRedondeado5.setRoundBottomRight(50);
+        panelRedondeado5.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 30));
+
+        txtMotivo.setBackground(new java.awt.Color(200, 240, 239));
+        txtMotivo.setForeground(new java.awt.Color(47, 186, 181));
+        txtMotivo.setPreferredSize(new java.awt.Dimension(500, 38));
+        panelRedondeado5.add(txtMotivo);
+
+        cmbExpediente.setBackground(new java.awt.Color(200, 240, 239));
+        cmbExpediente.setLabeText("");
+        cmbExpediente.setPreferredSize(new java.awt.Dimension(500, 35));
+        panelRedondeado5.add(cmbExpediente);
+
+        cmbCita.setBackground(new java.awt.Color(200, 240, 239));
+        cmbCita.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 3, 5, 3));
+        cmbCita.setLabeText("");
+        cmbCita.setPreferredSize(new java.awt.Dimension(500, 35));
+        panelRedondeado5.add(cmbCita);
+
+        panelRedondeado3.add(panelRedondeado5, java.awt.BorderLayout.CENTER);
+
+        panelRedondeado1.add(panelRedondeado3, java.awt.BorderLayout.CENTER);
 
         jPanel16.add(panelRedondeado1, java.awt.BorderLayout.CENTER);
 
@@ -342,6 +407,9 @@ public class PConsultas extends javax.swing.JPanel {
     private OtrasClases.BotonPersonalizado btnEditar;
     private OtrasClases.BotonPersonalizado btnEliminar;
     private OtrasClases.BotonPersonalizado btnLimpiar;
+    private OtrasClases.Combobox cmbCita;
+    private OtrasClases.Combobox cmbExpediente;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
@@ -354,6 +422,7 @@ public class PConsultas extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel18;
     private javax.swing.JPanel jPanel19;
     private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel20;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
     private javax.swing.JPanel jPanel5;
@@ -362,7 +431,13 @@ public class PConsultas extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
     private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JLabel lblD;
     private OtrasClases.PanelRedondeado panelRedondeado1;
+    private OtrasClases.PanelRedondeado panelRedondeado2;
+    private OtrasClases.PanelRedondeado panelRedondeado3;
+    private OtrasClases.PanelRedondeado panelRedondeado4;
+    private OtrasClases.PanelRedondeado panelRedondeado5;
     private rojerusan.RSTableMetro rSTableMetro1;
+    private OtrasClases.JtextFieldPersonalizado txtMotivo;
     // End of variables declaration//GEN-END:variables
 }
