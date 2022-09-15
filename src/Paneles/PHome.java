@@ -5,8 +5,10 @@
  */
 package Paneles;
 
+import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
+import Vista.FrmPrincipal;
 
 /**
  *

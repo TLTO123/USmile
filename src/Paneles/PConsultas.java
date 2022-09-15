@@ -201,7 +201,7 @@ public class PConsultas extends javax.swing.JPanel {
         panelRedondeado5.add(cmbExpediente);
 
         cmbCita.setBackground(new java.awt.Color(200, 240, 239));
-        cmbCita.setBorder(javax.swing.BorderFactory.createEmptyBorder(15, 3, 5, 3));
+        cmbCita.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         cmbCita.setLabeText("");
         cmbCita.setPreferredSize(new java.awt.Dimension(500, 35));
         panelRedondeado5.add(cmbCita);

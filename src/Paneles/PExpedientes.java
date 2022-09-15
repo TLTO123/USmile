@@ -4,7 +4,10 @@
  */
 package Paneles;
 
+import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
+import Vista.FrmLogin;
+import Vista.FrmPrincipal;
 import java.awt.Font;
 import java.awt.font.TextAttribute;
 import java.util.HashMap;
@@ -119,7 +122,7 @@ public class PExpedientes extends javax.swing.JPanel {
 
         lblVerOdontograma.setForeground(new java.awt.Color(132, 116, 161));
         lblVerOdontograma.setText("Ver odontograma");
-        lblVerOdontograma.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblVerOdontograma.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         lblVerOdontograma.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 lblVerOdontogramaMouseEntered(evt);
@@ -137,7 +140,7 @@ public class PExpedientes extends javax.swing.JPanel {
         jPanel4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 20, 10));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/flechaMoradaReves.png"))); // NOI18N
-        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jPanel4.add(jLabel1);
 
         jPanel2.add(jPanel4, java.awt.BorderLayout.LINE_END);
@@ -176,6 +179,11 @@ public class PExpedientes extends javax.swing.JPanel {
         btnGuardar.setColorOver(new java.awt.Color(132, 116, 161));
         btnGuardar.setPreferredSize(new java.awt.Dimension(180, 35));
         btnGuardar.setRadius(15);
+        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarActionPerformed(evt);
+            }
+        });
         jPanel7.add(btnGuardar);
 
         btnVerPaciente.setBackground(new java.awt.Color(204, 171, 216));
@@ -377,6 +385,13 @@ public class PExpedientes extends javax.swing.JPanel {
                 attributes.put(TextAttribute.UNDERLINE, -1);
                 lblVerOdontograma.setFont(font.deriveFont(attributes));
     }//GEN-LAST:event_lblVerOdontogramaMouseExited
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+        NotificacionError error = new NotificacionError(new FrmLogin(), true);
+        NotificacionError.texto.setText("Error al registrar el empleado, favor consultar datos.");
+        error.setVisible(true);
+    }//GEN-LAST:event_btnGuardarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

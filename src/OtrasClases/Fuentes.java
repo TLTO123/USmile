@@ -19,6 +19,7 @@ public class Fuentes {
     public String ITROMATRIC = "ltromatic.ttf";
     public String DonegalOne = "DonegalOne-Regular.ttf";
     public String Inter = "Inter-Bold.ttf";
+    public String InterRegular ="Inter-Regular.ttf";
 
     /* Font.PLAIN = 0 , Font.BOLD = 1 , Font.ITALIC = 2
  * tamanio = float
