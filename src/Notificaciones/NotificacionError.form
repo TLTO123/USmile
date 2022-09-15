@@ -198,10 +198,10 @@
                   <Color blue="3a" green="53" red="cb" type="rgb"/>
                 </Property>
                 <Property name="colorClick" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="d8" green="ab" red="cc" type="rgb"/>
+                  <Color blue="22" green="2a" red="9b" type="rgb"/>
                 </Property>
                 <Property name="colorOver" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
-                  <Color blue="a1" green="74" red="84" type="rgb"/>
+                  <Color blue="22" green="2a" red="9b" type="rgb"/>
                 </Property>
                 <Property name="focusPainted" type="boolean" value="false"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">

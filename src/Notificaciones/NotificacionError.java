@@ -123,8 +123,8 @@ public class NotificacionError extends javax.swing.JDialog {
         btnOK.setBorderColor(new java.awt.Color(203, 83, 58));
         btnOK.setBorderPainted(false);
         btnOK.setColor(new java.awt.Color(203, 83, 58));
-        btnOK.setColorClick(new java.awt.Color(204, 171, 216));
-        btnOK.setColorOver(new java.awt.Color(132, 116, 161));
+        btnOK.setColorClick(new java.awt.Color(155, 42, 34));
+        btnOK.setColorOver(new java.awt.Color(155, 42, 34));
         btnOK.setFocusPainted(false);
         btnOK.setPreferredSize(new java.awt.Dimension(87, 32));
         btnOK.setRadius(15);

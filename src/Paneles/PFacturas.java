@@ -5,6 +5,8 @@
 package Paneles;
 
 import OtrasClases.Fuentes;
+import OtrasClases.TextPrompt;
+import OtrasClases.TextPrompt2;
 
 /**
  *
@@ -20,6 +22,7 @@ public class PFacturas extends javax.swing.JPanel {
     public PFacturas() {
         initComponents();
         fuentes();
+        textPrompt();
     }
     
     void fuentes(){
@@ -27,10 +30,25 @@ public class PFacturas extends javax.swing.JPanel {
         jLabel1.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));
         jLabel6.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));        
         btnGenerar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnGuardar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnEliminar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         jLabel2.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
         jLabel3.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
         jLabel4.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
         jLabel5.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        txtMonto.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtIDFactura.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtCantidad.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        txtTotalParcial.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbTipoTrabajo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbNFactura.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbNConsulta.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbEstado.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+    }
+    
+    void textPrompt(){
+        TextPrompt2 ph2 = new TextPrompt2("Cantidad", txtCantidad);
+        TextPrompt2 ph3 = new TextPrompt2("Total parcial", txtTotalParcial);
     }
 
     /**
@@ -48,9 +66,9 @@ public class PFacturas extends javax.swing.JPanel {
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
         jLabel1 = new javax.swing.JLabel();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
-        combobox1 = new OtrasClases.Combobox();
+        cmbNConsulta = new OtrasClases.Combobox();
         txtMonto = new OtrasClases.JtextFieldPersonalizado();
-        combobox2 = new OtrasClases.Combobox();
+        cmbEstado = new OtrasClases.Combobox();
         txtIDFactura = new OtrasClases.JtextFieldPersonalizado();
         btnGenerar = new OtrasClases.BotonPersonalizado();
         jLabel2 = new javax.swing.JLabel();
@@ -66,6 +84,14 @@ public class PFacturas extends javax.swing.JPanel {
         panelRedondeado5 = new OtrasClases.PanelRedondeado();
         jLabel6 = new javax.swing.JLabel();
         panelRedondeado6 = new OtrasClases.PanelRedondeado();
+        jPanel4 = new javax.swing.JPanel();
+        txtCantidad = new OtrasClases.JtextFieldPersonalizado();
+        cmbTipoTrabajo = new OtrasClases.ComboboxRosado();
+        txtTotalParcial = new OtrasClases.JtextFieldPersonalizado();
+        cmbNFactura = new OtrasClases.ComboboxRosado();
+        panelRedondeado7 = new OtrasClases.PanelRedondeado();
+        btnGuardar = new OtrasClases.BotonPersonalizado();
+        btnEliminar = new OtrasClases.BotonPersonalizado();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -102,10 +128,10 @@ public class PFacturas extends javax.swing.JPanel {
         panelRedondeado3.setRoundBottomRight(50);
         panelRedondeado3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        combobox1.setBackground(new java.awt.Color(200, 240, 239));
-        combobox1.setLabeText("");
-        combobox1.setPreferredSize(new java.awt.Dimension(125, 35));
-        panelRedondeado3.add(combobox1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 35, -1, -1));
+        cmbNConsulta.setBackground(new java.awt.Color(200, 240, 239));
+        cmbNConsulta.setLabeText("");
+        cmbNConsulta.setPreferredSize(new java.awt.Dimension(125, 35));
+        panelRedondeado3.add(cmbNConsulta, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 35, -1, -1));
 
         txtMonto.setBackground(new java.awt.Color(200, 240, 239));
         txtMonto.setForeground(new java.awt.Color(47, 186, 181));
@@ -113,10 +139,10 @@ public class PFacturas extends javax.swing.JPanel {
         txtMonto.setPreferredSize(new java.awt.Dimension(136, 35));
         panelRedondeado3.add(txtMonto, new org.netbeans.lib.awtextra.AbsoluteConstraints(165, 35, -1, -1));
 
-        combobox2.setBackground(new java.awt.Color(200, 240, 239));
-        combobox2.setLabeText("");
-        combobox2.setPreferredSize(new java.awt.Dimension(125, 35));
-        panelRedondeado3.add(combobox2, new org.netbeans.lib.awtextra.AbsoluteConstraints(321, 35, -1, -1));
+        cmbEstado.setBackground(new java.awt.Color(200, 240, 239));
+        cmbEstado.setLabeText("");
+        cmbEstado.setPreferredSize(new java.awt.Dimension(125, 35));
+        panelRedondeado3.add(cmbEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(321, 35, -1, -1));
 
         txtIDFactura.setBackground(new java.awt.Color(200, 240, 239));
         txtIDFactura.setForeground(new java.awt.Color(47, 186, 181));
@@ -236,6 +262,65 @@ public class PFacturas extends javax.swing.JPanel {
         panelRedondeado6.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado6.setRoundBottomLeft(50);
         panelRedondeado6.setRoundBottomRight(50);
+        panelRedondeado6.setLayout(new java.awt.BorderLayout());
+
+        jPanel4.setBackground(new java.awt.Color(243, 235, 243));
+        jPanel4.setPreferredSize(new java.awt.Dimension(100, 200));
+        jPanel4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 10));
+
+        txtCantidad.setBackground(new java.awt.Color(227, 209, 232));
+        txtCantidad.setForeground(new java.awt.Color(132, 116, 161));
+        txtCantidad.setPreferredSize(new java.awt.Dimension(330, 38));
+        jPanel4.add(txtCantidad);
+
+        cmbTipoTrabajo.setBackground(new java.awt.Color(227, 209, 232));
+        cmbTipoTrabajo.setLabeText("");
+        cmbTipoTrabajo.setPreferredSize(new java.awt.Dimension(330, 35));
+        jPanel4.add(cmbTipoTrabajo);
+
+        txtTotalParcial.setBackground(new java.awt.Color(227, 209, 232));
+        txtTotalParcial.setForeground(new java.awt.Color(132, 116, 161));
+        txtTotalParcial.setPreferredSize(new java.awt.Dimension(330, 38));
+        jPanel4.add(txtTotalParcial);
+
+        cmbNFactura.setBackground(new java.awt.Color(227, 209, 232));
+        cmbNFactura.setLabeText("");
+        cmbNFactura.setPreferredSize(new java.awt.Dimension(330, 35));
+        jPanel4.add(cmbNFactura);
+
+        panelRedondeado6.add(jPanel4, java.awt.BorderLayout.PAGE_START);
+
+        panelRedondeado7.setBackground(new java.awt.Color(243, 235, 243));
+        panelRedondeado7.setRoundBottomLeft(50);
+        panelRedondeado7.setRoundBottomRight(50);
+        panelRedondeado7.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 20, 10));
+
+        btnGuardar.setBackground(new java.awt.Color(204, 171, 216));
+        btnGuardar.setBorder(null);
+        btnGuardar.setForeground(new java.awt.Color(255, 255, 255));
+        btnGuardar.setText("Guardar");
+        btnGuardar.setBorderColor(new java.awt.Color(204, 171, 216));
+        btnGuardar.setColor(new java.awt.Color(204, 171, 216));
+        btnGuardar.setColorClick(new java.awt.Color(132, 116, 161));
+        btnGuardar.setColorOver(new java.awt.Color(132, 116, 161));
+        btnGuardar.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnGuardar.setRadius(15);
+        panelRedondeado7.add(btnGuardar);
+
+        btnEliminar.setBackground(new java.awt.Color(204, 171, 216));
+        btnEliminar.setBorder(null);
+        btnEliminar.setForeground(new java.awt.Color(255, 255, 255));
+        btnEliminar.setText("Eliminar");
+        btnEliminar.setBorderColor(new java.awt.Color(204, 171, 216));
+        btnEliminar.setColor(new java.awt.Color(204, 171, 216));
+        btnEliminar.setColorClick(new java.awt.Color(132, 116, 161));
+        btnEliminar.setColorOver(new java.awt.Color(132, 116, 161));
+        btnEliminar.setPreferredSize(new java.awt.Dimension(150, 35));
+        btnEliminar.setRadius(15);
+        panelRedondeado7.add(btnEliminar);
+
+        panelRedondeado6.add(panelRedondeado7, java.awt.BorderLayout.CENTER);
+
         panelRedondeado4.add(panelRedondeado6, java.awt.BorderLayout.CENTER);
 
         jPanel3.add(panelRedondeado4);
@@ -247,9 +332,13 @@ public class PFacturas extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private OtrasClases.BotonPersonalizado btnEliminar;
     private OtrasClases.BotonPersonalizado btnGenerar;
-    private OtrasClases.Combobox combobox1;
-    private OtrasClases.Combobox combobox2;
+    private OtrasClases.BotonPersonalizado btnGuardar;
+    private OtrasClases.Combobox cmbEstado;
+    private OtrasClases.Combobox cmbNConsulta;
+    private OtrasClases.ComboboxRosado cmbNFactura;
+    private OtrasClases.ComboboxRosado cmbTipoTrabajo;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -259,6 +348,7 @@ public class PFacturas extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
     private OtrasClases.PanelRedondeado panelRedondeado1;
@@ -267,9 +357,12 @@ public class PFacturas extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado4;
     private OtrasClases.PanelRedondeado panelRedondeado5;
     private OtrasClases.PanelRedondeado panelRedondeado6;
+    private OtrasClases.PanelRedondeado panelRedondeado7;
     private rojerusan.RSTableMetro rSTableMetro1;
     private rojerusan.RSTableMetro rSTableMetro2;
+    private OtrasClases.JtextFieldPersonalizado txtCantidad;
     private OtrasClases.JtextFieldPersonalizado txtIDFactura;
     private OtrasClases.JtextFieldPersonalizado txtMonto;
+    private OtrasClases.JtextFieldPersonalizado txtTotalParcial;
     // End of variables declaration//GEN-END:variables
 }
