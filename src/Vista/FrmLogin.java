@@ -9,7 +9,9 @@ import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import java.awt.Color;
 import java.awt.Font;
+import java.awt.Image;
 import java.awt.Shape;
+import java.awt.Toolkit;
 import java.awt.font.TextAttribute;
 import java.awt.geom.RoundRectangle2D;
 import java.util.HashMap;
@@ -39,6 +41,11 @@ public class FrmLogin extends javax.swing.JFrame {
         TextPrompt ph2 = new TextPrompt("Contraseña", txtClave);
         txtClave.setEchoChar('•');
         
+    }
+    
+    @Override public Image getIconImage() {
+        Image retValue = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("imagenes/logo U-Smile (2).png"));
+        return retValue;
     }
     
     void fuentes(){
@@ -83,6 +90,8 @@ public class FrmLogin extends javax.swing.JFrame {
         lblRecuperarClave = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("USmile - Inicio de sesión");
+        setIconImage(getIconImage());
         setMinimumSize(new java.awt.Dimension(966, 639));
         setUndecorated(true);
 

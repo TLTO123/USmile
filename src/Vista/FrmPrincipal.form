@@ -173,7 +173,6 @@
                       <SubComponents>
                         <Component class="javax.swing.JLabel" name="jLabel5">
                           <Properties>
-                            <Property name="horizontalAlignment" type="int" value="2"/>
                             <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                               <Image iconType="3" name="/Imagenes/Rectangle 47.png"/>
                             </Property>
@@ -181,12 +180,12 @@
                               <Dimension value="[81, 48]"/>
                             </Property>
                             <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
-                              <Dimension value="[81, 48]"/>
+                              <Dimension value="[42, 48]"/>
                             </Property>
                           </Properties>
                           <Constraints>
                             <Constraint layoutClass="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout" value="org.netbeans.modules.form.compat2.layouts.DesignAbsoluteLayout$AbsoluteConstraintsDescription">
-                              <AbsoluteConstraints x="5" y="0" width="-1" height="-1"/>
+                              <AbsoluteConstraints x="5" y="0" width="42" height="48"/>
                             </Constraint>
                           </Constraints>
                         </Component>

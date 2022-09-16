@@ -48,6 +48,86 @@ public class FrmPrincipal extends javax.swing.JFrame {
         return retValue;
     }
     
+    void tamanioPequenio(){
+       /*Change icons*/
+      Menu.setPreferredSize(new Dimension(164, 639));
+      ContenedorGrande.setPreferredSize(new Dimension(802, 639));
+      jLabel4.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 57_1.png")));
+      jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 47_1.png")));
+      jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 24_1.png")));
+      jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 48_1.png")));
+      jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 28_1.png")));
+      jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 50_1.png")));
+      jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 43_1.png")));
+      jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cart.png")));
+      jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51_1.png")));
+      jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 52_1.png")));
+      jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/exit (1).png")));
+      /*Change the size of the components*/ 
+        jPanel1.setPreferredSize(new Dimension(425,100));
+      /*Home*/
+      Home.setBounds(0,1,164,41);
+      jLabel5.setBounds(0, 2,60, 40);
+      jLabel5.setHorizontalAlignment(jLabel5.CENTER);
+      lblHome.setHorizontalAlignment(lblHome.CENTER);
+      lblHome.setBounds(50,0,90, 40);
+      /*Empleados*/
+      Empleados.setBounds(0,42,164,41);
+      jLabel3.setBounds(0, 0, 60, 40);
+      jLabel3.setHorizontalAlignment(jLabel3.CENTER);
+      lblEmpleado.setHorizontalAlignment(lblEmpleado.CENTER);
+      lblEmpleado.setBounds(64,0,90, 40);
+      /*Pacientes*/
+      Pacientes.setBounds(0,83,164,41);
+      jLabel8.setBounds(0, 0, 60, 40);
+      jLabel8.setHorizontalAlignment(jLabel8.CENTER);
+      lblPacientes.setHorizontalAlignment(lblPacientes.CENTER);
+      lblPacientes.setBounds(62,0,90, 40);
+      /*Expedientes*/
+      Expedientes.setBounds(0,124,164,41);
+      jLabel10.setBounds(0, 0, 60, 40);
+      jLabel10.setHorizontalAlignment(jLabel10.CENTER);
+      lblExpedientes.setHorizontalAlignment(lblExpedientes.CENTER);
+      lblExpedientes.setBounds(62,0,90, 40);
+      /*Agenda*/
+      Agenda.setBounds(0,165,164,41);
+      jLabel12.setBounds(0, 0, 60, 40);
+      jLabel12.setHorizontalAlignment(jLabel12.CENTER);
+      lblAgenda.setHorizontalAlignment(lblAgenda.CENTER);
+      lblAgenda.setBounds(53,0,90, 40);
+      /*Consultas*/
+      Consultas.setBounds(0,206,164,41);
+      jLabel14.setBounds(0, 0, 60, 40);
+      jLabel14.setHorizontalAlignment(jLabel14.CENTER);
+      lblConsultas.setHorizontalAlignment(lblConsultas.CENTER);
+      lblConsultas.setBounds(62,0,90, 40);
+      /*Facturas*/
+      Facturas.setBounds(0,247,164,41);
+      jLabel16.setBounds(0, 0, 60, 40);
+      jLabel16.setHorizontalAlignment(jLabel16.CENTER);
+      lblFacturas.setHorizontalAlignment(lblFacturas.CENTER);
+      lblFacturas.setBounds(58,0,90, 40);
+      /*Usuarios*/
+      Usuarios.setBounds(0,288,164,41);
+      jLabel18.setBounds(0, 0, 60, 40);
+      jLabel18.setHorizontalAlignment(jLabel18.CENTER);
+      lblUsuarios.setHorizontalAlignment(lblUsuarios.CENTER);
+      lblUsuarios.setBounds(58,0,90, 40);
+      /*Configuracion*/
+      Configuracion.setBounds(0,329,164,41);
+      jLabel20.setBounds(0, 0, 60, 40);
+      jLabel20.setHorizontalAlignment(jLabel20.CENTER);
+      lblConfiguracion.setHorizontalAlignment(lblConfiguracion.CENTER);
+      lblConfiguracion.setBounds(62,0,90, 40);
+      /*Cerrar sesion*/
+      CerrarSesion.setBounds(0, 420, CerrarSesion.getWidth(), CerrarSesion.getHeight());
+      jLabel24.setBounds(0, 0, 60, 40);
+      jLabel24.setHorizontalAlignment(jLabel24.CENTER);
+      lblCerrarSesion.setHorizontalAlignment(lblCerrarSesion.CENTER);
+      lblCerrarSesion.setBounds(62,0,90, 40);
+      fuentesLabels();
+    }
+    
     void PanelSuperiorBlanco(){
         Minimizar.setBackground(Color.white);
         Maximizar.setBackground(Color.white);
@@ -64,18 +144,31 @@ public class FrmPrincipal extends javax.swing.JFrame {
     }
     
      void fuentesLabels(){
-          tipoFuente = new Fuentes();
-         lblHome.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblPacientes.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblConsultas.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblAgenda.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblExpedientes.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblFacturas.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblUsuarios.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblConfiguracion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         lblCerrarSesion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
-         
+         tipoFuente = new Fuentes();
+         if (restaurarPantalla==false)
+         {
+            lblHome.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblPacientes.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblConsultas.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblAgenda.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblExpedientes.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblFacturas.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblUsuarios.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblConfiguracion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblCerrarSesion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+         }else{
+           lblHome.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+           lblEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblPacientes.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblConsultas.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblAgenda.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblExpedientes.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblFacturas.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblUsuarios.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblConfiguracion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblCerrarSesion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+         } 
      } 
     
      public void extender() {
@@ -85,7 +178,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         this.setExtendedState(this.getExtendedState() | this.MAXIMIZED_BOTH);
     }
      
-     void MenuDesplegable(){
+     void MenuDesplegableNormal(){
          if (estadoMenu==true) {
              Menu.setSize(232, 768);
               Thread th = new Thread() {
@@ -133,11 +226,66 @@ public class FrmPrincipal extends javax.swing.JFrame {
         
       }
      
+     void MenuDesplegablePequenio(){
+         if (estadoMenu==true) {
+             Menu.setSize(164,639);
+              Thread th = new Thread() {
+                @Override
+                public void run(){
+                    try {  
+                        for ( int i = 164; i >= 50; i--){
+                            Thread.sleep(1);
+                            Menu.setSize(i, 639);
+                            a++;
+                        }
+                         
+                    } catch (Exception e) {
+                        JOptionPane.showMessageDialog(null, e);
+                    }
+                }
+            };th.start();
+            estadoMenu=false;
+            Menu.setPreferredSize(new Dimension(50,639));
+            jPanel1.setPreferredSize(new Dimension(425,100));
+            ContenedorPaneles.setPreferredSize(new Dimension(1361,733));
+            SwingUtilities.updateComponentTreeUI(Menu); 
+
+         }else{
+             ContenedorPaneles.setPreferredSize(new Dimension(1184,733));
+             Thread th = new Thread(){
+                @Override
+                public void run(){
+                    try {
+                        for (int i = 50; i <= 164; i++){
+                            Thread.sleep(1);
+                            Menu.setSize(i, 768);
+                        }
+                        
+                    } catch (Exception e) {
+                        JOptionPane.showMessageDialog(null, e);
+                    }
+                }
+            };th.start();
+            Menu.setPreferredSize(new Dimension(164,639));
+            jPanel1.setPreferredSize(new Dimension(284,100));
+            SwingUtilities.updateComponentTreeUI(Menu); 
+            estadoMenu=true;
+         }         
+                 
+        
+      }
+     
      void HomeAzul(){
          Color color1= new Color(41,186,181);
          Home.setBackground(color1);
          lblHome.setForeground(Color.white);
-         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/HomeBlanco.png")));
+         if (restaurarPantalla==false)
+         {
+            jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/HomeBlanco.png")));
+
+         }else{
+            jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 47Blanco.png")));
+         }
 
       }
      
@@ -145,63 +293,117 @@ public class FrmPrincipal extends javax.swing.JFrame {
          Color color1= new Color(41,186,181);
          Empleados.setBackground(color1);
          lblEmpleado.setForeground(Color.white);
-         jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 48.png")));
+         if (restaurarPantalla==false)
+         {
+           jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 48.png")));
+
+         }else{
+          jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 48_1.png")));
+         }
      }
      
      void PacientesAzul(){
          Color color1= new Color(41,186,181);
          Pacientes.setBackground(color1);
          lblPacientes.setForeground(Color.white);
-         jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 24.png")));
+         if (restaurarPantalla==false)
+         {
+             jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 24.png")));
+         }else{
+             jLabel8.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 24_1.png")));
+         }
+         
      }
      
      void ExpedientesAzul(){
          Color color1= new Color(41,186,181);
          Expedientes.setBackground(color1);
          lblExpedientes.setForeground(Color.white);
-         jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 28.png")));
+         if (restaurarPantalla==false)
+         {
+             jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 28.png")));
+         }else{
+             jLabel10.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 28_1.png")));
+         }
+         
      }
      
      void AgendaAzul(){
          Color color1= new Color(41,186,181);
          Agenda.setBackground(color1);
          lblAgenda.setForeground(Color.white);
-         jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 50.png")));
+         if (restaurarPantalla==false)
+         {
+             jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 50.png")));
+         }else{
+             jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 50_1.png")));
+         }
+         
      }
      
      void ConsultaAzul(){
          Color color1= new Color(41,186,181);
          Consultas.setBackground(color1);
          lblConsultas.setForeground(Color.white);
-         jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 43.png")));
+         if (restaurarPantalla==false)
+         {
+             jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 43.png")));
+         }else{
+             jLabel14.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 43_1.png")));
+         }
+         
      }
      
      void FacturasAzul(){
          Color color1= new Color(41,186,181);
          Facturas.setBackground(color1);
          lblFacturas.setForeground(Color.white);
-         jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cart (1).png")));
+         if (restaurarPantalla==false)
+         {
+             jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cart (1).png")));
+         }else{
+             jLabel16.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/cart.png")));
+         }
+         
      }
      
      void UsuariosAzul(){
          Color color1= new Color(41,186,181);
          Usuarios.setBackground(color1);
          lblUsuarios.setForeground(Color.white);
-         jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51.png")));
+         if (restaurarPantalla==false)
+         {
+             jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51.png")));
+         }else{
+             jLabel18.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51_1.png")));
+         }
+         
      }
      
      void ConfiguracionAzul(){
          Color color1= new Color(41,186,181);
          Configuracion.setBackground(color1);
          lblConfiguracion.setForeground(Color.white);
-         jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 52.png")));
+         if (restaurarPantalla==false)
+         {
+             jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 52.png")));
+         }else{
+             jLabel20.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 52_1.png")));
+         }
+         
      }
      
      void CerrarSesionAzul(){
          Color color1= new Color(41,186,181);
          CerrarSesion.setBackground(color1);
          lblCerrarSesion.setForeground(Color.white);
-         jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/exit.png")));
+         if (restaurarPantalla==false)
+         {
+             jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/exit.png")));
+         }else{
+             jLabel24.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/exit (1).png")));
+         }
+         
      }
 
     /**
@@ -307,12 +509,11 @@ public class FrmPrincipal extends javax.swing.JFrame {
         });
         Home.setLayout(null);
 
-        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 47.png"))); // NOI18N
         jLabel5.setMaximumSize(new java.awt.Dimension(81, 48));
-        jLabel5.setPreferredSize(new java.awt.Dimension(81, 48));
+        jLabel5.setPreferredSize(new java.awt.Dimension(42, 48));
         Home.add(jLabel5);
-        jLabel5.setBounds(5, 0, 81, 48);
+        jLabel5.setBounds(5, 0, 42, 48);
 
         lblHome.setForeground(new java.awt.Color(47, 186, 181));
         lblHome.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
@@ -749,7 +950,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
 
     private void jLabel4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel4MouseClicked
         // TODO add your handling code here:
-        MenuDesplegable();
+        if (restaurarPantalla==false)
+        {
+            MenuDesplegableNormal();
+        }else{
+            MenuDesplegablePequenio();
+        }
     }//GEN-LAST:event_jLabel4MouseClicked
 
     private void MaximizarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_MaximizarMouseClicked
@@ -760,6 +966,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
              this.setBounds(0,0,966,639);
              setLocationRelativeTo(null);
              this.setShape(new RoundRectangle2D.Double(0, 0, this.getWidth(), this.getHeight(), 27, 27));
+            tamanioPequenio();
             }else{
             restaurarPantalla=false;
             jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/restaurar.png")));
@@ -805,7 +1012,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
         menupanel=true;
         Home.setBackground(Color.white);
         Color color1= new Color(41,186,181);
-        jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 47.png")));
+        if (restaurarPantalla==false)
+        {
+            jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 47.png")));
+        }else{
+            jLabel5.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 47_1.png")));
+        }
         lblHome.setForeground(color1);
         EmpleadosAzul();
         PacientesAzul();
