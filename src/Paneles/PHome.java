@@ -9,6 +9,11 @@ import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import Vista.FrmPrincipal;
+import java.awt.Dimension;
+import javax.swing.JOptionPane;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  *
@@ -23,18 +28,121 @@ public class PHome extends javax.swing.JPanel {
      */
     public PHome() {
         initComponents();
-        tipoFuente = new Fuentes();
-        txtBuscar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+        fuentes();
         TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
-        lblBienvenida.setFont(tipoFuente.fuente(tipoFuente.DonegalOne, 0, 25));
-        lblAgendaDia.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 27));
-        jLabel3.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
-        jLabel4.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
-        jLabel5.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
-        jLabel6.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
-        jLabel7.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
-        jLabel8.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
+        setJTexFieldChanged(txtcambioTamaño);
     }
+    
+    public PHome(int tamanio){
+        initComponents();
+        fuentes();
+        TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
+        tamanioPequeño();
+        setJTexFieldChanged(txtcambioTamaño);
+    }
+    
+     void fuentes(){
+         tipoFuente = new Fuentes();
+         txtBuscar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+         lblBienvenida.setFont(tipoFuente.fuente(tipoFuente.DonegalOne, 0, 25));
+         lblAgendaDia.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 27));
+         jLabel3.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
+         jLabel4.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
+         jLabel5.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
+         jLabel6.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
+         jLabel7.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
+         jLabel8.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
+     }
+     
+     void fuentesPequenio(){
+         tipoFuente = new Fuentes();
+         txtBuscar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 11));
+         lblBienvenida.setFont(tipoFuente.fuente(tipoFuente.DonegalOne, 0, 20));
+         lblAgendaDia.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 23));
+         jLabel3.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 14));
+         jLabel4.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+         jLabel5.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 14));
+         jLabel6.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+         jLabel7.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 14));
+         jLabel8.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+     }
+    
+        private void setJTexFieldChanged(JTextField txt)
+    {
+        DocumentListener documentListener = new DocumentListener() {
+
+        @Override
+        public void changedUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+
+        @Override
+        public void insertUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+
+        @Override
+        public void removeUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+        };
+        txt.getDocument().addDocumentListener(documentListener);
+
+    }
+
+    private void printIt(DocumentEvent documentEvent) {
+        DocumentEvent.EventType type = documentEvent.getType();
+
+        if (type.equals(DocumentEvent.EventType.CHANGE))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+        else if (type.equals(DocumentEvent.EventType.INSERT))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+        else if (type.equals(DocumentEvent.EventType.REMOVE))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+    }
+
+    private void txtEjemploJTextFieldChanged()
+    {
+        if (txtcambioTamaño.getText().equals("Uhlelo"))
+        {
+          tamanioPequeño();
+
+        }else if (txtcambioTamaño.getText().equals("Uhlelo2"))
+        {
+            TamanioNormal();
+        }
+    }
+    
+    void tamanioPequeño(){
+        fuentesPequenio();
+        Contenedor1.setPreferredSize(new Dimension(377,658));
+        txtBuscar.setBounds(txtBuscar.getX(), txtBuscar.getY(), 285, 35);
+        Buscador.setPreferredSize(new Dimension(377,50));
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 58_1.png")));
+        jLabel2.setPreferredSize(new Dimension(377,193));
+        panelRedondeado1.setPreferredSize(new Dimension(327,100));
+        panelRedondeado4.setPreferredSize(new Dimension(327,100));
+        panelRedondeado7.setPreferredSize(new Dimension(327,100));
+    }
+    
+    void TamanioNormal(){
+        fuentes();
+        Contenedor1.setPreferredSize(new Dimension(650,733));
+        txtBuscar.setBounds(txtBuscar.getX(), txtBuscar.getY(), 580, 35);
+        Buscador.setPreferredSize(new Dimension(377,50));
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 58.png")));
+        jLabel2.setPreferredSize(new Dimension(507,229));
+        panelRedondeado1.setPreferredSize(new Dimension(400,100));
+        panelRedondeado4.setPreferredSize(new Dimension(400,100));
+        panelRedondeado7.setPreferredSize(new Dimension(400,100));
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -54,6 +162,7 @@ public class PHome extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         lblBienvenida = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
+        txtcambioTamaño = new javax.swing.JTextField();
         Contenedor2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         lblAgendaDia = new javax.swing.JLabel();
@@ -112,16 +221,18 @@ public class PHome extends javax.swing.JPanel {
 
         Buscador.setBackground(new java.awt.Color(255, 255, 255));
         Buscador.setPreferredSize(new java.awt.Dimension(650, 50));
+        Buscador.setLayout(null);
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 53 (1).png"))); // NOI18N
         jLabel1.setMaximumSize(new java.awt.Dimension(1000, 1000));
         Buscador.add(jLabel1);
+        jLabel1.setBounds(17, 7, 31, 32);
 
         txtBuscar.setBackground(new java.awt.Color(200, 240, 239));
         txtBuscar.setForeground(new java.awt.Color(47, 186, 181));
-        txtBuscar.setOpaque(true);
         txtBuscar.setPreferredSize(new java.awt.Dimension(580, 36));
         Buscador.add(txtBuscar);
+        txtBuscar.setBounds(53, 5, 580, 36);
 
         jPanel2.add(Buscador, java.awt.BorderLayout.PAGE_START);
 
@@ -132,6 +243,9 @@ public class PHome extends javax.swing.JPanel {
 
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 58.png"))); // NOI18N
+
+        txtcambioTamaño.setEditable(false);
+        txtcambioTamaño.setText("jTextField1");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -146,6 +260,10 @@ public class PHome extends javax.swing.JPanel {
                         .addContainerGap()
                         .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
                 .addContainerGap())
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGap(294, 294, 294)
+                .addComponent(txtcambioTamaño, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -154,7 +272,9 @@ public class PHome extends javax.swing.JPanel {
                 .addComponent(lblBienvenida, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(39, 39, 39)
                 .addComponent(jLabel2)
-                .addContainerGap(319, Short.MAX_VALUE))
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 288, Short.MAX_VALUE)
+                .addComponent(txtcambioTamaño, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap())
         );
 
         jPanel2.add(jPanel1, java.awt.BorderLayout.CENTER);
@@ -405,5 +525,6 @@ public class PHome extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado8;
     private OtrasClases.PanelRedondeado panelRedondeado9;
     private OtrasClases.JtextFieldPersonalizado txtBuscar;
+    public static javax.swing.JTextField txtcambioTamaño;
     // End of variables declaration//GEN-END:variables
 }
