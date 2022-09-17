@@ -30,15 +30,17 @@ public class PHome extends javax.swing.JPanel {
         initComponents();
         fuentes();
         TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
-        setJTexFieldChanged(txtcambioTamaño);
+        setJTexFieldChanged(txtcambioTamanio);
+        txtcambioTamanio.setVisible(false);
     }
     
     public PHome(int tamanio){
         initComponents();
         fuentes();
         TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
-        tamanioPequeño();
-        setJTexFieldChanged(txtcambioTamaño);
+        tamanioPequenio();
+        setJTexFieldChanged(txtcambioTamanio);
+        txtcambioTamanio.setVisible(false);
     }
     
      void fuentes(){
@@ -109,17 +111,17 @@ public class PHome extends javax.swing.JPanel {
 
     private void txtEjemploJTextFieldChanged()
     {
-        if (txtcambioTamaño.getText().equals("Uhlelo"))
+        if (txtcambioTamanio.getText().equals("Uhlelo"))
         {
-          tamanioPequeño();
+          tamanioPequenio();
 
-        }else if (txtcambioTamaño.getText().equals("Uhlelo2"))
+        }else if (txtcambioTamanio.getText().equals("Uhlelo2"))
         {
             TamanioNormal();
         }
     }
     
-    void tamanioPequeño(){
+    void tamanioPequenio(){
         fuentesPequenio();
         Contenedor1.setPreferredSize(new Dimension(377,658));
         txtBuscar.setBounds(txtBuscar.getX(), txtBuscar.getY(), 285, 35);
@@ -162,7 +164,7 @@ public class PHome extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         lblBienvenida = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
-        txtcambioTamaño = new javax.swing.JTextField();
+        txtcambioTamanio = new javax.swing.JTextField();
         Contenedor2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         lblAgendaDia = new javax.swing.JLabel();
@@ -244,8 +246,8 @@ public class PHome extends javax.swing.JPanel {
         jLabel2.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 58.png"))); // NOI18N
 
-        txtcambioTamaño.setEditable(false);
-        txtcambioTamaño.setText("jTextField1");
+        txtcambioTamanio.setEditable(false);
+        txtcambioTamanio.setText("jTextField1");
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
@@ -262,7 +264,7 @@ public class PHome extends javax.swing.JPanel {
                 .addContainerGap())
             .addGroup(jPanel1Layout.createSequentialGroup()
                 .addGap(294, 294, 294)
-                .addComponent(txtcambioTamaño, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtcambioTamanio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
@@ -273,7 +275,7 @@ public class PHome extends javax.swing.JPanel {
                 .addGap(39, 39, 39)
                 .addComponent(jLabel2)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 288, Short.MAX_VALUE)
-                .addComponent(txtcambioTamaño, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addComponent(txtcambioTamanio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
@@ -525,6 +527,6 @@ public class PHome extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado8;
     private OtrasClases.PanelRedondeado panelRedondeado9;
     private OtrasClases.JtextFieldPersonalizado txtBuscar;
-    public static javax.swing.JTextField txtcambioTamaño;
+    public static javax.swing.JTextField txtcambioTamanio;
     // End of variables declaration//GEN-END:variables
 }

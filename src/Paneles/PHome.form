@@ -170,7 +170,7 @@
                       </Group>
                       <Group type="102" alignment="0" attributes="0">
                           <EmptySpace min="-2" pref="294" max="-2" attributes="0"/>
-                          <Component id="txtcambioTamaño" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtcambioTamanio" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="32767" attributes="0"/>
                       </Group>
                   </Group>
@@ -183,7 +183,7 @@
                           <EmptySpace min="-2" pref="39" max="-2" attributes="0"/>
                           <Component id="jLabel2" min="-2" max="-2" attributes="0"/>
                           <EmptySpace pref="288" max="32767" attributes="0"/>
-                          <Component id="txtcambioTamaño" min="-2" max="-2" attributes="0"/>
+                          <Component id="txtcambioTamanio" min="-2" max="-2" attributes="0"/>
                           <EmptySpace max="-2" attributes="0"/>
                       </Group>
                   </Group>
@@ -206,7 +206,7 @@
                     </Property>
                   </Properties>
                 </Component>
-                <Component class="javax.swing.JTextField" name="txtcambioTama&#xf1;o">
+                <Component class="javax.swing.JTextField" name="txtcambioTamanio">
                   <Properties>
                     <Property name="editable" type="boolean" value="false"/>
                     <Property name="text" type="java.lang.String" value="jTextField1"/>

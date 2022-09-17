@@ -7,6 +7,10 @@ package Paneles;
 import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import Vista.FrmPrincipal;
+import java.awt.Dimension;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  *
@@ -24,6 +28,96 @@ public class PMenuEmpleados extends javax.swing.JPanel {
         tipoFuente = new Fuentes();
         btnEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
         btnDentista.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
+        setJTexFieldChanged(txtcambioTamanio);
+        txtcambioTamanio.setVisible(false);
+    }
+    
+    public PMenuEmpleados(int tamanio){
+        initComponents();
+        tipoFuente = new Fuentes();
+        setJTexFieldChanged(txtcambioTamanio);
+        tamanioPequenio();
+        txtcambioTamanio.setVisible(false);
+    }
+    
+    private void setJTexFieldChanged(JTextField txt)
+    {
+        DocumentListener documentListener = new DocumentListener() {
+
+        @Override
+        public void changedUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+
+        @Override
+        public void insertUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+
+        @Override
+        public void removeUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+        };
+        txt.getDocument().addDocumentListener(documentListener);
+
+    }
+
+    private void printIt(DocumentEvent documentEvent) {
+        DocumentEvent.EventType type = documentEvent.getType();
+
+        if (type.equals(DocumentEvent.EventType.CHANGE))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+        else if (type.equals(DocumentEvent.EventType.INSERT))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+        else if (type.equals(DocumentEvent.EventType.REMOVE))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+    }
+
+    private void txtEjemploJTextFieldChanged()
+    {
+        if (txtcambioTamanio.getText().equals("Uhlelo"))
+        {
+          tamanioPequenio();
+
+        }else if (txtcambioTamanio.getText().equals("Uhlelo2"))
+        {
+            TamanioNormal();
+        }
+    }
+    
+    void tamanioPequenio(){
+        panelRedondeado2.setPreferredSize(new Dimension(282,500));
+        panelRedondeado1.setPreferredSize(new Dimension(282,500));
+        jLabel2.setPreferredSize(new Dimension(270,183));
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 101.png")));
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 102.png")));
+        jLabel3.setHorizontalAlignment(jLabel3.CENTER);
+        jLabel3.setPreferredSize(new Dimension(270,183));
+        btnDentista.setPreferredSize(new Dimension(150,44));
+        btnEmpleado.setPreferredSize(new Dimension(150,44));
+        btnEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 14));
+        btnDentista.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 14));
+    }
+    
+    void TamanioNormal(){
+        panelRedondeado2.setPreferredSize(new Dimension(320,570));
+        panelRedondeado1.setPreferredSize(new Dimension(320,570));
+        jLabel2.setPreferredSize(new Dimension(352,239));
+        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/DentistaMenu.png")));
+        jLabel3.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/EmpleadoMenu.png")));
+        jLabel3.setHorizontalAlignment(jLabel3.CENTER);
+        jLabel3.setPreferredSize(new Dimension(352,239));
+        btnDentista.setPreferredSize(new Dimension(200,45));
+        btnEmpleado.setPreferredSize(new Dimension(200,45));
+        btnEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
+        btnDentista.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
     }
 
     /**
@@ -38,6 +132,7 @@ public class PMenuEmpleados extends javax.swing.JPanel {
         Contenedor = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        txtcambioTamanio = new javax.swing.JTextField();
         jPanel2 = new javax.swing.JPanel();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
@@ -61,13 +156,16 @@ public class PMenuEmpleados extends javax.swing.JPanel {
         jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 15));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/flechaAtras.png"))); // NOI18N
-        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel1MouseClicked(evt);
             }
         });
         jPanel1.add(jLabel1);
+
+        txtcambioTamanio.setText("jTextField1");
+        jPanel1.add(txtcambioTamanio);
 
         Contenedor.add(jPanel1, java.awt.BorderLayout.PAGE_START);
 
@@ -198,5 +296,6 @@ public class PMenuEmpleados extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado4;
     private OtrasClases.PanelRedondeado panelRedondeado5;
     private OtrasClases.PanelRedondeado panelRedondeado6;
+    public static javax.swing.JTextField txtcambioTamanio;
     // End of variables declaration//GEN-END:variables
 }

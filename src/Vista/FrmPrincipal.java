@@ -9,6 +9,7 @@ import FiveCodMover.FiveCodMoverJFrame;
 import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import Paneles.PHome;
+import Paneles.PMenuEmpleados;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GraphicsEnvironment;
@@ -59,14 +60,14 @@ public class FrmPrincipal extends javax.swing.JFrame {
          /*Change icons*/
          if (estadoMenu==true)
         {
-             Menu.setPreferredSize(new Dimension(232,768));
-             jPanel1.setPreferredSize(new Dimension(484,100));    
-             ContenedorGrande.setPreferredSize(new Dimension(1134, 768));
-             
+            jPanel1.setPreferredSize(new Dimension(484,100));
+             Menu.setPreferredSize(new Dimension(232,768));    
+             ContenedorPaneles.setPreferredSize(new Dimension(1361,733));
+             SwingUtilities.updateComponentTreeUI(jPanel1);
         }else{
-             Menu.setPreferredSize(new Dimension(55,768));
              jPanel1.setPreferredSize(new Dimension(661,100));
-           
+             Menu.setPreferredSize(new Dimension(55,768));
+             SwingUtilities.updateComponentTreeUI(jPanel1);
          }
          switch (menuSeleccion)
         {
@@ -1234,7 +1235,6 @@ public class FrmPrincipal extends javax.swing.JFrame {
         // TODO add your handling code here:
         Cerrar.setBackground(Color.RED);
         lblCerrar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/closeBlanco.png")));
-
     }//GEN-LAST:event_CerrarMouseEntered
 
     private void MinimizarMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_MinimizarMouseExited
@@ -1286,7 +1286,15 @@ public class FrmPrincipal extends javax.swing.JFrame {
              setLocationRelativeTo(null);
              this.setShape(new RoundRectangle2D.Double(0, 0, this.getWidth(), this.getHeight(), 27, 27));
             tamanioPequenio();
-            PHome.txtcambioTamaño.setText("Uhlelo");
+            switch (menuSeleccion)
+            {
+                case 1:
+                    PMenuEmpleados.txtcambioTamanio.setText("Uhlelo");
+                    break;
+                default:
+                    PHome.txtcambioTamanio.setText("Uhlelo");
+                    break;
+            }
             }else{
             restaurarPantalla=false;
             jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/restaurar.png")));
@@ -1294,7 +1302,15 @@ public class FrmPrincipal extends javax.swing.JFrame {
             Shape forma = new Rectangle();
             this.setShape(forma);
             tamanioGrande();
-            PHome.txtcambioTamaño.setText("Uhlelo2");
+            switch (menuSeleccion)
+            {
+                case 1:
+                    PMenuEmpleados.txtcambioTamanio.setText("Uhlelo2");
+                    break;
+                default:
+                    PHome.txtcambioTamanio.setText("Uhlelo2");
+                    break;
+            }
         }
     }//GEN-LAST:event_MaximizarMouseClicked
 
@@ -1338,7 +1354,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
-        new CambiaPanel(ContenedorPaneles, new Paneles.PMenuEmpleados());
+        if (restaurarPantalla==false)
+        {
+            new CambiaPanel(ContenedorPaneles, new Paneles.PMenuEmpleados());
+        }else{
+            new CambiaPanel(ContenedorPaneles, new Paneles.PMenuEmpleados(1));
+        }
         PanelSuperiorBlanco();
         menuSeleccion=1;
     }//GEN-LAST:event_EmpleadosMouseClicked
