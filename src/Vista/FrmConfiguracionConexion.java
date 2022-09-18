@@ -5,7 +5,9 @@
  */
 package Vista;
 
+import Controlador.CConexion;
 import Controlador.CConfiguracion;
+import Notificaciones.NotificacionCorrecta;
 import Notificaciones.NotificacionError;
 import java.awt.Color;
 import java.awt.Image;
@@ -19,6 +21,7 @@ import java.nio.file.Files;
 import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
+import java.util.Scanner;
 import jnafilechooser.api.JnaFileChooser;
 
 /**
@@ -47,65 +50,108 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
         Image retValue = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("imagenes/logo U-Smile (2).png"));
         return retValue;
     }
+    
+    public static void LeerArchivo(){
+        try
+        {
+            Scanner input = new Scanner(new File(CConfiguracion.Dir(), "ruta.txt"));
+                String line = input.nextLine();
+                String ruta;
+                ruta=line;
+                System.out.println(ruta);
+                Scanner input2 = new Scanner(new File(ruta, "config.txt"));
+                 int i = 0;
+                 while (input2.hasNextLine()) {
+                     String line2 = input2.nextLine();
+                switch (i) {
+                    case 0:
+                        CConfiguracion.setIP(line2);
+                        System.out.println(line2);
+                        i++;
+                        break;
+                    case 1:
+                        CConfiguracion.setPort(line2);
+                        System.out.println(line2);
+                        i++;
+                        break;
+                    case 2:
+                        CConfiguracion.setDatabase(line2);
+                        System.out.println(line2);
+                        i++;
+                        break;
+                    case 3:
+                        CConfiguracion.setUser(line2);
+                        System.out.println(line2);
+                        i++;
+                        break;
+                    case 4:
+                        CConfiguracion.setPassword(line2);
+                        System.out.println(line2);
+                        i++;
+                        break;
+                    default:
+                        System.out.println("error");
+                        break;}}
+                  if (i == 5 && CConexion.getConnectionController() != null) {
+                   ClaseMain.existenciaDatos();
+            }
+        } catch (Exception ex)
+        {
+             ex.printStackTrace();
+        }
+    }
+        
+            
+               
+    
+    void asignarRuta() {
+        try {
+            valor = CConfiguracion.Dir();
+            PrintWriter writer = new PrintWriter(valor + "\\ruta.txt");
+            writer.println(txtRuta.getText());
+            writer.close();
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+    
+    void crearRuta(){
+        File archivo = archivo = new File(CConfiguracion.Dir() + "\\ruta.txt");
+        if (archivo.exists()) {
+            archivo.delete();
+            asignarRuta();
+        } else {
+            asignarRuta();
+        }
+    }
+    
+     void AsignarDatos() {
+        try {
+            PrintWriter writer = new PrintWriter(ruta + "\\config.txt");
+            writer.println(txtIP.getText());
+            writer.println(txtPuerto.getText());
+            writer.println(txtDatabase.getText());
+            writer.println(txtUsuario.getText());
+            writer.println(String.valueOf(txtPassword.getPassword()));
+            OcultarArchivo();
+            writer.close();
+            crearRuta();
+            System.out.println(String.valueOf(txtPassword.getPassword()));
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+     
+      void CrearArchivo() {
+        File archivo = archivo = new File(ruta + "\\config.txt");
+        if (archivo.exists()) {
+            archivo.delete();
+            AsignarDatos();
+        } else {
+            AsignarDatos();
+        }
+    }
 
-//    void crear() {
-//        if (ClaseMain.existenciaConexion == true) {
-//            File archivo = new File(ClaseMain.ruta + "/config.txt");
-//            archivo.delete();
-//            try {
-//                PrintWriter writer = new PrintWriter(ruta + "/config.txt", "UTF-8");
-//                writer.println(txtIP.getText());
-//                writer.println(txtPuerto.getText());
-//                writer.println(txtDatabase.getText());
-//                writer.println(txtUsuario.getText());
-//                writer.println(String.valueOf(txtPassword.getPassword()));
-//                OcultarArchivo();
-//                writer.close();
-//                System.out.println(String.valueOf(txtPassword.getPassword()));
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        } else {
-//            try {
-//                PrintWriter writer = new PrintWriter(ruta + "/config.txt", "UTF-8");
-//                writer.println(txtIP.getText());
-//                writer.println(txtPuerto.getText());
-//                writer.println(txtDatabase.getText());
-//                writer.println(txtUsuario.getText());
-//                writer.println(String.valueOf(txtPassword.getPassword()));
-//                OcultarArchivo();
-//                writer.close();
-//                System.out.println(String.valueOf(txtPassword.getPassword()));
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        }
-//
-//    }
-//
-//    void crearRuta() {
-//        if (ClaseMain.ExistenciaArchivo == true) {
-//            File archivo = new File("C:\\Users\\Lab5_PC16\\Desktop\\U-Smile\\test\\ruta.txt");
-//            archivo.delete();
-//            try {
-//                PrintWriter writer = new PrintWriter("C:\\Users\\Lab5_PC16\\Desktop\\U-Smile\\test\\ruta.txt", "UTF-8");
-//                writer.println(ruta);
-//                writer.close();
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//        } else {
-//            try {
-//                PrintWriter writer = new PrintWriter("C:\\Users\\Lab5_PC16\\Desktop\\U-Smile\\test\\ruta.txt", "UTF-8");
-//                writer.println(ruta);
-//                writer.close();
-//            } catch (Exception e) {
-//                e.printStackTrace();
-//            }
-//
-//        }
-//
-//    }
     void OcultarArchivo() {
         try {
             Path path = Paths.get(ruta, "config.txt");
@@ -217,19 +263,15 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
 
         txtIP.setBackground(new java.awt.Color(227, 209, 232));
         txtIP.setForeground(new java.awt.Color(132, 116, 161));
-        txtIP.setOpaque(true);
 
         txtPuerto.setBackground(new java.awt.Color(227, 209, 232));
         txtPuerto.setForeground(new java.awt.Color(132, 116, 161));
-        txtPuerto.setOpaque(true);
 
         txtDatabase.setBackground(new java.awt.Color(227, 209, 232));
         txtDatabase.setForeground(new java.awt.Color(132, 116, 161));
-        txtDatabase.setOpaque(true);
 
         txtUsuario.setBackground(new java.awt.Color(227, 209, 232));
         txtUsuario.setForeground(new java.awt.Color(132, 116, 161));
-        txtUsuario.setOpaque(true);
 
         btnGuardarConexion.setBackground(new java.awt.Color(204, 171, 216));
         btnGuardarConexion.setBorder(null);
@@ -243,11 +285,6 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
         btnGuardarConexion.setFont(new java.awt.Font("Dialog", 1, 13)); // NOI18N
         btnGuardarConexion.setPreferredSize(new java.awt.Dimension(87, 32));
         btnGuardarConexion.setRadius(15);
-        btnGuardarConexion.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                btnGuardarConexionMouseClicked(evt);
-            }
-        });
         btnGuardarConexion.addActionListener(new java.awt.event.ActionListener() {
             public void actionPerformed(java.awt.event.ActionEvent evt) {
                 btnGuardarConexionActionPerformed(evt);
@@ -272,7 +309,6 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
         txtRuta.setEditable(false);
         txtRuta.setBackground(new java.awt.Color(227, 209, 232));
         txtRuta.setForeground(new java.awt.Color(132, 116, 161));
-        txtRuta.setOpaque(true);
 
         jLabel9.setForeground(new java.awt.Color(132, 116, 161));
         jLabel9.setText("Ruta:");
@@ -396,58 +432,22 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
         }
     }//GEN-LAST:event_btnBuscarMouseClicked
 
-    void AsignarDatos() {
-        try {
-            PrintWriter writer = new PrintWriter(valor + "\\config2.txt");
-            writer.println(txtIP.getText());
-            writer.println(txtPuerto.getText());
-            writer.println(txtDatabase.getText());
-            writer.println(txtUsuario.getText());
-            writer.println(String.valueOf(txtPassword.getPassword()));
-            OcultarArchivo();
-            writer.close();
-            System.out.println(String.valueOf(txtPassword.getPassword()));
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
-
-    void CrearArchivo() {
-        valor = CConfiguracion.Dir();
-        File archivo = archivo = new File(valor + "\\config2.txt");
-        if (archivo.exists()) {
-            archivo.delete();
-            AsignarDatos();
-        } else {
-            AsignarDatos();
-        }
-    }
-
-    private void btnGuardarConexionMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnGuardarConexionMouseClicked
-        // TODO add your handling code here:
-        CrearArchivo();
-//         if (txtRuta.getText().isEmpty()|| txtPuerto.getText().isEmpty() || txtDatabase.getText().isEmpty() ||
-//            txtUsuario.getText().isEmpty()) {
-//             NotificacionError error = new NotificacionError(this, true);
-//             error.CodigoError.setText("UH-E0025: ");
-//             error.texto.setText("No se permiten campos vacíos, favor llenar todos los campos. ");
-//             error.setVisible(true);
-//        }else{
-//                CConfiguracion.IP = txtIP.getText();
-//                CConfiguracion.Port = txtPuerto.getText();
-//                CConfiguracion.Database = txtDatabase.getText();
-//                CConfiguracion.User = txtUsuario.getText();
-//                CConfiguracion.Password = txtPassword.getText();
-//        crear();
-//                crearRuta();
-//                NotificacionCorrecta correcta = new NotificacionCorrecta(this,true);
-//                correcta.setVisible(true);
-//                this.dispose(); 
-//        }        
-    }//GEN-LAST:event_btnGuardarConexionMouseClicked
 
     private void btnGuardarConexionActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarConexionActionPerformed
         // TODO add your handling code here:
+        if (txtRuta.getText().isEmpty()||txtDatabase.getText().isEmpty()||txtIP.getText().isEmpty()||txtPassword.getText().isEmpty()||txtPuerto.getText().isEmpty()||txtUsuario.getText().isEmpty())
+        {
+            NotificacionError error = new NotificacionError(this, true);
+            NotificacionError.CodigoError.setText("UH-001");
+            NotificacionError.texto.setText("No se permiten campos vacios");
+            error.setVisible(true);
+        }else{
+            CrearArchivo();
+            LeerArchivo();
+            NotificacionCorrecta correcta = new NotificacionCorrecta(this, true);
+            correcta.setVisible(true);
+            this.dispose();
+        }
     }//GEN-LAST:event_btnGuardarConexionActionPerformed
 
     /**

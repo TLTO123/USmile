@@ -57,12 +57,12 @@ public class ClaseMain {
                         switch (existenciaDatos())
                         {
                             case 1:
-                                FrmPrimerUso obj1 = new FrmPrimerUso(2);
+                                FrmPrimerUso obj1 = new FrmPrimerUso(1);
                                  obj1.setVisible(true);
                                   objCarga.dispose();
                                 break;
                             case 2:
-                                FrmPrimerUso obj2 = new FrmPrimerUso(3);
+                                FrmPrimerUso obj2 = new FrmPrimerUso(2);
                                 obj2.setVisible(true);
                                  objCarga.dispose();
                                 break;
@@ -75,7 +75,7 @@ public class ClaseMain {
                                 throw new AssertionError();
                         }
                     }else{
-                        FrmPrimerUso primerUso = new FrmPrimerUso(1);
+                        FrmPrimerUso primerUso = new FrmPrimerUso();
                         primerUso.setVisible(true);
                         objCarga.dispose();
                     }
@@ -87,7 +87,7 @@ public class ClaseMain {
     }
      
      public static int existenciaDatos(){
-         /*1= no se encontraron datos, 2=existe empresa pero no un usuario, 3=existe empresa y usuario*/
+         /*0= no existe conexion, 1= no se encontraron datos, 2=existe empresa pero no un usuario, 3=existe empresa y usuario*/
          CPrimerUso primerUso = new CPrimerUso();
          int i;
          i=primerUso.comprobarEmpresaController()+primerUso.comprobarUsuarioController();

@@ -21,12 +21,12 @@ public class MPrimerUso {
             ps = con.prepareStatement(query);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                return 2;
+                return 3;
             } else {
-                return 1;
+                return 2;
             }
         } catch (Exception e) {
-            return -1;
+            return 0;
         }       
     }
      
@@ -36,12 +36,12 @@ public class MPrimerUso {
             ps = con.prepareStatement(query);
             ResultSet rs = ps.executeQuery();
             if (rs.next()) {
-                return 1; // Existe
+                return 0; // Existe
             }else{
-                return 0; // No existe
+                return -1; // No existe
             }
         } catch (Exception e) {
-            return -1; // Error de procedimiento
+            return 0; // Error de procedimiento
         }
     }
     

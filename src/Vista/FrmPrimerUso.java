@@ -5,6 +5,7 @@
  */
 package Vista;
 
+import OtrasClases.CambiaPanel;
 import java.awt.Color;
 import java.awt.GraphicsEnvironment;
 import java.awt.Image;
@@ -33,7 +34,7 @@ public class FrmPrimerUso extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         Shape forma = new RoundRectangle2D.Double(0, 0, this.getBounds().width, this.getBounds().height, 27, 27);
         this.setShape(forma);
-        param=2;
+        param=6;
     }
     
     public FrmPrimerUso(int i){
@@ -359,16 +360,32 @@ public class FrmPrimerUso extends javax.swing.JFrame {
 
     private void btnComenzarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComenzarActionPerformed
         // TODO add your handling code here:
-        switch (param)
+        switch (param+ClaseMain.existenciaDatos())
         {
-            case 1:
-                 FrmConfiguracionConexion config = new FrmConfiguracionConexion();
+            /*Conexion existente*/
+            case 2:
+                 new CambiaPanel(contenedor,new Paneles.PPrimerUso1());
+                break;
+            case 4:
+                new CambiaPanel(contenedor,new Paneles.PPrimerUso2());
+                break;
+            /*Creación de conexion si no existe*/    
+            case 6:
+                FrmConfiguracionConexion config = new FrmConfiguracionConexion();
                  config.setVisible(true);
                 break;
-            case 2:
+           /*Conexion nueva*/     
+            case 7:
+                 new CambiaPanel(contenedor,new Paneles.PPrimerUso1());
                 break;
-            case 3:
-                break;
+            case 8:
+                new CambiaPanel(contenedor,new Paneles.PPrimerUso2());
+                break;     
+             case 9:
+                FrmLogin login = new FrmLogin();
+                login.setVisible(true);
+                this.dispose();
+                break;     
             default:
                 throw new AssertionError();
         }
