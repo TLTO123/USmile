@@ -6,6 +6,7 @@ package Vista;
 
 import Controlador.CConexion;
 import Controlador.CConfiguracion;
+import Controlador.CPrimerUso;
 import java.io.File;
 import java.util.Scanner;
 import javax.swing.JOptionPane;
@@ -53,9 +54,26 @@ public class ClaseMain {
                 if (i == 100) {
                     if (conexionBase==true)
                     {
-                        FrmPrimerUso primerUso = new FrmPrimerUso();
-                        primerUso.setVisible(true);
-                        objCarga.dispose();
+                        switch (existenciaDatos())
+                        {
+                            case 1:
+                                FrmPrimerUso obj1 = new FrmPrimerUso(2);
+                                 obj1.setVisible(true);
+                                  objCarga.dispose();
+                                break;
+                            case 2:
+                                FrmPrimerUso obj2 = new FrmPrimerUso(3);
+                                obj2.setVisible(true);
+                                 objCarga.dispose();
+                                break;
+                            case 3:
+                                FrmLogin login = new FrmLogin();
+                                login.setVisible(true);
+                                objCarga.dispose();
+                                break;
+                            default:
+                                throw new AssertionError();
+                        }
                     }else{
                         FrmPrimerUso primerUso = new FrmPrimerUso(1);
                         primerUso.setVisible(true);
@@ -68,10 +86,18 @@ public class ClaseMain {
         }
     }
      
+     public static int existenciaDatos(){
+         /*1= no se encontraron datos, 2=existe empresa pero no un usuario, 3=existe empresa y usuario*/
+         CPrimerUso primerUso = new CPrimerUso();
+         int i;
+         i=primerUso.comprobarEmpresaController()+primerUso.comprobarUsuarioController();
+         return i;
+     }
+     
      public static void LeerArchivo(){
          try
          {
-            Scanner input = new Scanner(new File(CConfiguracion.Dir(), "ruta2.txt"));
+            Scanner input = new Scanner(new File(CConfiguracion.Dir(), "ruta.txt"));
                 String line = input.nextLine();
                 String ruta;
                 ruta=line;
@@ -111,8 +137,10 @@ public class ClaseMain {
                         break;
                 }}
             if (i == 5 && CConexion.getConnectionController() != null) {
-                PantallaCarga();
                 conexionBase=true;
+                existenciaDatos();
+                PantallaCarga();
+                System.out.println(existenciaDatos());
             }
          } catch (Exception ex)
          {

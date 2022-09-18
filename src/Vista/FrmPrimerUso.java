@@ -33,6 +33,7 @@ public class FrmPrimerUso extends javax.swing.JFrame {
         setLocationRelativeTo(null);
         Shape forma = new RoundRectangle2D.Double(0, 0, this.getBounds().width, this.getBounds().height, 27, 27);
         this.setShape(forma);
+        param=2;
     }
     
     public FrmPrimerUso(int i){
@@ -358,13 +359,20 @@ public class FrmPrimerUso extends javax.swing.JFrame {
 
     private void btnComenzarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComenzarActionPerformed
         // TODO add your handling code here:
-        if (param==1)
+        switch (param)
         {
-            FrmConfiguracionConexion config = new FrmConfiguracionConexion();
-            config.setVisible(true);
-        }else{
-            System.out.println("XD");
+            case 1:
+                 FrmConfiguracionConexion config = new FrmConfiguracionConexion();
+                 config.setVisible(true);
+                break;
+            case 2:
+                break;
+            case 3:
+                break;
+            default:
+                throw new AssertionError();
         }
+        
     }//GEN-LAST:event_btnComenzarActionPerformed
 
     /**
