@@ -8,6 +8,7 @@ package Vista;
 import FiveCodMover.FiveCodMoverJFrame;
 import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
+import Paneles.PDentista;
 import Paneles.PHome;
 import Paneles.PMenuEmpleados;
 import java.awt.Color;
@@ -1289,7 +1290,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
             switch (menuSeleccion)
             {
                 case 1:
-                    PMenuEmpleados.txtcambioTamanio.setText("Uhlelo");
+                    if (PMenuEmpleados.menu==true)
+                    {
+                        PMenuEmpleados.txtcambioTamanio.setText("Uhlelo");
+                    }else{
+                        PDentista.txtcambioTamanio.setText("Uhlelo");
+                    }
                     break;
                 default:
                     PHome.txtcambioTamanio.setText("Uhlelo");
@@ -1305,7 +1311,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
             switch (menuSeleccion)
             {
                 case 1:
-                    PMenuEmpleados.txtcambioTamanio.setText("Uhlelo2");
+                    if ( PMenuEmpleados.menu==true)
+                    {
+                        PMenuEmpleados.txtcambioTamanio.setText("Uhlelo2");
+                    }else{
+                        PDentista.txtcambioTamanio.setText("Uhlelo2");
+                    }
                     break;
                 default:
                     PHome.txtcambioTamanio.setText("Uhlelo2");
@@ -1357,8 +1368,10 @@ public class FrmPrincipal extends javax.swing.JFrame {
         if (restaurarPantalla==false)
         {
             new CambiaPanel(ContenedorPaneles, new Paneles.PMenuEmpleados());
+            PMenuEmpleados.txtcambioTamanio.setText("Uhlelo2");
         }else{
             new CambiaPanel(ContenedorPaneles, new Paneles.PMenuEmpleados(1));
+            PMenuEmpleados.txtcambioTamanio.setText("Uhlelo");
         }
         PanelSuperiorBlanco();
         menuSeleccion=1;

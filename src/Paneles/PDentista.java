@@ -8,10 +8,14 @@ import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import Vista.FrmPrincipal;
+import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.font.TextAttribute;
 import java.util.HashMap;
 import java.util.Map;
+import javax.swing.JTextField;
+import javax.swing.event.DocumentEvent;
+import javax.swing.event.DocumentListener;
 
 /**
  *
@@ -29,6 +33,69 @@ public class PDentista extends javax.swing.JPanel {
         initComponents();
         fuentes();
         textPrompt();
+        setJTexFieldChanged(txtcambioTamanio);
+        txtcambioTamanio.setVisible(false);
+    }
+    
+    public PDentista(int tamanio){
+        initComponents();
+        fuentesPequenio();
+        textPrompt();
+        TamanioPequenio();
+        setJTexFieldChanged(txtcambioTamanio);
+        txtcambioTamanio.setVisible(false);
+    }
+    
+    private void setJTexFieldChanged(JTextField txt)
+    {
+        DocumentListener documentListener = new DocumentListener() {
+
+        @Override
+        public void changedUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+
+        @Override
+        public void insertUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+
+        @Override
+        public void removeUpdate(DocumentEvent documentEvent) {
+            printIt(documentEvent);
+        }
+        };
+        txt.getDocument().addDocumentListener(documentListener);
+
+    }
+
+    private void printIt(DocumentEvent documentEvent) {
+        DocumentEvent.EventType type = documentEvent.getType();
+
+        if (type.equals(DocumentEvent.EventType.CHANGE))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+        else if (type.equals(DocumentEvent.EventType.INSERT))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+        else if (type.equals(DocumentEvent.EventType.REMOVE))
+        {
+            txtEjemploJTextFieldChanged();
+        }
+    }
+
+    private void txtEjemploJTextFieldChanged()
+    {
+        if (txtcambioTamanio.getText().equals("Uhlelo"))
+        {
+          TamanioPequenio();
+
+        }else if (txtcambioTamanio.getText().equals("Uhlelo2"))
+        {
+            TamanioGrande();
+        }
     }
     
     void fuentes(){
@@ -58,6 +125,33 @@ public class PDentista extends javax.swing.JPanel {
         btnBuscarFoto.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));        
     }
     
+    void fuentesPequenio(){
+        tipoFuente = new Fuentes();
+        txtBuscar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+        listaEmp.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
+        lblNombreDentista.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 15));
+        lblNombres.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        lblApellidos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        lblTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        lblGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        lblCorreo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        lblCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        lblID.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        jLabel3.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        btnIngresar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        btnActualizar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        btnEliminar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        btnLimpiarCampos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        txtNombres.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        txtApellidos.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        txtDUI.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        txtCorreo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        cmbCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        btnBuscarFoto.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));   
+    }
+    
     void textPrompt(){
         TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
         TextPrompt ph3 = new TextPrompt("Nombres", txtNombres);
@@ -65,6 +159,70 @@ public class PDentista extends javax.swing.JPanel {
         TextPrompt ph5 = new TextPrompt("Teléfono", txtTelefono);
         TextPrompt ph6 = new TextPrompt("Correo", txtCorreo);
         TextPrompt ph7 = new TextPrompt("DUI", txtDUI);
+    }
+    
+    void TamanioPequenio(){
+        lblNombres.setBounds(30, 18, lblNombres.getWidth(), lblNombres.getHeight());
+        lblApellidos.setBounds(30, lblApellidos.getY(), lblNombres.getWidth(), lblNombres.getHeight());
+        lblCargo.setBounds(30, lblCargo.getY(), lblNombres.getWidth(), lblNombres.getHeight());
+        lblCorreo.setBounds(30, lblCorreo.getY(), lblNombres.getWidth(), lblNombres.getHeight());
+        lblGenero.setBounds(30, lblGenero.getY(), lblNombres.getWidth(), lblNombres.getHeight());
+        lblTelefono.setBounds(30, lblTelefono.getY(), lblTelefono.getWidth(), lblTelefono.getHeight());
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 104.png")));
+        jPanel2.setPreferredSize(new Dimension(966,40));
+        txtBuscar.setPreferredSize(new Dimension(668,35));
+        panelRedondeado1.setPreferredSize(new Dimension(284,458));
+        panelRedondeado2.setPreferredSize(new Dimension(371,458));
+        jPanel13.setPreferredSize(new Dimension(371,270));
+        panelRedondeado6.setPreferredSize(new Dimension(371,40));
+        panelRedondeado3.setPreferredSize(new Dimension(284,150));
+        fotoDentista.setPreferredSize(new Dimension(100,100));
+        btnBuscarFoto.setPreferredSize(new Dimension(130,30));
+        btnIngresar.setPreferredSize(new Dimension(130,30));
+        btnActualizar.setPreferredSize(new Dimension(130,30));
+        btnEliminar.setPreferredSize(new Dimension(130,30));
+        btnLimpiarCampos.setPreferredSize(new Dimension(130,30));
+        txtNombres.setPreferredSize(new Dimension(334,32));
+        txtApellidos.setPreferredSize(new Dimension(334,32));
+        txtTelefono.setPreferredSize(new Dimension(162,32));
+        cmbGenero.setPreferredSize(new Dimension(162,32));
+        txtCorreo.setPreferredSize(new Dimension(334,32));
+        cmbCargo.setPreferredSize(new Dimension(162,32));
+        txtDUI.setPreferredSize(new Dimension(162,32));
+        panelRedondeado7.setPreferredSize(new Dimension(74,40));
+        fuentesPequenio();
+    }
+    
+    void TamanioGrande(){
+        lblNombres.setBounds(50, 20, lblNombres.getWidth(), lblNombres.getHeight());
+        lblApellidos.setBounds(50, lblApellidos.getY(), lblNombres.getWidth(), lblNombres.getHeight());
+        lblCargo.setBounds(50, lblCargo.getY(), lblNombres.getWidth(), lblNombres.getHeight());
+        lblCorreo.setBounds(50, lblCorreo.getY(), lblNombres.getWidth(), lblNombres.getHeight());
+        lblGenero.setBounds(50, lblGenero.getY(), lblNombres.getWidth(), lblNombres.getHeight());
+        lblTelefono.setBounds(50, lblTelefono.getY(), lblTelefono.getWidth(), lblTelefono.getHeight());
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 104.png")));
+        jPanel2.setPreferredSize(new Dimension(1134,60));
+        txtBuscar.setPreferredSize(new Dimension(900,36));
+        panelRedondeado1.setPreferredSize(new Dimension(400,500));
+        panelRedondeado2.setPreferredSize(new Dimension(485,500));
+        jPanel13.setPreferredSize(new Dimension(485,300));
+        panelRedondeado6.setPreferredSize(new Dimension(485,40));
+        panelRedondeado3.setPreferredSize(new Dimension(400,200));
+        fotoDentista.setPreferredSize(new Dimension(140,140));
+        btnBuscarFoto.setPreferredSize(new Dimension(150,35));
+        btnIngresar.setPreferredSize(new Dimension(150,35));
+        btnActualizar.setPreferredSize(new Dimension(150,35));
+        btnEliminar.setPreferredSize(new Dimension(150,35));
+        btnLimpiarCampos.setPreferredSize(new Dimension(150,35));
+        txtNombres.setPreferredSize(new Dimension(425,38));
+        txtApellidos.setPreferredSize(new Dimension(425,38));
+        txtTelefono.setPreferredSize(new Dimension(213,38));
+        cmbGenero.setPreferredSize(new Dimension(213,35));
+        txtCorreo.setPreferredSize(new Dimension(425,38));
+        cmbCargo.setPreferredSize(new Dimension(213,35));
+        txtDUI.setPreferredSize(new Dimension(213,38));
+        panelRedondeado7.setPreferredSize(new Dimension(85,100));
+        fuentes();
     }
 
     /**
@@ -79,6 +237,7 @@ public class PDentista extends javax.swing.JPanel {
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
+        txtcambioTamanio = new javax.swing.JTextField();
         jPanel3 = new javax.swing.JPanel();
         jPanel4 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -136,13 +295,16 @@ public class PDentista extends javax.swing.JPanel {
         jPanel2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 15));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/flechaAtras.png"))); // NOI18N
-        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel1MouseClicked(evt);
             }
         });
         jPanel2.add(jLabel1);
+
+        txtcambioTamanio.setText("jTextField1");
+        jPanel2.add(txtcambioTamanio);
 
         jPanel1.add(jPanel2, java.awt.BorderLayout.PAGE_START);
 
@@ -205,7 +367,7 @@ public class PDentista extends javax.swing.JPanel {
 
         listaEmp.setForeground(new java.awt.Color(47, 186, 181));
         listaEmp.setText("Ver lista de dentistas");
-        listaEmp.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        listaEmp.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         listaEmp.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 listaEmpMouseEntered(evt);
@@ -550,5 +712,6 @@ public class PDentista extends javax.swing.JPanel {
     private OtrasClases.JtextFieldPersonalizado txtDUI;
     private OtrasClases.JtextFieldPersonalizado txtNombres;
     private OtrasClases.JtextFieldPersonalizado txtTelefono;
+    public static javax.swing.JTextField txtcambioTamanio;
     // End of variables declaration//GEN-END:variables
 }

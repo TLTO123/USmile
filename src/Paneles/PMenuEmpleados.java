@@ -19,6 +19,7 @@ import javax.swing.event.DocumentListener;
 public class PMenuEmpleados extends javax.swing.JPanel {
 
      Fuentes tipoFuente;
+     public static boolean menu=true;
     
     /**
      * Creates new form PMenuEmpleados
@@ -29,7 +30,9 @@ public class PMenuEmpleados extends javax.swing.JPanel {
         btnEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
         btnDentista.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
         setJTexFieldChanged(txtcambioTamanio);
+        menu=true;
         txtcambioTamanio.setVisible(false);
+
     }
     
     public PMenuEmpleados(int tamanio){
@@ -37,6 +40,7 @@ public class PMenuEmpleados extends javax.swing.JPanel {
         tipoFuente = new Fuentes();
         setJTexFieldChanged(txtcambioTamanio);
         tamanioPequenio();
+        menu=true;
         txtcambioTamanio.setVisible(false);
     }
     
@@ -277,7 +281,13 @@ public class PMenuEmpleados extends javax.swing.JPanel {
 
     private void btnDentistaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDentistaActionPerformed
         // TODO add your handling code here:
-        new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PDentista());
+        menu=false;
+        if (txtcambioTamanio.getText().equals("Uhlelo2"))
+        {
+            new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PDentista());
+        }else if(txtcambioTamanio.getText().equals("Uhlelo")){
+            new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PDentista(1));
+        }
     }//GEN-LAST:event_btnDentistaActionPerformed
 
 
