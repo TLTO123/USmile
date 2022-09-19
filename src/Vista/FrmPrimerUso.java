@@ -365,9 +365,23 @@ public class FrmPrimerUso extends javax.swing.JFrame {
             /*Conexion existente*/
             case 2:
                  new CambiaPanel(contenedor,new Paneles.PPrimerUso1());
+                 /*Cambiar color barra superior*/
+                 colorContenedorAzul=false;
+                 jPanel1.setBackground(Color.white);
+                 MenúBotones.setBackground(Color.white);
+                 PMinimizar.setBackground(Color.white);
+                 PMaximizar.setBackground(Color.white);
+                 PCerrar.setBackground(Color.white);
                 break;
             case 4:
                 new CambiaPanel(contenedor,new Paneles.PPrimerUso2());
+                 /*Cambiar color barra superior*/
+                colorContenedorAzul=false;
+                jPanel1.setBackground(Color.white);
+                MenúBotones.setBackground(Color.white);
+                PMinimizar.setBackground(Color.white);
+                 PMaximizar.setBackground(Color.white);
+                 PCerrar.setBackground(Color.white);
                 break;
             /*Creación de conexion si no existe*/    
             case 6:
@@ -377,9 +391,23 @@ public class FrmPrimerUso extends javax.swing.JFrame {
            /*Conexion nueva*/     
             case 7:
                  new CambiaPanel(contenedor,new Paneles.PPrimerUso1());
+                  /*Cambiar color barra superior*/
+                 colorContenedorAzul=false;
+                 jPanel1.setBackground(Color.white);
+                 MenúBotones.setBackground(Color.white);
+                 PMinimizar.setBackground(Color.white);
+                 PMaximizar.setBackground(Color.white);
+                 PCerrar.setBackground(Color.white);
                 break;
             case 8:
                 new CambiaPanel(contenedor,new Paneles.PPrimerUso2());
+                 /*Cambiar color barra superior*/
+                colorContenedorAzul=false;
+                jPanel1.setBackground(Color.white);
+                MenúBotones.setBackground(Color.white);
+                PMinimizar.setBackground(Color.white);
+                 PMaximizar.setBackground(Color.white);
+                 PCerrar.setBackground(Color.white);
                 break;     
              case 9:
                 FrmLogin login = new FrmLogin();

@@ -141,6 +141,9 @@ public class ClaseMain {
                 existenciaDatos();
                 PantallaCarga();
                 System.out.println(existenciaDatos());
+            }else{
+                conexionBase=false;
+                PantallaCarga();
             }
          } catch (Exception ex)
          {
