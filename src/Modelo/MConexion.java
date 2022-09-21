@@ -25,7 +25,7 @@ public class MConexion {
                     + "database = " + DB + ";"
                     + "user = " + User + ";"
                     + "password = " + Password + ";"
-                    + "loginTimeOut = 30";
+                    + "loginTimeOut = 10";
             con = DriverManager.getConnection(url);
             return con;
         } catch (SQLException e) {

@@ -5,6 +5,9 @@
  */
 package Notificaciones;
 
+import OtrasClases.Fuentes;
+import OtrasClases.lineaBordeRedonda;
+import java.awt.Color;
 import java.awt.Shape;
 import java.awt.geom.RoundRectangle2D;
 
@@ -13,7 +16,9 @@ import java.awt.geom.RoundRectangle2D;
  * @author alexm
  */
 public class NotificacionCorrecta extends javax.swing.JDialog {
-
+    
+    Fuentes tipoFuente;
+    
     /**
      * Creates new form NotificacionCorrecta
      */
@@ -24,6 +29,10 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
         setLocationRelativeTo(null);
         Shape forma = new RoundRectangle2D.Double(0,0,this.getBounds().width,this.getBounds().height,27,27);
         this.setShape(forma);
+        Color c1 = new Color(44,173,169);
+        jPanel3.setBorder(new lineaBordeRedonda(c1, 3, 20));
+        tipoFuente = new Fuentes();
+        texto.setFont(tipoFuente.fuente(tipoFuente.InterRegular, 0, 14));
     }
 
     /**
@@ -35,9 +44,9 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel3 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        jSeparator1 = new javax.swing.JSeparator();
         IconoGrande = new javax.swing.JLabel();
         btnOK = new OtrasClases.BotonPersonalizado();
         texto = new javax.swing.JLabel();
@@ -45,7 +54,10 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(251, 249, 249));
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(null);
+
+        jPanel1.setBackground(new java.awt.Color(44, 173, 169));
         jPanel1.setPreferredSize(new java.awt.Dimension(400, 40));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -59,12 +71,10 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
             .addGap(0, 40, Short.MAX_VALUE)
         );
 
-        getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_START);
+        jPanel3.add(jPanel1);
+        jPanel1.setBounds(0, 0, 719, 40);
 
-        jPanel2.setBackground(new java.awt.Color(251, 249, 249));
-
-        jSeparator1.setBackground(new java.awt.Color(47, 186, 181));
-        jSeparator1.setForeground(new java.awt.Color(47, 186, 181));
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
 
         IconoGrande.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 107.png"))); // NOI18N
 
@@ -92,7 +102,6 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
         jPanel2.setLayout(jPanel2Layout);
         jPanel2Layout.setHorizontalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jSeparator1)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel2Layout.createSequentialGroup()
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnOK, javax.swing.GroupLayout.PREFERRED_SIZE, 121, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -102,25 +111,27 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
                 .addComponent(IconoGrande)
                 .addGap(18, 18, 18)
                 .addComponent(texto)
-                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                .addContainerGap(261, Short.MAX_VALUE))
         );
         jPanel2Layout.setVerticalGroup(
             jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(18, 18, 18)
+                        .addGap(28, 28, 28)
                         .addComponent(IconoGrande))
                     .addGroup(jPanel2Layout.createSequentialGroup()
-                        .addGap(27, 27, 27)
+                        .addGap(37, 37, 37)
                         .addComponent(texto)))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 19, Short.MAX_VALUE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
                 .addComponent(btnOK, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap())
         );
 
-        getContentPane().add(jPanel2, java.awt.BorderLayout.CENTER);
+        jPanel3.add(jPanel2);
+        jPanel2.setBounds(3, 42, 710, 115);
+
+        getContentPane().add(jPanel3, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -178,7 +189,7 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
     private OtrasClases.BotonPersonalizado btnOK;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JPanel jPanel3;
     public static javax.swing.JLabel texto;
     // End of variables declaration//GEN-END:variables
 }

@@ -4,9 +4,13 @@
  */
 package Vista;
 
+import Controlador.CLogin;
+import Controlador.CValidacionesComunes;
 import FiveCodMover.FiveCodMoverJFrame;
+import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
+import ds.desktop.notify.DesktopNotify;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Image;
@@ -14,6 +18,8 @@ import java.awt.Shape;
 import java.awt.Toolkit;
 import java.awt.font.TextAttribute;
 import java.awt.geom.RoundRectangle2D;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -25,6 +31,10 @@ public class FrmLogin extends javax.swing.JFrame {
 
     Fuentes tipoFuente;
     boolean visibilidadClave=false;
+    public static String mensaje;
+    public byte[] foto;
+    public static String usuario;
+    int intentos;
 
     /**
      * Creates new form FrmLogin
@@ -57,6 +67,55 @@ public class FrmLogin extends javax.swing.JFrame {
         txtClave.setFont(tipoFuente.fuente(tipoFuente.DonegalOne, 0, 15));
 
     }
+    
+    
+    /**
+      * is a void method that verifies that all the fields written in the text fields are in accordance with the database in order to be able to access
+      */
+    public  void IniciarSesion(){
+        CLogin login = new CLogin();      
+        try {
+            CValidacionesComunes validacion = new CValidacionesComunes();
+            usuario = txtUsuario.getText();
+            login.setUsuario(txtUsuario.getText());
+            login.setclave(validacion.ecnode(String.valueOf(txtClave.getPassword())));
+            ResultSet rs = login.obtenerIntentosResultSet();
+            if (rs.next()) {
+                intentos = rs.getInt("intentos");
+                if (intentos >= 3) {
+                        NotificacionError error = new NotificacionError(this, true);
+                        error.texto.setText("Ha sobrepasado el límite de intentos. Cambiar contraseña.");
+                        error.CodigoError.setText("UH-E027");
+                        error.setVisible(true);
+                }else {
+                    int respuesta = login.validarLoginResultSet();
+                    if (respuesta == 0) {
+                        login.setIntentos(intentos+1);
+                        login.guardarIntentos();
+                        NotificacionError error = new NotificacionError(this, true);
+                        error.texto.setText("Contraseña incorrecta. Vuelva a ingresar sus credenciales");
+                        error.CodigoError.setText("UH-E027");
+                        error.setVisible(true);
+                    } else {
+                        DesktopNotify.showDesktopMessage("U-Smile", "Ha iniciado sesión correctamente.", DesktopNotify.SUCCESS, 5000);
+                        FrmPrincipal principal = new FrmPrincipal();
+                        principal.setVisible(true);
+                        this.dispose();
+                    }
+                }
+            } else {
+                NotificacionError error = new NotificacionError(this, true);
+                        error.texto.setText("No existe ningún usuario con esos datos. Vuelva a ingresar sus credenciales");
+                        error.CodigoError.setText("UH-E027");
+                        error.setVisible(true);
+            }
+
+        } catch (SQLException e) {
+            System.out.println("base de datos no existente");
+        }
+    }
+     
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -235,6 +294,11 @@ public class FrmLogin extends javax.swing.JFrame {
         btnEntrar.setColorOver(new java.awt.Color(12, 177, 172));
         btnEntrar.setPreferredSize(new java.awt.Dimension(170, 40));
         btnEntrar.setRadius(15);
+        btnEntrar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEntrarActionPerformed(evt);
+            }
+        });
         panelRedondeado4.add(btnEntrar);
         btnEntrar.setBounds(95, 10, 170, 40);
 
@@ -244,6 +308,9 @@ public class FrmLogin extends javax.swing.JFrame {
         lblRecuperarClave.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
         lblRecuperarClave.setPreferredSize(new java.awt.Dimension(190, 15));
         lblRecuperarClave.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblRecuperarClaveMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 lblRecuperarClaveMouseEntered(evt);
             }
@@ -325,6 +392,18 @@ public class FrmLogin extends javax.swing.JFrame {
             txtClave.setEchoChar('•');
         }
     }//GEN-LAST:event_verClaveMouseClicked
+
+    private void btnEntrarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEntrarActionPerformed
+        // TODO add your handling code here:
+        IniciarSesion();
+    }//GEN-LAST:event_btnEntrarActionPerformed
+
+    private void lblRecuperarClaveMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblRecuperarClaveMouseClicked
+        // TODO add your handling code here:
+        FrmMenuRecuperacion menuRecu = new FrmMenuRecuperacion();
+        menuRecu.setVisible(true);
+        this.dispose();
+    }//GEN-LAST:event_lblRecuperarClaveMouseClicked
 
     /**
      * @param args the command line arguments
