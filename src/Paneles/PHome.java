@@ -5,11 +5,19 @@
  */
 package Paneles;
 
-import Notificaciones.NotificacionError;
+import Controlador.CLogin;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
-import Vista.FrmPrincipal;
+import Vista.FrmLogin;
 import java.awt.Dimension;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.imageio.ImageIO;
+import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
@@ -22,7 +30,8 @@ import javax.swing.event.DocumentListener;
 public class PHome extends javax.swing.JPanel {
 
     Fuentes tipoFuente;
-    
+     private ImageIcon imgi;
+     
     /**
      * Creates new form PHome
      */
@@ -32,6 +41,7 @@ public class PHome extends javax.swing.JPanel {
         TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
         setJTexFieldChanged(txtcambioTamanio);
         txtcambioTamanio.setVisible(false);
+        cargarImagenUser();
     }
     
     public PHome(int tamanio){
@@ -41,6 +51,7 @@ public class PHome extends javax.swing.JPanel {
         tamanioPequenio();
         setJTexFieldChanged(txtcambioTamanio);
         txtcambioTamanio.setVisible(false);
+        cargarImagenUser();
     }
     
      void fuentes(){
@@ -143,6 +154,28 @@ public class PHome extends javax.swing.JPanel {
         panelRedondeado1.setPreferredSize(new Dimension(400,100));
         panelRedondeado4.setPreferredSize(new Dimension(400,100));
         panelRedondeado7.setPreferredSize(new Dimension(400,100));
+    }
+    
+     public void cargarImagenUser(){
+        CLogin login = new CLogin();
+        login.setUsuario(FrmLogin.usuario);
+        try{
+            ResultSet rs=login.CargarImagenResultSet();
+            if (rs.next()) {
+                byte[] bi = rs.getBytes("imagen_usuario");
+                BufferedImage image = null;
+                InputStream in = new ByteArrayInputStream(bi);
+                image = ImageIO.read(in);
+                imgi = new ImageIcon(image);
+                fotoUsuario.setImage(imgi);
+            }else{
+                System.out.println("error");
+            }
+        }catch(SQLException e){
+            JOptionPane.showMessageDialog(null, e.toString());
+        }catch(IOException ex){
+            JOptionPane.showMessageDialog(null, ex.toString());
+        } 
     }
 
 

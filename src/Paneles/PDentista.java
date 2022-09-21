@@ -4,15 +4,24 @@
  */
 package Paneles;
 
+import Controlador.CEmpleado;
+import Notificaciones.NotificacionCorrecta;
+import Notificaciones.NotificacionError;
 import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
+import Vista.FrmEmpleados;
 import Vista.FrmPrincipal;
 import java.awt.Dimension;
 import java.awt.Font;
 import java.awt.font.TextAttribute;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import javax.swing.DefaultComboBoxModel;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
@@ -23,8 +32,16 @@ import javax.swing.event.DocumentListener;
  */
 public class PDentista extends javax.swing.JPanel {
 
-       Fuentes tipoFuente;
-
+        Fuentes tipoFuente;
+        int cargo=2;
+        private List myArrayList;
+        private int genero;
+        private byte[] icono;
+        DefaultComboBoxModel<String> modelocombo;
+        private List myArrayList2;
+        private int especialidad;
+        DefaultComboBoxModel<String> modelocombo2;
+        public int ultimoID;
     
     /**
      * Creates new form PDentista
@@ -121,7 +138,7 @@ public class PDentista extends javax.swing.JPanel {
         txtCorreo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-        cmbCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbEspecialidad.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         btnBuscarFoto.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));        
     }
     
@@ -148,7 +165,7 @@ public class PDentista extends javax.swing.JPanel {
         txtCorreo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
         txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
         cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
-        cmbCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
+        cmbEspecialidad.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
         btnBuscarFoto.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));   
     }
     
@@ -187,7 +204,7 @@ public class PDentista extends javax.swing.JPanel {
         txtTelefono.setPreferredSize(new Dimension(162,32));
         cmbGenero.setPreferredSize(new Dimension(162,32));
         txtCorreo.setPreferredSize(new Dimension(334,32));
-        cmbCargo.setPreferredSize(new Dimension(162,32));
+        cmbEspecialidad.setPreferredSize(new Dimension(162,32));
         txtDUI.setPreferredSize(new Dimension(162,32));
         panelRedondeado7.setPreferredSize(new Dimension(74,40));
         fuentesPequenio();
@@ -219,10 +236,200 @@ public class PDentista extends javax.swing.JPanel {
         txtTelefono.setPreferredSize(new Dimension(213,38));
         cmbGenero.setPreferredSize(new Dimension(213,35));
         txtCorreo.setPreferredSize(new Dimension(425,38));
-        cmbCargo.setPreferredSize(new Dimension(213,35));
+        cmbEspecialidad.setPreferredSize(new Dimension(213,35));
         txtDUI.setPreferredSize(new Dimension(213,38));
         panelRedondeado7.setPreferredSize(new Dimension(85,100));
         fuentes();
+    }
+    
+    /**
+      * is a void method that resets text fields and combobox to a null value.
+      */
+     void limpiarCampos(){
+         txtNombres.setText("");
+         txtApellidos.setText("");
+         txtTelefono.setText("");
+         txtCorreo.setText("");
+         txtDUI.setText("");
+         cmbGenero.setSelectedIndex(0);
+         cmbEspecialidad.setSelectedIndex(0);
+         btnIngresar.setEnabled(true);
+         btnBuscarFoto.setEnabled(true);
+         btnActualizar.setEnabled(false);
+         btnEliminar.setEnabled(false);
+     }
+     
+     /**
+      * is a void method that enable every textfiel, combobox and buttoms
+      */
+     void ActivarControles(){
+         txtNombres.setEnabled(true);
+         txtApellidos.setEnabled(true);
+         txtTelefono.setEnabled(true);
+         txtCorreo.setEnabled(true);
+         txtDUI.setEnabled(true);
+         cmbGenero.setEnabled(true);
+         cmbEspecialidad.setEnabled(true);
+         btnIngresar.setEnabled(true);
+         btnActualizar.setEnabled(false);
+         btnEliminar.setEnabled(false);
+         btnBuscarFoto.setEnabled(true);
+     }
+     
+     /**
+      * Is a void method that loads gender into a combobox to select the required data 
+      */
+      void CargarComboGenero(){
+       CEmpleado empleado = new CEmpleado();
+        myArrayList = new ArrayList();
+        try {
+            ResultSet rs = empleado.cargarGeneroResultSet();
+            if (rs.next()) {
+                modelocombo = new DefaultComboBoxModel<>();
+                modelocombo.addElement("Elija una opción");
+                do {
+                    myArrayList.add(rs.getInt("id_genero"));
+                    modelocombo.addElement(rs.getString("genero"));
+                    cmbGenero.setModel(modelocombo);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+      
+      /**
+       * Is a void method that loads specialities into a combobox to select the required data 
+       */
+     void CargarComboEspecialidad(){
+       CEmpleado empleado = new CEmpleado();
+        myArrayList2 = new ArrayList();
+        try {
+            ResultSet rs = empleado.cargarEspeciaResultSet();
+            if (rs.next()) {
+                modelocombo2 = new DefaultComboBoxModel<>();
+                modelocombo2.addElement("Elija una opción");
+                do {
+                    myArrayList2.add(rs.getInt("id_especialidad"));
+                    modelocombo2.addElement(rs.getString("especialidad"));
+                    cmbEspecialidad.setModel(modelocombo2);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    } 
+    
+    /**
+     * Is a void method that loads the last id inserted in table employees
+     */
+    void obtenerUltimoIDIngresado(){
+        CEmpleado empleado = new CEmpleado();
+        try{
+            ResultSet rs = empleado.obtenerUltimoIDResultSet();
+        if (rs.next()) {
+            ultimoID=rs.getInt("id_empleado");
+        }
+         }catch(SQLException e){
+        }
+    }
+     
+    /**
+     * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table employees.
+     */
+    void guardarDentista(){
+        CEmpleado empleado = new CEmpleado();
+        FrmPrincipal principal = new FrmPrincipal();
+        if (txtNombres.getText().isEmpty()||txtApellidos.getText().isEmpty()||txtCorreo.getText().isEmpty()||txtDUI.getText().isEmpty()||cmbGenero.getSelectedIndex()==0||cmbEspecialidad.getSelectedIndex()==0) {
+            NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
+                 error.setVisible(true);
+        }else{
+            empleado.setNombres_emp(txtNombres.getText());
+            empleado.setApellidos_emp(txtApellidos.getText());
+            empleado.setTelefono_emp(txtTelefono.getText());
+            empleado.setDUI_emp(txtDUI.getText());
+            empleado.setCorreo_emp(txtCorreo.getText());
+            empleado.setGenero_emp(genero);
+            empleado.setCargo_emp(cargo);
+            empleado.setFoto_emp(icono);
+            boolean respuesta1=empleado.registrarDentistaController();
+            obtenerUltimoIDIngresado();
+            empleado.setId_emp(ultimoID);
+            empleado.setEspecialidad(especialidad);
+            boolean respuesta2=empleado.registrarDetalleDentistaController();
+            if (respuesta1==true && respuesta2==true) {
+                limpiarCampos();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Empleado registrado con éxito.");
+                correcta.setVisible(true);
+            }else{
+                NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al registrar el empleado, favor consultar datos.");
+                 error.setVisible(true);
+            }
+        }
+    }
+    
+    /**
+     * is a void method where the selected data row update determinated fields or the entire row in the table employees.
+     */
+    void actualizarDentista(){
+        CEmpleado empleado = new CEmpleado();
+        FrmPrincipal principal = new FrmPrincipal();
+        if (txtNombres.getText().isEmpty()||txtApellidos.getText().isEmpty()||txtCorreo.getText().isEmpty()||txtDUI.getText().isEmpty()||cmbGenero.getSelectedIndex()==0||cmbEspecialidad.getSelectedIndex()==0) {
+            NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
+                 error.setVisible(true);
+        }else{
+            empleado.setNombres_emp(txtNombres.getText());
+            empleado.setApellidos_emp(txtApellidos.getText());
+            empleado.setTelefono_emp(txtTelefono.getText());
+            empleado.setDUI_emp(txtDUI.getText());
+            empleado.setCorreo_emp(txtCorreo.getText());
+            empleado.setGenero_emp(genero);
+            empleado.setCargo_emp(cargo);
+            empleado.setFoto_emp(FrmEmpleados.icono);
+            empleado.setId_emp(Integer.parseInt(lblID.getText()));
+            boolean respuesta1 = empleado.ActualizarDentistaController();
+            empleado.setEspecialidad(especialidad);
+            boolean respuesta2= empleado.ActualizarDetalleDentistaController();
+            if (respuesta1==true && respuesta2==true) {
+               limpiarCampos();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Empleado actualizado con éxito.");
+                correcta.setVisible(true);            
+            }else{
+                NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al actualizar el empleado, favor consultar datos.");
+                 error.setVisible(true);
+            }
+        }
+    }
+    
+    /**
+     * is a void method that delete a record row from table employees by selecting the id
+     */
+    void EliminarDentista(){
+        FrmPrincipal principal = new FrmPrincipal();
+        CEmpleado empleado = new CEmpleado();
+        empleado.setId_emp(Integer.parseInt(lblID.getText()));
+        boolean respuesta1= empleado.EliminarDetalleDentistaController();
+        if (respuesta1==true) {
+           boolean respuesta2= empleado.EliminarDentistaController();
+            if (respuesta2==true) {
+                limpiarCampos();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Empleado eliminado con éxito.");
+                correcta.setVisible(true);  
+                ActivarControles();
+            }
+            
+        }else{
+            NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al eliminar el empleado, favor consultar datos.");
+                 error.setVisible(true);
+        }
     }
 
     /**
@@ -277,7 +484,7 @@ public class PDentista extends javax.swing.JPanel {
         txtTelefono = new OtrasClases.JtextFieldPersonalizado();
         cmbGenero = new OtrasClases.Combobox();
         txtCorreo = new OtrasClases.JtextFieldPersonalizado();
-        cmbCargo = new OtrasClases.Combobox();
+        cmbEspecialidad = new OtrasClases.Combobox();
         txtDUI = new OtrasClases.JtextFieldPersonalizado();
         panelRedondeado10 = new OtrasClases.PanelRedondeado();
         btnIngresar = new OtrasClases.BotonPersonalizado();
@@ -558,10 +765,10 @@ public class PDentista extends javax.swing.JPanel {
         txtCorreo.setPreferredSize(new java.awt.Dimension(425, 38));
         jPanel13.add(txtCorreo);
 
-        cmbCargo.setBackground(new java.awt.Color(200, 240, 239));
-        cmbCargo.setLabeText("");
-        cmbCargo.setPreferredSize(new java.awt.Dimension(200, 35));
-        jPanel13.add(cmbCargo);
+        cmbEspecialidad.setBackground(new java.awt.Color(200, 240, 239));
+        cmbEspecialidad.setLabeText("");
+        cmbEspecialidad.setPreferredSize(new java.awt.Dimension(200, 35));
+        jPanel13.add(cmbEspecialidad);
 
         txtDUI.setBackground(new java.awt.Color(200, 240, 239));
         txtDUI.setForeground(new java.awt.Color(47, 186, 181));
@@ -663,14 +870,14 @@ public class PDentista extends javax.swing.JPanel {
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private OtrasClases.BotonPersonalizado btnActualizar;
-    private OtrasClases.BotonPersonalizado btnBuscarFoto;
-    private OtrasClases.BotonPersonalizado btnEliminar;
-    private OtrasClases.BotonPersonalizado btnIngresar;
-    private OtrasClases.BotonPersonalizado btnLimpiarCampos;
-    private OtrasClases.Combobox cmbCargo;
-    private OtrasClases.Combobox cmbGenero;
-    private OtrasClases.ImagenUsuario fotoDentista;
+    public static OtrasClases.BotonPersonalizado btnActualizar;
+    public static OtrasClases.BotonPersonalizado btnBuscarFoto;
+    public static OtrasClases.BotonPersonalizado btnEliminar;
+    public static OtrasClases.BotonPersonalizado btnIngresar;
+    public static OtrasClases.BotonPersonalizado btnLimpiarCampos;
+    public static OtrasClases.Combobox cmbEspecialidad;
+    public static OtrasClases.Combobox cmbGenero;
+    public static OtrasClases.ImagenUsuario fotoDentista;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -687,14 +894,14 @@ public class PDentista extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JLabel lblApellidos;
-    private javax.swing.JLabel lblCargo;
-    private javax.swing.JLabel lblCorreo;
-    private javax.swing.JLabel lblGenero;
-    private javax.swing.JLabel lblID;
-    private javax.swing.JLabel lblNombreDentista;
-    private javax.swing.JLabel lblNombres;
-    private javax.swing.JLabel lblTelefono;
+    public static javax.swing.JLabel lblApellidos;
+    public static javax.swing.JLabel lblCargo;
+    public static javax.swing.JLabel lblCorreo;
+    public static javax.swing.JLabel lblGenero;
+    public static javax.swing.JLabel lblID;
+    public static javax.swing.JLabel lblNombreDentista;
+    public static javax.swing.JLabel lblNombres;
+    public static javax.swing.JLabel lblTelefono;
     private javax.swing.JLabel listaEmp;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private OtrasClases.PanelRedondeado panelRedondeado10;
@@ -706,12 +913,12 @@ public class PDentista extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado7;
     private OtrasClases.PanelRedondeado panelRedondeado8;
     private OtrasClases.PanelRedondeado panelRedondeado9;
-    private OtrasClases.JtextFieldPersonalizado txtApellidos;
+    public static OtrasClases.JtextFieldPersonalizado txtApellidos;
     private OtrasClases.JtextFieldPersonalizado txtBuscar;
-    private OtrasClases.JtextFieldPersonalizado txtCorreo;
-    private OtrasClases.JtextFieldPersonalizado txtDUI;
-    private OtrasClases.JtextFieldPersonalizado txtNombres;
-    private OtrasClases.JtextFieldPersonalizado txtTelefono;
+    public static OtrasClases.JtextFieldPersonalizado txtCorreo;
+    public static OtrasClases.JtextFieldPersonalizado txtDUI;
+    public static OtrasClases.JtextFieldPersonalizado txtNombres;
+    public static OtrasClases.JtextFieldPersonalizado txtTelefono;
     public static javax.swing.JTextField txtcambioTamanio;
     // End of variables declaration//GEN-END:variables
 }

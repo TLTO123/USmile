@@ -481,8 +481,8 @@ public class PPrimerUso2 extends javax.swing.JPanel  {
         if (disabled==false) {
             FrmPrimerUso primerUso = new FrmPrimerUso();
             FrmLogin login = new FrmLogin();
-            primerUso.dispose();
             login.setVisible(true); 
+            primerUso.dispose();
         }
     }//GEN-LAST:event_lblIniciarSesionMouseClicked
 

@@ -5,6 +5,7 @@
 package Paneles;
 
 import Notificaciones.NotificacionError;
+import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import Vista.FrmLogin;
 import Vista.FrmPrincipal;
@@ -124,6 +125,9 @@ public class PExpedientes extends javax.swing.JPanel {
         lblVerOdontograma.setText("Ver odontograma");
         lblVerOdontograma.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         lblVerOdontograma.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblVerOdontogramaMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 lblVerOdontogramaMouseEntered(evt);
             }
@@ -392,6 +396,11 @@ public class PExpedientes extends javax.swing.JPanel {
         NotificacionError.texto.setText("Error al registrar el empleado, favor consultar datos.");
         error.setVisible(true);
     }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void lblVerOdontogramaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerOdontogramaMouseClicked
+        // TODO add your handling code here:
+        new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.POdontograma());
+    }//GEN-LAST:event_lblVerOdontogramaMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
