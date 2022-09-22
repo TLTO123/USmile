@@ -104,7 +104,7 @@ public class FrmPaciente extends javax.swing.JFrame {
                 InputStream in = new ByteArrayInputStream(bi);
                 image = ImageIO.read(in);
                 imgi = new ImageIcon(image);
-                PPacientes.imagenUsuario1.setImage(imgi);
+                PPacientes.fotoPac.setImage(imgi);
             }else{
 
             }

@@ -4,6 +4,7 @@
  */
 package Paneles;
 
+import Controlador.CConexion;
 import Controlador.CExpediente;
 import Notificaciones.NotificacionCorrecta;
 import Notificaciones.NotificacionError;
@@ -13,6 +14,7 @@ import Vista.FrmLogin;
 import Vista.FrmPaciente;
 import Vista.FrmPrincipal;
 import java.awt.Font;
+import java.awt.event.ItemEvent;
 import java.awt.font.TextAttribute;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -23,7 +25,15 @@ import java.util.Date;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
+import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.util.JRLoader;
 
 /**
  *
@@ -70,7 +80,7 @@ public class PExpedientes extends javax.swing.JPanel {
        lblReceta.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
        cmbPatologia.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
        txtReceta.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-       
+       jLabel2.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 13));
     }
     
     /**
@@ -171,6 +181,7 @@ public class PExpedientes extends javax.swing.JPanel {
         jPanel3 = new javax.swing.JPanel();
         lblVerOdontograma = new javax.swing.JLabel();
         jPanel4 = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jPanel5 = new javax.swing.JPanel();
         jPanel6 = new javax.swing.JPanel();
@@ -238,6 +249,15 @@ public class PExpedientes extends javax.swing.JPanel {
         jPanel4.setBackground(new java.awt.Color(255, 255, 255));
         jPanel4.setPreferredSize(new java.awt.Dimension(150, 60));
         jPanel4.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.RIGHT, 20, 10));
+
+        jLabel2.setForeground(new java.awt.Color(204, 171, 216));
+        jLabel2.setText("Reportes");
+        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel2MouseClicked(evt);
+            }
+        });
+        jPanel4.add(jLabel2);
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/flechaMoradaReves.png"))); // NOI18N
         jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
@@ -412,6 +432,11 @@ public class PExpedientes extends javax.swing.JPanel {
         cmbGenero.setForeground(new java.awt.Color(47, 185, 180));
         cmbGenero.setLabeText("");
         cmbGenero.setPreferredSize(new java.awt.Dimension(200, 34));
+        cmbGenero.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbGeneroItemStateChanged(evt);
+            }
+        });
         panelRedondeado4.add(cmbGenero);
         cmbGenero.setBounds(30, 140, 180, 35);
 
@@ -445,6 +470,11 @@ public class PExpedientes extends javax.swing.JPanel {
         cmbPatologia.setBackground(new java.awt.Color(227, 209, 232));
         cmbPatologia.setLabeText("");
         cmbPatologia.setPreferredSize(new java.awt.Dimension(200, 34));
+        cmbPatologia.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbPatologiaItemStateChanged(evt);
+            }
+        });
         panelRedondeado2.add(cmbPatologia);
         cmbPatologia.setBounds(30, 50, 200, 34);
 
@@ -516,6 +546,61 @@ public class PExpedientes extends javax.swing.JPanel {
         // TODO add your handling code here:
     }//GEN-LAST:event_btnVerResponsableActionPerformed
 
+    private void cmbGeneroItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbGeneroItemStateChanged
+        // TODO add your handling code here:
+         if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbGenero.getSelectedIndex();
+            if (pos == 0) {
+                genero = 0;
+            } else {
+                int dim = myArrayList2.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        genero = (int) myArrayList2.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbGeneroItemStateChanged
+
+    private void cmbPatologiaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbPatologiaItemStateChanged
+        // TODO add your handling code here:
+         if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbPatologia.getSelectedIndex();
+            if (pos == 0) {
+                patologia = 0;
+            } else {
+                int dim = myArrayList1.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        patologia = (int) myArrayList1.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbPatologiaItemStateChanged
+
+    private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
+        // TODO add your handling code here:
+         try {
+            JasperReport reporte = null;
+            String path = "src/Reportes/RExpedientes.jasper";
+
+            Map parametro = new HashMap();
+
+            reporte = (JasperReport) JRLoader.loadObjectFromFile(path);
+
+            JasperPrint jprint = JasperFillManager.fillReport(reporte, parametro, CConexion.getConnectionController());
+            net.sf.jasperreports.view.JasperViewer view = new net.sf.jasperreports.view.JasperViewer(jprint, false);
+            view.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+            view.setVisible(true);
+        } catch (JRException e) {
+            Object ex = null;
+            Logger.getLogger(PEmpleados.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }//GEN-LAST:event_jLabel2MouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public static OtrasClases.BotonPersonalizado btnGuardar;
@@ -526,6 +611,7 @@ public class PExpedientes extends javax.swing.JPanel {
     public static OtrasClases.ComboboxRosado cmbPatologia;
     public static OtrasClases.ImagenUsuario imagenUsuario1;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;

@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="dad3d52b-ff64-49b9-819a-e9d609b603e9">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+     TbCitas."id_cita" AS TbCitas_id_cita,
+     TbCitas."fecha_cita" AS TbCitas_fecha_cita,
+     TbCitas."hora_cita" AS TbCitas_hora_cita,
+     TbUsuarios."usuario" AS TbUsuarios_usuario,
+     TbPacientes."nombres_pac" AS TbPacientes_nombres_pac
+FROM
+     "dbo"."TbCitas" TbCitas INNER JOIN "dbo"."TbUsuarios" TbUsuarios ON TbCitas."id_usuario" = TbUsuarios."id_usuario"
+     INNER JOIN "dbo"."TbPacientes" TbPacientes ON TbCitas."id_pac" = TbPacientes."id_pac"]]>
+	</queryString>
+	<field name="TbCitas_id_cita" class="java.lang.Integer"/>
+	<field name="TbCitas_fecha_cita" class="java.sql.Date"/>
+	<field name="TbCitas_hora_cita" class="java.lang.String"/>
+	<field name="TbUsuarios_usuario" class="java.lang.String"/>
+	<field name="TbPacientes_nombres_pac" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="91" splitType="Stretch">
+			<textField pattern="dd/MM/yyyy">
+				<reportElement uuid="ef226405-a87e-4bb0-8a44-fc326b331701" x="433" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="818541c8-39a7-4ef2-bc83-7672c55762b3" x="196" y="0" width="187" height="35"/>
+				<textElement>
+					<font size="18"/>
+				</textElement>
+				<text><![CDATA[Reporte de pacientes]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="22" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="219fceaf-cb48-431d-bec7-89bd4fd7b542" x="0" y="0" width="100" height="20"/>
+				<textElement/>
+				<text><![CDATA[id Citas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="6ce87df6-5a8a-418c-8bcc-04f40c5238ea" x="100" y="0" width="100" height="20"/>
+				<textElement/>
+				<text><![CDATA[Fecha de las citas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="961600ad-54a7-435b-b64b-07d178b9a947" x="200" y="0" width="100" height="20"/>
+				<textElement/>
+				<text><![CDATA[Hora de las citas]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="a4d95972-dbd3-47f2-98d4-d38bd439ff3e" x="421" y="0" width="112" height="20"/>
+				<textElement/>
+				<text><![CDATA[Usuario del empleado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="8a70dea4-8c9a-450f-9e7d-90f885ad865d" x="300" y="0" width="100" height="20"/>
+				<textElement/>
+				<text><![CDATA[nombre del paciente]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="25" splitType="Stretch">
+			<textField>
+				<reportElement uuid="c6e69d0c-39e2-4bf7-b48d-cca8ad21643f" x="0" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbCitas_id_cita}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="1e4f9d27-9578-43fc-a199-b78fe21c8843" x="100" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbCitas_fecha_cita}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="eac2eeea-4794-4d06-8613-a9b1918ea5e3" x="200" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbCitas_hora_cita}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="10846cff-2859-45a8-bad2-4c29fd71f8cd" x="421" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbUsuarios_usuario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="d8070cd5-28b9-40f6-ae1b-ec8380b907d1" x="300" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbPacientes_nombres_pac}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="11" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="7" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

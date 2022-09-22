@@ -4,9 +4,24 @@
  */
 package Paneles;
 
+import Controlador.Cfactura;
+import Notificaciones.NotificacionCorrecta;
+import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import OtrasClases.TextPrompt2;
+import Vista.FrmPrincipal;
+import java.awt.event.ItemEvent;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.GregorianCalendar;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -15,6 +30,20 @@ import OtrasClases.TextPrompt2;
 public class PFacturas extends javax.swing.JPanel {
 
     Fuentes tipoFuente;
+    DefaultTableModel modelo;
+    DefaultTableModel modelo2;
+    private List myArrayList;
+    private List myArrayList1;
+    private List myArrayList2;
+    private List myArrayList3;
+    DefaultComboBoxModel<String> modelcombo;
+    DefaultComboBoxModel<String> modelcombo1;
+    DefaultComboBoxModel<String> modelcombo2;
+    DefaultComboBoxModel<String> modelcombo3;
+    private int id_consulta = 0;
+    private int id_estado = 0;
+    private int id_tipo_trabajo = 0;
+    private int id_factura = 0;
     
     /**
      * Creates new form PFacturas
@@ -23,6 +52,23 @@ public class PFacturas extends javax.swing.JPanel {
         initComponents();
         fuentes();
         textPrompt();
+        CargarConsulta();
+        CargarEstado();
+        CargarTipoTrabajo();
+        CargarFactura();
+        String[] Facturas = {"N° de factura", "N° de consulta", "Monto total", "Estado", "Fecha"};
+        modelo = new DefaultTableModel(null, Facturas);
+        tbFactura.setModel(modelo);
+        cargarTabla();
+        Calendar c2 = new GregorianCalendar();
+        dcFecha.setCalendar(c2);
+        dcFecha.setEnabled(false);
+        String[] Detalle_Facturas = {"N° de factura", "Cantidad", "Tipo Trabajo", "IVA", "Total parcial", "Factura"};
+        modelo2 = new DefaultTableModel(null, Detalle_Facturas);
+        tbFactura.setModel(modelo2);
+        cargarTablaDetalle();
+        dcFecha.setVisible(false);
+        btnEliminar.setEnabled(false);
     }
     
     void fuentes(){
@@ -50,6 +96,282 @@ public class PFacturas extends javax.swing.JPanel {
         TextPrompt2 ph2 = new TextPrompt2("Cantidad", txtCantidad);
         TextPrompt2 ph3 = new TextPrompt2("Total parcial", txtTotalParcial);
     }
+    
+    /**
+     * is a void method that resets text fields and combobox to a null value.
+     */
+    void limpiarCamposFactura(){
+        cmbNConsulta.setSelectedIndex(0);
+        txtMonto.setText("");
+        cmbEstado.setSelectedItem(0);
+        txtIDFactura.setText("");
+    }
+    
+    /**
+     * is a void method that resets text fields and combobox to a null value.
+     */
+    void limpiarCamposDetalleFac(){
+        txtCantidad.setText("");
+        cmbTipoTrabajo.setSelectedIndex(0);
+        txtTotalParcial.setText("");
+        cmbNFactura.setSelectedIndex(0);
+    }
+
+    /**
+     * is a void method that loads data for the table "tbcitas" wich show the entire information of each bill.
+     */
+    void cargarTabla() {
+        Cfactura tabla = new Cfactura();
+        while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+        try {
+            ResultSet rs = tabla.CargarTabla();
+            while (rs.next()) {
+                Object[] oValores = {rs.getInt("id_factura"), rs.getInt("id_consulta"), rs.getString("monto_total"), rs.getInt("id_estado_factura"), rs.getDate("fecha_factura")};
+                modelo.addRow(oValores);
+            }
+        } catch (Exception e) {
+        }
+    }
+
+    void cargarTablaDetalle() {
+        Cfactura tabla1 = new Cfactura();
+        while (modelo2.getRowCount() > 0) {
+            modelo2.removeRow(0);
+        }
+        try {
+            ResultSet rs = tabla1.CargarTablaDetalle();
+            while (rs.next()) {
+                Object[] oValores = {rs.getInt("id_detalle_factura"), rs.getDouble("cantidad"), rs.getInt("id_tipo_trabajo"), rs.getDouble("IVA"), rs.getDouble("total_parcial"), rs.getInt("id_factura")};
+                modelo2.addRow(oValores);
+            }
+        } catch (Exception e) {
+        }
+    }
+
+    /**
+     * is a void method that loads data for the table "tbcitas" wich show the entire information of each query.
+     */
+    final void CargarConsulta() {
+        FrmPrincipal fac = new FrmPrincipal();
+        Cfactura objfac = new Cfactura();
+        myArrayList = new ArrayList();
+        try {
+            ResultSet rs = objfac.CargarConsultaResultSet();
+            if (rs.next()) {
+                modelcombo = new DefaultComboBoxModel<>();
+                modelcombo.addElement("Seleccione la consulta");
+                do {
+                    myArrayList.add(rs.getInt("id_consulta"));
+                    modelcombo.addElement(rs.getString("id_consulta"));
+                    cmbNConsulta.setModel(modelcombo);
+                } while (rs.next());
+            } else {
+                NotificacionError error = new NotificacionError(fac, true);
+                error.CodigoError.setText("UH-E0025: ");
+                error.texto.setText("No existen consultas por cargar");
+                error.setVisible(true);
+
+            }
+        } catch (SQLException e) {
+            NotificacionError error = new NotificacionError(fac, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("No se han podido cargar los datos, consulte a el Administrador");
+            error.setVisible(true);
+        }
+    }
+
+    /**
+     * Is a void method that loads type of job into a combobox to select the required data 
+     */
+    final void CargarTipoTrabajo() {
+        FrmPrincipal fac = new FrmPrincipal();
+        Cfactura objfac2 = new Cfactura();
+        myArrayList2 = new ArrayList();
+        try {
+            ResultSet rs = objfac2.CargarTrabajoResultSet();
+            if (rs.next()) {
+                modelcombo2 = new DefaultComboBoxModel<>();
+                modelcombo2.addElement("Seleccione el Trabajo");
+                do {
+                    myArrayList2.add(rs.getInt("id_tipo_trabajo"));
+                    modelcombo2.addElement(rs.getString("trabajo"));
+                    cmbTipoTrabajo.setModel(modelcombo2);
+                } while (rs.next());
+            } else {
+                NotificacionError error = new NotificacionError(fac, true);
+                error.CodigoError.setText("UH-E0025: ");
+                error.texto.setText("No existen trabajos por cargar");
+                error.setVisible(true);
+
+            }
+        } catch (SQLException e) {
+            NotificacionError error = new NotificacionError(fac, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("No se han podido cargar los datos, consulte a el Administrador");
+            error.setVisible(true);
+        }
+    }
+
+    /**
+     * Is a void method that loads bills into a combobox to select the required data 
+     */
+    final void CargarFactura() {
+        FrmPrincipal fac = new FrmPrincipal();
+        Cfactura objfac2 = new Cfactura();
+        myArrayList3 = new ArrayList();
+        try {
+            ResultSet rs = objfac2.CargarFacturaResultSet();
+            if (rs.next()) {
+                modelcombo3 = new DefaultComboBoxModel<>();
+                modelcombo3.addElement("Seleccione la factura");
+                do {
+                    myArrayList3.add(rs.getInt("id_factura"));
+                    modelcombo3.addElement(rs.getString("id_factura"));
+                    cmbNFactura.setModel(modelcombo3);
+                } while (rs.next());
+            } else {
+                
+
+            }
+        } catch (SQLException e) {
+            NotificacionError error = new NotificacionError(fac, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("No se han podido cargar los datos, consulte a el Administrador");
+            error.setVisible(true);
+        }
+    }
+
+    /**
+     * Is a void method that loads bill status into a combobox to select the required data 
+     */
+    final void CargarEstado() {
+        FrmPrincipal fac1 = new FrmPrincipal();
+        Cfactura objfac1 = new Cfactura();
+        myArrayList1 = new ArrayList();
+        try {
+            ResultSet rs = objfac1.CargarEstadoResultSet();
+            if (rs.next()) {
+                modelcombo1 = new DefaultComboBoxModel<>();
+                modelcombo1.addElement("Seleccione el estado");
+                do {
+                    myArrayList.add(rs.getInt("id_estado_factura"));
+                    modelcombo1.addElement(rs.getString("estado_factura"));
+                    cmbEstado.setModel(modelcombo1);
+                } while (rs.next());
+            } else {
+                NotificacionError error = new NotificacionError(fac1, true);
+                error.CodigoError.setText("UH-E0025: ");
+                error.texto.setText("No existen estados por cargar");
+                error.setVisible(true);
+
+            }
+        } catch (SQLException e) {
+            NotificacionError error = new NotificacionError(fac1, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("No se han podido cargar los datos, consulte a el Administrador");
+            error.setVisible(true);
+        }
+    }
+
+    public Calendar c;
+
+    /**
+     * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table bills.
+     */
+    void CrearFactura() {
+        if (txtMonto.getText().trim().isEmpty()) {
+            FrmPrincipal fac1 = new FrmPrincipal();
+            NotificacionError error = new NotificacionError(fac1, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("Existen campos vacios, informacion incompleta");
+            error.setVisible(true);
+        } else {
+            Cfactura add = new Cfactura();
+            add.id_consulta = (cmbNConsulta.getSelectedIndex());
+            add.monto_total = txtMonto.getText();
+            add.id_estado_factura = (cmbEstado.getSelectedIndex());
+            Date date = dcFecha.getDate();
+            c = new GregorianCalendar();
+            c.setTime(date);
+            String fecha = String.valueOf(c.get(Calendar.YEAR) + "/" + (c.get(Calendar.MONTH) + 1) + "/" + c.get(Calendar.DAY_OF_MONTH));
+            add.setFecha_factura(fecha);
+            boolean respuesta = add.FechaController();
+            if (respuesta == true) {
+                FrmPrincipal fac1 = new FrmPrincipal();
+                NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
+                gg.texto.setText("Factura generada exitosamente");
+                gg.setVisible(true);
+                limpiarCamposFactura();
+            } else {
+                FrmPrincipal fac2 = new FrmPrincipal();
+                NotificacionError error = new NotificacionError(fac2, true);
+                error.CodigoError.setText("UH-E0022: ");
+                error.texto.setText("Ocurrio un error al generar la factura");
+                error.setVisible(true);
+            }
+        }
+    }
+
+    double monto_total;
+    int id_factura2;
+
+    /**
+     * is a void method that calculate the total bill amount
+     */
+    void ObtenerMonto() {
+        try {
+            Cfactura obj = new Cfactura();
+            ResultSet rs = obj.ObtenerMontoResultSet();
+            if (rs.next()) {
+                id_factura2 = rs.getInt("id_factura");
+                System.out.println(id_factura2);
+                monto_total = rs.getDouble("monto_total");
+                System.out.println(monto_total);
+            }
+        } catch (SQLException e) {
+        }
+
+    }
+
+    /**
+     * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table bill detail.
+     */
+    void CrearDetalleFactura() {
+        if (txtCantidad.getText().trim().isEmpty() || txtTotalParcial.getText().trim().isEmpty()) {
+            FrmPrincipal fac1 = new FrmPrincipal();
+            NotificacionError error = new NotificacionError(fac1, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("Existen campos vacios, informacion incompleta");
+            error.setVisible(true);
+        } else {
+            Cfactura add2 = new Cfactura();
+            add2.cantidad = txtCantidad.getText();
+            add2.setId_tipo_trabajo(id_tipo_trabajo); 
+            ObtenerMonto();
+            add2.id_factura2 = id_factura2;
+            double IVA = (monto_total * 13) / 100;
+            add2.setIVA(IVA);
+            double total_parcial1 = Double.valueOf(txtTotalParcial.getText());
+            add2.setTotal_parcial(total_parcial1);
+            boolean respuesta2 = add2.DetalleFacturaControler();
+            if (respuesta2 == true) {
+                FrmPrincipal fac1 = new FrmPrincipal();
+                NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
+                gg.texto.setText("El detalle de la factura se a generado exitosamente");
+                gg.setVisible(true);
+                cargarTablaDetalle();
+                limpiarCamposDetalleFac();
+            } else {
+                FrmPrincipal fac2 = new FrmPrincipal();
+                NotificacionError error = new NotificacionError(fac2, true);
+                error.CodigoError.setText("UH-E0022: ");
+                error.texto.setText("Ocurrio un error al generar el detalle de la factura");
+                error.setVisible(true);
+            }
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -62,6 +384,7 @@ public class PFacturas extends javax.swing.JPanel {
 
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
+        dcFecha = new com.toedter.calendar.JDateChooser();
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
         jLabel1 = new javax.swing.JLabel();
@@ -79,7 +402,7 @@ public class PFacturas extends javax.swing.JPanel {
         rSTableMetro1 = new rojerusan.RSTableMetro();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        rSTableMetro2 = new rojerusan.RSTableMetro();
+        tbFactura = new rojerusan.RSTableMetro();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
         panelRedondeado5 = new OtrasClases.PanelRedondeado();
         jLabel6 = new javax.swing.JLabel();
@@ -101,6 +424,9 @@ public class PFacturas extends javax.swing.JPanel {
         jPanel2.setBackground(new java.awt.Color(255, 255, 255));
         jPanel2.setPreferredSize(new java.awt.Dimension(1134, 330));
         jPanel2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 20));
+
+        dcFecha.setPreferredSize(new java.awt.Dimension(0, 0));
+        jPanel2.add(dcFecha);
 
         panelRedondeado1.setBackground(new java.awt.Color(224, 244, 243));
         panelRedondeado1.setPreferredSize(new java.awt.Dimension(900, 150));
@@ -131,6 +457,11 @@ public class PFacturas extends javax.swing.JPanel {
         cmbNConsulta.setBackground(new java.awt.Color(200, 240, 239));
         cmbNConsulta.setLabeText("");
         cmbNConsulta.setPreferredSize(new java.awt.Dimension(125, 35));
+        cmbNConsulta.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbNConsultaItemStateChanged(evt);
+            }
+        });
         panelRedondeado3.add(cmbNConsulta, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 35, -1, -1));
 
         txtMonto.setBackground(new java.awt.Color(200, 240, 239));
@@ -142,6 +473,11 @@ public class PFacturas extends javax.swing.JPanel {
         cmbEstado.setBackground(new java.awt.Color(200, 240, 239));
         cmbEstado.setLabeText("");
         cmbEstado.setPreferredSize(new java.awt.Dimension(125, 35));
+        cmbEstado.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbEstadoItemStateChanged(evt);
+            }
+        });
         panelRedondeado3.add(cmbEstado, new org.netbeans.lib.awtextra.AbsoluteConstraints(321, 35, -1, -1));
 
         txtIDFactura.setBackground(new java.awt.Color(200, 240, 239));
@@ -159,6 +495,11 @@ public class PFacturas extends javax.swing.JPanel {
         btnGenerar.setColorOver(new java.awt.Color(47, 186, 181));
         btnGenerar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnGenerar.setRadius(15);
+        btnGenerar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGenerarActionPerformed(evt);
+            }
+        });
         panelRedondeado3.add(btnGenerar, new org.netbeans.lib.awtextra.AbsoluteConstraints(686, 35, -1, -1));
 
         jLabel2.setForeground(new java.awt.Color(47, 185, 180));
@@ -212,7 +553,7 @@ public class PFacturas extends javax.swing.JPanel {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 40, 40));
 
-        rSTableMetro2.setModel(new javax.swing.table.DefaultTableModel(
+        tbFactura.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -223,18 +564,23 @@ public class PFacturas extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        rSTableMetro2.setColorBackgoundHead(new java.awt.Color(204, 171, 216));
-        rSTableMetro2.setColorBordeFilas(new java.awt.Color(151, 73, 178));
-        rSTableMetro2.setColorBordeHead(new java.awt.Color(151, 73, 178));
-        rSTableMetro2.setColorFilasBackgound1(new java.awt.Color(230, 214, 234));
-        rSTableMetro2.setColorFilasBackgound2(new java.awt.Color(230, 214, 234));
-        rSTableMetro2.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
-        rSTableMetro2.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
-        rSTableMetro2.setColorSelBackgound(new java.awt.Color(151, 73, 178));
-        rSTableMetro2.setColorSelForeground(new java.awt.Color(0, 0, 0));
-        rSTableMetro2.setPreferredScrollableViewportSize(new java.awt.Dimension(600, 200));
-        rSTableMetro2.setPreferredSize(new java.awt.Dimension(310, 64));
-        jScrollPane2.setViewportView(rSTableMetro2);
+        tbFactura.setColorBackgoundHead(new java.awt.Color(204, 171, 216));
+        tbFactura.setColorBordeFilas(new java.awt.Color(151, 73, 178));
+        tbFactura.setColorBordeHead(new java.awt.Color(151, 73, 178));
+        tbFactura.setColorFilasBackgound1(new java.awt.Color(230, 214, 234));
+        tbFactura.setColorFilasBackgound2(new java.awt.Color(230, 214, 234));
+        tbFactura.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
+        tbFactura.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
+        tbFactura.setColorSelBackgound(new java.awt.Color(151, 73, 178));
+        tbFactura.setColorSelForeground(new java.awt.Color(0, 0, 0));
+        tbFactura.setPreferredScrollableViewportSize(new java.awt.Dimension(600, 200));
+        tbFactura.setPreferredSize(new java.awt.Dimension(310, 64));
+        tbFactura.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbFacturaMouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(tbFactura);
 
         jPanel3.add(jScrollPane2);
 
@@ -276,6 +622,11 @@ public class PFacturas extends javax.swing.JPanel {
         cmbTipoTrabajo.setBackground(new java.awt.Color(227, 209, 232));
         cmbTipoTrabajo.setLabeText("");
         cmbTipoTrabajo.setPreferredSize(new java.awt.Dimension(330, 35));
+        cmbTipoTrabajo.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbTipoTrabajoItemStateChanged(evt);
+            }
+        });
         jPanel4.add(cmbTipoTrabajo);
 
         txtTotalParcial.setBackground(new java.awt.Color(227, 209, 232));
@@ -286,6 +637,11 @@ public class PFacturas extends javax.swing.JPanel {
         cmbNFactura.setBackground(new java.awt.Color(227, 209, 232));
         cmbNFactura.setLabeText("");
         cmbNFactura.setPreferredSize(new java.awt.Dimension(330, 35));
+        cmbNFactura.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbNFacturaItemStateChanged(evt);
+            }
+        });
         jPanel4.add(cmbNFactura);
 
         panelRedondeado6.add(jPanel4, java.awt.BorderLayout.PAGE_START);
@@ -305,6 +661,11 @@ public class PFacturas extends javax.swing.JPanel {
         btnGuardar.setColorOver(new java.awt.Color(132, 116, 161));
         btnGuardar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnGuardar.setRadius(15);
+        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarActionPerformed(evt);
+            }
+        });
         panelRedondeado7.add(btnGuardar);
 
         btnEliminar.setBackground(new java.awt.Color(204, 171, 216));
@@ -317,6 +678,11 @@ public class PFacturas extends javax.swing.JPanel {
         btnEliminar.setColorOver(new java.awt.Color(132, 116, 161));
         btnEliminar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnEliminar.setRadius(15);
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
         panelRedondeado7.add(btnEliminar);
 
         panelRedondeado6.add(panelRedondeado7, java.awt.BorderLayout.CENTER);
@@ -330,6 +696,133 @@ public class PFacturas extends javax.swing.JPanel {
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void cmbNConsultaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbNConsultaItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbNConsulta.getSelectedIndex();
+            if (pos == 0) {
+                id_consulta = 0;
+            } else {
+                int dim = myArrayList.size();
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        id_consulta = (int) myArrayList.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbNConsultaItemStateChanged
+
+    private void cmbEstadoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbEstadoItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbEstado.getSelectedIndex();
+            if (pos == 0) {
+                id_estado = 0;
+            } else {
+                int dim = myArrayList.size();
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        id_estado = (int) myArrayList.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbEstadoItemStateChanged
+
+    private void btnGenerarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGenerarActionPerformed
+        // TODO add your handling code here:
+        CrearFactura();
+        cargarTabla();
+    }//GEN-LAST:event_btnGenerarActionPerformed
+
+    private void cmbTipoTrabajoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbTipoTrabajoItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbTipoTrabajo.getSelectedIndex();
+            if (pos == 0) {
+                id_tipo_trabajo = 0;
+            } else {
+                int dim = myArrayList2.size();
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        id_tipo_trabajo = (int) myArrayList2.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbTipoTrabajoItemStateChanged
+
+    private void cmbNFacturaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbNFacturaItemStateChanged
+        // TODO add your handling code here:
+         if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbNFactura.getSelectedIndex();
+            if (pos == 0) {
+                id_factura = 0;
+            } else {
+                int dim = myArrayList3.size();
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        id_factura = (int) myArrayList3.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbNFacturaItemStateChanged
+
+    private void tbFacturaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbFacturaMouseClicked
+        // TODO add your handling code here:
+        if (evt.getClickCount() ==1) {
+            JTable rcp =(JTable) evt.getSource();
+            txtIDFactura.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(),0).toString());
+            txtCantidad.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(),1).toString());
+            cmbTipoTrabajo.setSelectedIndex((int)rcp.getModel().getValueAt(rcp.getSelectedRow(),2));
+            txtTotalParcial.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(),4).toString());
+            cmbNFactura.setSelectedItem((int)rcp.getModel().getValueAt(rcp.getSelectedRow(),5));
+            txtCantidad.setEnabled(false);
+            cmbTipoTrabajo.setEnabled(false);
+            txtTotalParcial.setEnabled(false);
+            cmbNFactura.setEnabled(false);
+            btnGuardar.setEnabled(false);
+            btnEliminar.setEnabled(true);
+        }
+    }//GEN-LAST:event_tbFacturaMouseClicked
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+        CrearDetalleFactura();
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+        if (txtIDFactura.getText().trim().isEmpty()) {
+            FrmPrincipal fac2 = new FrmPrincipal();
+            NotificacionError error = new NotificacionError(fac2, true);
+            error.CodigoError.setText("UH-E0022: ");
+            error.texto.setText("Seleccione el registro");
+            error.setVisible(true);
+        } else {
+            Cfactura objeliminar = new Cfactura();
+            objeliminar.setId_detalle_factura(Integer.parseInt(txtIDFactura.getText()));
+            boolean valor = objeliminar.EliminarDetalleFactura();
+            if (valor == true) {
+                FrmPrincipal fac1 = new FrmPrincipal();
+                NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
+                gg.texto.setText("El detalle de la factura se elimino exitosamente");
+                gg.setVisible(true);
+                cargarTablaDetalle();
+                btnGuardar.setEnabled(true);
+                 btnEliminar.setEnabled(false);
+            }else{
+                FrmPrincipal fac2 = new FrmPrincipal();
+                NotificacionError error = new NotificacionError(fac2, true);
+                error.CodigoError.setText("UH-E0022: ");
+                error.texto.setText("Ocurrio un error al eliminar el detalle de la factura");
+                error.setVisible(true);
+            }
+        }
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private OtrasClases.BotonPersonalizado btnEliminar;
@@ -339,6 +832,7 @@ public class PFacturas extends javax.swing.JPanel {
     private OtrasClases.Combobox cmbNConsulta;
     private OtrasClases.ComboboxRosado cmbNFactura;
     private OtrasClases.ComboboxRosado cmbTipoTrabajo;
+    private com.toedter.calendar.JDateChooser dcFecha;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -359,7 +853,7 @@ public class PFacturas extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado6;
     private OtrasClases.PanelRedondeado panelRedondeado7;
     private rojerusan.RSTableMetro rSTableMetro1;
-    private rojerusan.RSTableMetro rSTableMetro2;
+    private rojerusan.RSTableMetro tbFactura;
     private OtrasClases.JtextFieldPersonalizado txtCantidad;
     private OtrasClases.JtextFieldPersonalizado txtIDFactura;
     private OtrasClases.JtextFieldPersonalizado txtMonto;

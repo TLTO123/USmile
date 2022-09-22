@@ -4,6 +4,7 @@
  */
 package Paneles;
 
+import Controlador.CConexion;
 import Controlador.CPaciente;
 import Controlador.CResponsables;
 import Controlador.CValidacionesComunes;
@@ -30,10 +31,19 @@ import java.util.GregorianCalendar;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
+import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
 import javax.swing.filechooser.FileNameExtensionFilter;
 import jnafilechooser.api.JnaFileChooser;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.util.JRLoader;
+import net.sf.jasperreports.view.JasperViewer;
 
 /**
  *
@@ -109,6 +119,7 @@ public class PPacientes extends javax.swing.JPanel {
         cmbEstadoCivil.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         txtDireccion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         dcNacimiento.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        jLabel2.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
     }
     
     void textPrompt(){
@@ -422,7 +433,7 @@ public class PPacientes extends javax.swing.JPanel {
         cmbGenero.setSelectedIndex(0);
         cmbEstadoCivil.setSelectedIndex(0);
         dcNacimiento.setDatoFecha(null);
-        imagenUsuario1.setImage(null);
+        fotoPac.setImage(null);
         lblNombres.setText("Nombre:");
         lblApellidos.setText("Apellido:");
         lblCorreo.setText("Correo:");
@@ -460,10 +471,11 @@ public class PPacientes extends javax.swing.JPanel {
         jPanel8 = new javax.swing.JPanel();
         lblVerResponsables = new javax.swing.JLabel();
         lblVerListaPacientes = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
-        imagenUsuario1 = new OtrasClases.ImagenUsuario();
+        fotoPac = new OtrasClases.ImagenUsuario();
         btnBuscarFoto = new OtrasClases.BotonPersonalizado();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
         lblNombres = new javax.swing.JLabel();
@@ -555,7 +567,7 @@ public class PPacientes extends javax.swing.JPanel {
         jPanel5.add(jPanel7, java.awt.BorderLayout.LINE_END);
 
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
-        jPanel8.setLayout(new java.awt.BorderLayout());
+        jPanel8.setLayout(null);
 
         lblVerResponsables.setForeground(new java.awt.Color(47, 186, 181));
         lblVerResponsables.setText("Ver responsables");
@@ -569,7 +581,8 @@ public class PPacientes extends javax.swing.JPanel {
                 lblVerResponsablesMouseExited(evt);
             }
         });
-        jPanel8.add(lblVerResponsables, java.awt.BorderLayout.LINE_START);
+        jPanel8.add(lblVerResponsables);
+        lblVerResponsables.setBounds(0, 0, 87, 27);
 
         lblVerListaPacientes.setForeground(new java.awt.Color(47, 186, 181));
         lblVerListaPacientes.setText("Ver lista de pacientes");
@@ -586,7 +599,18 @@ public class PPacientes extends javax.swing.JPanel {
                 lblVerListaPacientesMouseExited(evt);
             }
         });
-        jPanel8.add(lblVerListaPacientes, java.awt.BorderLayout.LINE_END);
+        jPanel8.add(lblVerListaPacientes);
+        lblVerListaPacientes.setBounds(770, 0, 170, 27);
+
+        jLabel2.setForeground(new java.awt.Color(47, 186, 181));
+        jLabel2.setText("Generar reportes");
+        jLabel2.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel2MouseClicked(evt);
+            }
+        });
+        jPanel8.add(jLabel2);
+        jLabel2.setBounds(460, 0, 140, 15);
 
         jPanel5.add(jPanel8, java.awt.BorderLayout.CENTER);
 
@@ -611,10 +635,10 @@ public class PPacientes extends javax.swing.JPanel {
         panelRedondeado3.setRoundTopRight(50);
         panelRedondeado3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 70, 10));
 
-        imagenUsuario1.setGradientColor1(new java.awt.Color(47, 186, 181));
-        imagenUsuario1.setGradientColor2(new java.awt.Color(200, 240, 239));
-        imagenUsuario1.setPreferredSize(new java.awt.Dimension(140, 140));
-        panelRedondeado3.add(imagenUsuario1);
+        fotoPac.setGradientColor1(new java.awt.Color(47, 186, 181));
+        fotoPac.setGradientColor2(new java.awt.Color(200, 240, 239));
+        fotoPac.setPreferredSize(new java.awt.Dimension(140, 140));
+        panelRedondeado3.add(fotoPac);
 
         btnBuscarFoto.setBackground(new java.awt.Color(136, 201, 199));
         btnBuscarFoto.setBorder(null);
@@ -968,7 +992,7 @@ public class PPacientes extends javax.swing.JPanel {
         if (fc.showOpenDialog(principal)) {
             String ruta = fc.getSelectedFile().getAbsolutePath();
             Image image = (new ImageIcon(fc.getSelectedFile().toString()).getImage());
-            imagenUsuario1.setImage(new javax.swing.ImageIcon(image));
+            fotoPac.setImage(new javax.swing.ImageIcon(image));
             try {
                 File rutapath = new File(ruta);
                 icono = new byte[(int) rutapath.length()];
@@ -1016,6 +1040,50 @@ public class PPacientes extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_cmbEstadoCivilItemStateChanged
 
+    private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
+        // TODO add your handling code here:
+//        if (txtNombres.getText().trim().isEmpty()) {
+//            try {
+//            // TODO add your handling code here:
+//            JasperReport reporte = null;
+//            String path = "src/Reportes/RPacientes.jasper";
+//
+//            Map parametro = new HashMap();
+//
+//            reporte = (JasperReport) JRLoader.loadObjectFromFile(path);
+//
+//            JasperPrint jprint = JasperFillManager.fillReport(reporte, parametro, CConexion.getConnectionController());
+//            JasperViewer view = new JasperViewer(jprint, false);
+//            view.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+//
+//            view.setVisible(true);
+//
+//        } catch (JRException ex) {
+//            Logger.getLogger(PPacientes.class.getName()).log(Level.SEVERE, null, ex);
+//        }
+//        }else{
+//            try {
+//            // TODO add your handling code here:
+//            JasperReport reporte = null;
+//            String path = "src/Reportes/RPacientes.jasper";
+//
+//            Map parametro = new HashMap();
+//            parametro.put("Nombre", txtNombres.getText());
+//
+//            reporte = (JasperReport) JRLoader.loadObjectFromFile(path);
+//
+//            JasperPrint jprint = JasperFillManager.fillReport(reporte, parametro, CConexion.getConnectionController());
+//            JasperViewer view = new JasperViewer(jprint, false);
+//            view.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+//
+//            view.setVisible(true);
+//
+//        } catch (JRException ex) {
+//            Logger.getLogger(PPacientes.class.getName()).log(Level.SEVERE, null, ex);
+//        }
+//        }
+    }//GEN-LAST:event_jLabel2MouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     public static OtrasClases.BotonPersonalizado btnActualizar;
@@ -1026,8 +1094,9 @@ public class PPacientes extends javax.swing.JPanel {
     public static OtrasClases.Combobox cmbEstadoCivil;
     public static OtrasClases.Combobox cmbGenero;
     public static rojeru_san.componentes.RSDateChooser dcNacimiento;
-    public static OtrasClases.ImagenUsuario imagenUsuario1;
+    public static OtrasClases.ImagenUsuario fotoPac;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;

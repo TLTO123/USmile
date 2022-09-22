@@ -4,7 +4,40 @@
  */
 package Paneles;
 
+import Controlador.CConexion;
+import Controlador.CEmpresa;
+import Controlador.CUsuario;
+import Controlador.CValidacionesComunes;
+import Notificaciones.NotificacionCorrecta;
+import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
+import Vista.FrmEmpresa;
+import Vista.FrmPrincipal;
+import Vista.FrmUsuario;
+import java.awt.Image;
+import java.awt.event.ItemEvent;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
+import static javax.swing.WindowConstants.DISPOSE_ON_CLOSE;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import net.sf.jasperreports.engine.JRException;
+import net.sf.jasperreports.engine.JasperFillManager;
+import net.sf.jasperreports.engine.JasperPrint;
+import net.sf.jasperreports.engine.JasperReport;
+import net.sf.jasperreports.engine.util.JRLoader;
+import net.sf.jasperreports.view.JasperViewer;
 
 /**
  *
@@ -13,6 +46,22 @@ import OtrasClases.Fuentes;
 public class PUsuarios extends javax.swing.JPanel {
     
     Fuentes tipoFuente;
+    private byte[] icono;
+    private byte[] icono2;
+    private List myArrayList1;
+    private List myArrayList2;
+    private List myArrayList3;
+    private List myArrayList4;
+    private int Empresa;
+    private int EstadoUsuario;
+    private int Empleado;
+    private int TipoEmpresa;
+    DefaultComboBoxModel<String> modelocombo1;
+    DefaultComboBoxModel<String> modelocombo2;
+    DefaultComboBoxModel<String> modelocombo3;
+    DefaultComboBoxModel<String> modelocombo4;
+    private int intentos=0;
+     CValidacionesComunes validacion = new CValidacionesComunes();
     
     /**
      * Creates new form PUsuarios
@@ -20,6 +69,15 @@ public class PUsuarios extends javax.swing.JPanel {
     public PUsuarios() {
         initComponents();
         fuentes();
+        CargarComboEstadoUsuario();
+        CargarComboEmpresa();
+        CargarComboEmpleado();
+        CargarComboTipoEmpresa();
+        btnActualizar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+        btnActualizarC.setEnabled(false);
+        btnEliminarC.setEnabled(false);
+        txtClave.setEchoChar('•');
     }
     
     void fuentes(){
@@ -33,6 +91,7 @@ public class PUsuarios extends javax.swing.JPanel {
         cmbClinica.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbEstado.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbTipoEmpresa.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         btnBuscarImagen.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         btnGuardar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         btnCargarTabla.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
@@ -61,7 +120,327 @@ public class PUsuarios extends javax.swing.JPanel {
         jLabel11.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         jLabel12.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         jLabel13.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        jLabel14.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
     }
+    
+    /**
+     * is a void method that resets text fields and combobox to a null value.
+     */
+     void LimpiarCampos(){
+        btnGuardar.setEnabled(true);
+        btnActualizar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+        txtUsuario.setText("");
+        txtClave.setText("");
+        cmbEmpleado.setSelectedIndex(0);
+        cmbClinica.setSelectedIndex(0);
+        cmbEstado.setSelectedIndex(0);
+        imagenUsuario1.setImage(null);
+        txtUsuario.setEnabled(true);
+        txtClave.setEnabled(true);
+        cmbEmpleado.setEnabled(true);
+        cmbClinica.setEnabled(true);
+        cmbEstado.setEnabled(true);
+        btnBuscarImagen.setEnabled(true);
+        lblID.setText("0");
+    }
+    
+     /**
+      * is a void method that resets text fields and combobox to a null value.
+      */
+    void LimpiarCamposCL(){
+        btnGuardarC.setEnabled(true);
+        btnActualizarC.setEnabled(false);
+        btnEliminarC.setEnabled(false);
+        txtNombreC.setText("");
+        txtNIT.setText("");
+        txtRepresentante.setText("");
+        txtNRC.setText("");
+        txtDireccion.setText("");
+        imagenUsuario2.setImage(null);
+        cmbTipoEmpresa.setSelectedIndex(0);     
+        txtNombreC.setEnabled(true);
+        txtNIT.setEnabled(true);
+        txtRepresentante.setEnabled(true);
+        txtNRC.setEnabled(true);
+        txtDireccion.setEnabled(true);
+        btnBuscarImagenC.setEnabled(true);
+        cmbTipoEmpresa.setEnabled(true);
+        lblIDC.setText("0");
+    }
+    
+    /**
+     * Is a void method that loads company into a combobox to select the required data 
+     */
+    final void CargarComboEmpresa() {
+        CUsuario objUsuario = new CUsuario();
+        myArrayList2 = new ArrayList();
+        try {
+            ResultSet rs = objUsuario.CargarEmpresaResultSet();
+            if (rs.next()) {
+                modelocombo2 = new DefaultComboBoxModel<>();
+                modelocombo2.addElement("Elija una opción");
+                do {
+                    myArrayList2.add(rs.getInt("id_empresa"));
+                    modelocombo2.addElement(rs.getString("nombre_empresa"));
+                    cmbClinica.setModel(modelocombo2);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+
+    /**
+     * Is a void method that loads employees into a combobox to select the required data 
+     */
+    final void CargarComboEmpleado() {
+        CUsuario objUsuario = new CUsuario();
+        myArrayList3 = new ArrayList();
+        try {
+            ResultSet rs = objUsuario.CargarEmpleadoResultSet();
+            if (rs.next()) {
+                modelocombo3 = new DefaultComboBoxModel<>();
+                modelocombo3.addElement("Elija una opción");
+                do {
+                    myArrayList3.add(rs.getInt("id_empleado"));
+                    modelocombo3.addElement(rs.getString("DUI_emp"));
+                    cmbEmpleado.setModel(modelocombo3);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+
+    /**
+     * Is a void method that loads user states into a combobox to select the required data 
+     */
+    final void CargarComboEstadoUsuario() {
+        CUsuario objUsuario = new CUsuario();
+        myArrayList1 = new ArrayList();
+        try {
+            ResultSet rs = objUsuario.CargarEstadoUsuarioResultSet();
+            if (rs.next()) {
+                modelocombo1 = new DefaultComboBoxModel<>();
+                modelocombo1.addElement("Elija una opción");
+                do {
+                    myArrayList1.add(rs.getInt("id_estado_u"));
+                    modelocombo1.addElement(rs.getString("estado_u"));
+                    cmbEstado.setModel(modelocombo1);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * Is a void method that loads type of company into a combobox to select the required data 
+     */
+    final void CargarComboTipoEmpresa() {
+        CEmpresa objempresa = new CEmpresa();
+        myArrayList4 = new ArrayList();
+        try {
+            ResultSet rs = objempresa.CargarTipoEmpresaResultSet();
+            if (rs.next()) {
+                modelocombo4 = new DefaultComboBoxModel<>();
+                modelocombo4.addElement("Elija una opción");
+                do {
+                    myArrayList4.add(rs.getInt("id_tipo_empresa"));
+                    modelocombo4.addElement(rs.getString("tipo_empresa"));
+                    cmbTipoEmpresa.setModel(modelocombo4);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    //CRUD USUARIO
+    /**
+     * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table users.
+     */
+     void guardarUsuario(){
+        FrmPrincipal principal = new FrmPrincipal();
+         if (txtUsuario.getText().trim().isEmpty()||txtClave.getText().trim().isEmpty()) {
+             
+             NotificacionError error = new NotificacionError(principal, true);
+             error.CodigoError.setText("UH-E0025: ");
+             error.texto.setText("No se permiten campos vacíos, favor llenar todos los campos. ");
+             error.setVisible(true);
+        }else{
+            CUsuario usuariocontroller = new CUsuario();
+            usuariocontroller.setUsuario(txtUsuario.getText());
+            usuariocontroller.setClave(validacion.ecnode( String.valueOf(txtClave.getPassword())));
+            usuariocontroller.setIntentos(intentos);
+            usuariocontroller.setEstadoUsuario(EstadoUsuario);
+            usuariocontroller.setEmpresa(Empresa);
+            usuariocontroller.setEmpleado(Empleado);
+            usuariocontroller.setImagenUsuario(icono);
+            boolean respuesta = usuariocontroller.registrarUsuarioControlller();
+            if (respuesta==true) {
+                LimpiarCampos();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Usuario registrado exitosamente.");
+                correcta.setVisible(true);
+            }else{
+                NotificacionError error = new NotificacionError(principal, true);
+            error.CodigoError.setText("UH-0035");
+            error.texto.setText("No se pudo registar el usuario, favor verificar datos.");
+            error.setVisible(true);
+            }
+        }
+    }
+     
+     /**
+      * is a void method where the selected data row update determinated fields or the entire row in the table users.
+      */
+     void actualizarUsuario(){
+        FrmPrincipal principal = new FrmPrincipal();
+        CUsuario usuariocontroller = new CUsuario();
+            usuariocontroller.setId_usuario(Integer.parseInt(lblID.getText()));
+            usuariocontroller.setUsuario(txtUsuario.getText());
+            usuariocontroller.setClave(validacion.ecnode(String.valueOf(txtClave.getPassword())));
+            usuariocontroller.setIntentos(intentos);
+            usuariocontroller.setEstadoUsuario(EstadoUsuario);
+            usuariocontroller.setEmpresa(Empresa);
+            usuariocontroller.setEmpleado(Empleado);
+            usuariocontroller.setImagenUsuario(FrmUsuario.icono);
+            boolean respuesta = usuariocontroller.ActualizarUsuarioController();
+        if (respuesta==true) {
+            LimpiarCampos();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Usuario actualizado exitosamente.");
+                correcta.setVisible(true);
+                btnActualizar.setEnabled(false);
+                btnEliminar.setEnabled(false);
+                btnGuardar.setEnabled(true);
+                lblID.setText("0");
+        }else{
+            NotificacionError error = new NotificacionError(principal, true);
+            error.CodigoError.setText("UH-0035");
+            error.texto.setText("No se pudo actualizar el usuario, favor verificar datos.");
+            error.setVisible(true);
+        }
+    }
+     
+     /**
+      * is a void method that delete a record row from table users by selecting the id
+      */
+     void eliminarUsuario(){
+         FrmPrincipal principal = new FrmPrincipal();
+         CUsuario usuario = new CUsuario();
+         usuario.setId_usuario(Integer.parseInt(lblID.getText()));
+         boolean respuesta= usuario.EliminarUsuarioController();
+         if (respuesta==true) {
+             LimpiarCampos();
+             NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Usuario eliminado exitosamente.");
+                correcta.setVisible(true);
+                btnActualizar.setEnabled(false);
+                btnEliminar.setEnabled(false);
+                btnGuardar.setEnabled(true);
+                lblID.setText("0");
+         }else{
+              NotificacionError error = new NotificacionError(principal, true);
+            error.CodigoError.setText("UH-0036");
+            error.texto.setText("No se pudo eliminar el usuario, favor verificar datos.");
+            error.setVisible(true);
+         }
+     }
+
+     //CRUD EMPRESA
+     /**
+      * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table company.
+      */
+    void guardarEmpresa(){
+        FrmPrincipal principal = new FrmPrincipal();
+         if (txtNombreC.getText().trim().isEmpty()|| txtNIT.getText().trim().isEmpty() || txtRepresentante.getText().trim().isEmpty() || txtNRC.getText().trim().isEmpty() || txtDireccion.getText().trim().isEmpty()) {     
+             NotificacionError error = new NotificacionError(principal, true);
+             error.CodigoError.setText("UH-E0025: ");
+             error.texto.setText("No se permiten campos vacíos, por favor llenar todos los campos. ");
+             error.setVisible(true);
+        }else{
+            CEmpresa empresacontroller = new CEmpresa();
+            empresacontroller.setNombreEmpresa(txtNombreC.getText());
+            empresacontroller.setNIT(txtNIT.getText());
+            empresacontroller.setRepresentante(txtRepresentante.getText());
+            empresacontroller.setNRC(txtNRC.getText());
+            empresacontroller.setDireccion(txtDireccion.getText());
+            empresacontroller.setLogo(icono2);
+            empresacontroller.setTipoEmpresa(TipoEmpresa);
+            boolean respuesta = empresacontroller.registrarEmpresaControlller();
+            if (respuesta==true) {
+                LimpiarCamposCL();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Clinica registrada exitosamente.");
+                correcta.setVisible(true);
+            } else{
+                NotificacionError error = new NotificacionError(principal, true);
+                error.CodigoError.setText("UH-0035");
+                error.texto.setText("No se pudo registar la empresa, por favor verificar datos.");
+                error.setVisible(true);
+            }
+        }
+    }
+
+    /**
+     * is a void method where the selected data row update determinated fields or the entire row in the table company.
+     */
+    void actualizarEmpresa(){
+        FrmPrincipal principal = new FrmPrincipal();
+        CEmpresa empresacontroller = new CEmpresa();
+        empresacontroller.setId_empresa(Integer.parseInt(lblIDC.getText()));
+        empresacontroller.setNombreEmpresa(txtNombreC.getText());
+        empresacontroller.setNIT(txtNIT.getText());
+        empresacontroller.setRepresentante(txtRepresentante.getText());
+        empresacontroller.setNRC(txtNRC.getText());
+        empresacontroller.setDireccion(txtDireccion.getText());
+        empresacontroller.setLogo(FrmEmpresa.icono);
+        empresacontroller.setTipoEmpresa(TipoEmpresa);
+            boolean respuesta = empresacontroller.ActualizarEmpresaController();
+        if (respuesta==true) {
+            LimpiarCamposCL();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Clínica actualizada exitosamente.");
+                correcta.setVisible(true);
+                btnActualizar.setEnabled(false);
+                btnEliminar.setEnabled(false);
+                btnGuardar.setEnabled(true);
+                lblID.setText("0");
+        }else{
+            NotificacionError error = new NotificacionError(principal, true);
+            error.CodigoError.setText("UH-0035");
+            error.texto.setText("No se pudo actualizar la empresa, por favor verificar datos.");
+            error.setVisible(true);
+        }
+    }
+    
+    /**
+     *  is a void method that delete a record row from table users by selecting the id
+     */
+    void eliminarEmpresa(){
+         FrmPrincipal principal = new FrmPrincipal();
+         CEmpresa empresa = new CEmpresa();
+         empresa.setId_empresa(Integer.parseInt(lblIDC.getText()));
+         boolean respuesta= empresa.EliminarEmpresaController();
+         if (respuesta==true) {
+             LimpiarCamposCL();
+             NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Empresa eliminada exitosamente.");
+                correcta.setVisible(true);
+                btnActualizar.setEnabled(false);
+                btnEliminar.setEnabled(false);
+                btnGuardar.setEnabled(true);
+                lblID.setText("0");
+         }else{
+              NotificacionError error = new NotificacionError(principal, true);
+            error.CodigoError.setText("UH-0036");
+            error.texto.setText("No se pudo eliminar la empresa, por favor verificar datos.");
+            error.setVisible(true);
+         }
+     }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -90,19 +469,20 @@ public class PUsuarios extends javax.swing.JPanel {
         txtUsuario = new OtrasClases.JtextFieldPersonalizado();
         cmbEstado = new OtrasClases.ComboboxRosado();
         cmbClinica = new OtrasClases.ComboboxRosado();
-        txtClave = new OtrasClases.JtextFieldPersonalizado();
         cmbEmpleado = new OtrasClases.ComboboxRosado();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
+        txtClave = new OtrasClases.BordeRedondeado();
         jPanel7 = new javax.swing.JPanel();
         btnGuardar = new OtrasClases.BotonPersonalizado();
         btnCargarTabla = new OtrasClases.BotonPersonalizado();
         btnActualizar = new OtrasClases.BotonPersonalizado();
         btnEliminar = new OtrasClases.BotonPersonalizado();
         btnLimpiarCampos = new OtrasClases.BotonPersonalizado();
+        jLabel14 = new javax.swing.JLabel();
         jPanel3 = new javax.swing.JPanel();
         jPanel9 = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
@@ -216,6 +596,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnBuscarImagen.setColorOver(new java.awt.Color(132, 116, 161));
         btnBuscarImagen.setPreferredSize(new java.awt.Dimension(150, 35));
         btnBuscarImagen.setRadius(15);
+        btnBuscarImagen.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarImagenActionPerformed(evt);
+            }
+        });
         panelRedondeado5.add(btnBuscarImagen);
 
         panelRedondeado4.add(panelRedondeado5, java.awt.BorderLayout.LINE_END);
@@ -231,26 +616,38 @@ public class PUsuarios extends javax.swing.JPanel {
         txtUsuario.setBounds(20, 60, 230, 38);
 
         cmbEstado.setBackground(new java.awt.Color(227, 209, 232));
+        cmbEstado.setForeground(new java.awt.Color(132, 116, 161));
         cmbEstado.setLabeText("");
         cmbEstado.setPreferredSize(new java.awt.Dimension(230, 35));
+        cmbEstado.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbEstadoItemStateChanged(evt);
+            }
+        });
         jPanel8.add(cmbEstado);
         cmbEstado.setBounds(270, 61, 230, 35);
 
         cmbClinica.setBackground(new java.awt.Color(227, 209, 232));
+        cmbClinica.setForeground(new java.awt.Color(132, 116, 161));
         cmbClinica.setLabeText("");
         cmbClinica.setPreferredSize(new java.awt.Dimension(230, 35));
+        cmbClinica.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbClinicaItemStateChanged(evt);
+            }
+        });
         jPanel8.add(cmbClinica);
         cmbClinica.setBounds(520, 61, 230, 35);
 
-        txtClave.setBackground(new java.awt.Color(227, 209, 232));
-        txtClave.setForeground(new java.awt.Color(132, 116, 161));
-        txtClave.setPreferredSize(new java.awt.Dimension(230, 38));
-        jPanel8.add(txtClave);
-        txtClave.setBounds(145, 158, 230, 38);
-
         cmbEmpleado.setBackground(new java.awt.Color(227, 209, 232));
+        cmbEmpleado.setForeground(new java.awt.Color(132, 116, 161));
         cmbEmpleado.setLabeText("");
         cmbEmpleado.setPreferredSize(new java.awt.Dimension(230, 35));
+        cmbEmpleado.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbEmpleadoItemStateChanged(evt);
+            }
+        });
         jPanel8.add(cmbEmpleado);
         cmbEmpleado.setBounds(395, 159, 230, 35);
 
@@ -279,6 +676,17 @@ public class PUsuarios extends javax.swing.JPanel {
         jPanel8.add(jLabel7);
         jLabel7.setBounds(396, 130, 250, 15);
 
+        txtClave.setBackground(new java.awt.Color(227, 209, 232));
+        txtClave.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        txtClave.setForeground(new java.awt.Color(132, 116, 161));
+        txtClave.setPreferredSize(new java.awt.Dimension(230, 35));
+        txtClave.setRoundBottomLeft(15);
+        txtClave.setRoundBottomRight(15);
+        txtClave.setRoundTopLeft(15);
+        txtClave.setRoundTopRight(15);
+        jPanel8.add(txtClave);
+        txtClave.setBounds(90, 160, 230, 35);
+
         panelRedondeado4.add(jPanel8, java.awt.BorderLayout.CENTER);
 
         panelRedondeado1.add(panelRedondeado4, java.awt.BorderLayout.CENTER);
@@ -300,6 +708,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnGuardar.setColorOver(new java.awt.Color(132, 116, 161));
         btnGuardar.setPreferredSize(new java.awt.Dimension(200, 35));
         btnGuardar.setRadius(15);
+        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarActionPerformed(evt);
+            }
+        });
         jPanel7.add(btnGuardar);
 
         btnCargarTabla.setBackground(new java.awt.Color(204, 171, 216));
@@ -312,6 +725,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnCargarTabla.setColorOver(new java.awt.Color(132, 116, 161));
         btnCargarTabla.setPreferredSize(new java.awt.Dimension(200, 35));
         btnCargarTabla.setRadius(15);
+        btnCargarTabla.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCargarTablaActionPerformed(evt);
+            }
+        });
         jPanel7.add(btnCargarTabla);
 
         btnActualizar.setBackground(new java.awt.Color(204, 171, 216));
@@ -324,6 +742,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnActualizar.setColorOver(new java.awt.Color(132, 116, 161));
         btnActualizar.setPreferredSize(new java.awt.Dimension(200, 35));
         btnActualizar.setRadius(15);
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
         jPanel7.add(btnActualizar);
 
         btnEliminar.setBackground(new java.awt.Color(204, 171, 216));
@@ -336,6 +759,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnEliminar.setColorOver(new java.awt.Color(132, 116, 161));
         btnEliminar.setPreferredSize(new java.awt.Dimension(200, 35));
         btnEliminar.setRadius(15);
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
         jPanel7.add(btnEliminar);
 
         btnLimpiarCampos.setBackground(new java.awt.Color(204, 171, 216));
@@ -348,7 +776,22 @@ public class PUsuarios extends javax.swing.JPanel {
         btnLimpiarCampos.setColorOver(new java.awt.Color(132, 116, 161));
         btnLimpiarCampos.setPreferredSize(new java.awt.Dimension(200, 35));
         btnLimpiarCampos.setRadius(15);
+        btnLimpiarCampos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarCamposActionPerformed(evt);
+            }
+        });
         jPanel7.add(btnLimpiarCampos);
+
+        jLabel14.setForeground(new java.awt.Color(132, 116, 161));
+        jLabel14.setText("Generar reporte");
+        jLabel14.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel14.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel14MouseClicked(evt);
+            }
+        });
+        jPanel7.add(jLabel14);
 
         jPanel5.add(jPanel7, java.awt.BorderLayout.CENTER);
 
@@ -430,6 +873,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnBuscarImagenC.setColorOver(new java.awt.Color(132, 116, 161));
         btnBuscarImagenC.setPreferredSize(new java.awt.Dimension(150, 35));
         btnBuscarImagenC.setRadius(15);
+        btnBuscarImagenC.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarImagenCActionPerformed(evt);
+            }
+        });
         panelRedondeado10.add(btnBuscarImagenC);
 
         panelRedondeado9.add(panelRedondeado10, java.awt.BorderLayout.LINE_END);
@@ -471,6 +919,11 @@ public class PUsuarios extends javax.swing.JPanel {
         cmbTipoEmpresa.setBackground(new java.awt.Color(227, 209, 232));
         cmbTipoEmpresa.setLabeText("");
         cmbTipoEmpresa.setPreferredSize(new java.awt.Dimension(230, 35));
+        cmbTipoEmpresa.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbTipoEmpresaItemStateChanged(evt);
+            }
+        });
         jPanel13.add(cmbTipoEmpresa);
         cmbTipoEmpresa.setBounds(520, 139, 230, 35);
 
@@ -525,6 +978,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnGuardarC.setColorOver(new java.awt.Color(132, 116, 161));
         btnGuardarC.setPreferredSize(new java.awt.Dimension(200, 35));
         btnGuardarC.setRadius(15);
+        btnGuardarC.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarCActionPerformed(evt);
+            }
+        });
         jPanel12.add(btnGuardarC);
 
         btnCargarTablaC.setBackground(new java.awt.Color(204, 171, 216));
@@ -537,6 +995,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnCargarTablaC.setColorOver(new java.awt.Color(132, 116, 161));
         btnCargarTablaC.setPreferredSize(new java.awt.Dimension(200, 35));
         btnCargarTablaC.setRadius(15);
+        btnCargarTablaC.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnCargarTablaCActionPerformed(evt);
+            }
+        });
         jPanel12.add(btnCargarTablaC);
 
         btnActualizarC.setBackground(new java.awt.Color(204, 171, 216));
@@ -549,6 +1012,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnActualizarC.setColorOver(new java.awt.Color(132, 116, 161));
         btnActualizarC.setPreferredSize(new java.awt.Dimension(200, 35));
         btnActualizarC.setRadius(15);
+        btnActualizarC.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarCActionPerformed(evt);
+            }
+        });
         jPanel12.add(btnActualizarC);
 
         btnEliminarC.setBackground(new java.awt.Color(204, 171, 216));
@@ -561,6 +1029,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnEliminarC.setColorOver(new java.awt.Color(132, 116, 161));
         btnEliminarC.setPreferredSize(new java.awt.Dimension(200, 35));
         btnEliminarC.setRadius(15);
+        btnEliminarC.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarCActionPerformed(evt);
+            }
+        });
         jPanel12.add(btnEliminarC);
 
         btnLimpiarCamposC.setBackground(new java.awt.Color(204, 171, 216));
@@ -573,6 +1046,11 @@ public class PUsuarios extends javax.swing.JPanel {
         btnLimpiarCamposC.setColorOver(new java.awt.Color(132, 116, 161));
         btnLimpiarCamposC.setPreferredSize(new java.awt.Dimension(200, 35));
         btnLimpiarCamposC.setRadius(15);
+        btnLimpiarCamposC.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarCamposCActionPerformed(evt);
+            }
+        });
         jPanel12.add(btnLimpiarCamposC);
 
         jPanel10.add(jPanel12, java.awt.BorderLayout.CENTER);
@@ -584,31 +1062,220 @@ public class PUsuarios extends javax.swing.JPanel {
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void btnCargarTablaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarTablaActionPerformed
+        // TODO add your handling code here:
+        FrmUsuario usuario = new FrmUsuario();
+        usuario.setVisible(true);
+    }//GEN-LAST:event_btnCargarTablaActionPerformed
+
+    private void btnBuscarImagenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarImagenActionPerformed
+        // TODO add your handling code here:
+        CUsuario usuariocontroller = new CUsuario();
+        JFileChooser fc= new JFileChooser();
+        fc.setDialogTitle("Buscar imagen");
+        FileNameExtensionFilter fil = new FileNameExtensionFilter("JPG, PNG & GIF", "jpg", "png", "gif");
+        fc.setFileFilter(fil);
+        if (fc.showOpenDialog(this)==JFileChooser.APPROVE_OPTION) {
+            String ruta = fc.getSelectedFile().getAbsolutePath();
+            Image image=(new ImageIcon(fc.getSelectedFile().toString()).getImage());
+            imagenUsuario1.setImage(new javax.swing.ImageIcon(image)); 
+            try {
+                File rutapath = new File(ruta);
+                icono = new byte[(int) rutapath.length()];
+                InputStream input = new FileInputStream(rutapath);
+                input.read(icono);
+                usuariocontroller.setImagenUsuario(icono);
+            } catch (Exception e) {
+                usuariocontroller.setImagenUsuario(null);
+            }
+        }
+    }//GEN-LAST:event_btnBuscarImagenActionPerformed
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+        guardarUsuario();
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        // TODO add your handling code here:
+        actualizarUsuario();
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void cmbEstadoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbEstadoItemStateChanged
+        // TODO add your handling code here:
+         if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbEstado.getSelectedIndex();
+            if (pos == 0) {
+                EstadoUsuario = 0;
+            } else {
+                int dim = myArrayList1.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        EstadoUsuario = (int) myArrayList1.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbEstadoItemStateChanged
+
+    private void cmbEmpleadoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbEmpleadoItemStateChanged
+        // TODO add your handling code here:
+         if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbEmpleado.getSelectedIndex();
+            if (pos == 0) {
+                Empleado = 0;
+            } else {
+                int dim = myArrayList3.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        Empleado = (int) myArrayList3.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbEmpleadoItemStateChanged
+
+    private void cmbClinicaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbClinicaItemStateChanged
+        // TODO add your handling code here:
+         if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbClinica.getSelectedIndex();
+            if (pos == 0) {
+                Empresa = 0;
+            } else {
+                int dim = myArrayList2.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        Empresa = (int) myArrayList2.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbClinicaItemStateChanged
+
+    private void btnLimpiarCamposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarCamposActionPerformed
+        // TODO add your handling code here:
+        LimpiarCampos();
+    }//GEN-LAST:event_btnLimpiarCamposActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+        eliminarUsuario();
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void cmbTipoEmpresaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbTipoEmpresaItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbTipoEmpresa.getSelectedIndex();
+            if (pos == 0) {
+                TipoEmpresa = 0;
+            } else {
+                int dim = myArrayList4.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        TipoEmpresa = (int) myArrayList4.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbTipoEmpresaItemStateChanged
+
+    private void btnBuscarImagenCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarImagenCActionPerformed
+        // TODO add your handling code here:
+        CEmpresa empresacontroller = new CEmpresa();
+        JFileChooser fc= new JFileChooser();
+        fc.setDialogTitle("Buscar imagen");
+        FileNameExtensionFilter fil = new FileNameExtensionFilter("JPG, PNG & GIF", "jpg", "png", "gif");
+        fc.setFileFilter(fil);
+        if (fc.showOpenDialog(this)==JFileChooser.APPROVE_OPTION) {
+            String ruta = fc.getSelectedFile().getAbsolutePath();
+            Image image=(new ImageIcon(fc.getSelectedFile().toString()).getImage());
+            imagenUsuario2.setImage(new javax.swing.ImageIcon(image)); 
+            try {
+                File rutapath = new File(ruta);
+                icono2 = new byte[(int) rutapath.length()];
+                InputStream input = new FileInputStream(rutapath);
+                input.read(icono2);
+                empresacontroller.setLogo(icono2);
+            } catch (Exception e) {
+                empresacontroller.setLogo(null);
+            }
+        }
+    }//GEN-LAST:event_btnBuscarImagenCActionPerformed
+
+    private void btnActualizarCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarCActionPerformed
+        // TODO add your handling code here:
+        actualizarEmpresa();
+    }//GEN-LAST:event_btnActualizarCActionPerformed
+
+    private void btnCargarTablaCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCargarTablaCActionPerformed
+        // TODO add your handling code here:
+        FrmEmpresa empresa = new FrmEmpresa();
+        empresa.setVisible(true);
+    }//GEN-LAST:event_btnCargarTablaCActionPerformed
+
+    private void btnEliminarCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarCActionPerformed
+        // TODO add your handling code here:
+        eliminarEmpresa();
+    }//GEN-LAST:event_btnEliminarCActionPerformed
+
+    private void btnLimpiarCamposCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarCamposCActionPerformed
+        // TODO add your handling code here:
+         LimpiarCamposCL();
+    }//GEN-LAST:event_btnLimpiarCamposCActionPerformed
+
+    private void btnGuardarCActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarCActionPerformed
+        // TODO add your handling code here:
+        guardarEmpresa();
+    }//GEN-LAST:event_btnGuardarCActionPerformed
+
+    private void jLabel14MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel14MouseClicked
+        // TODO add your handling code here:
+        try {
+            // TODO add your handling code here:
+            JasperReport reporte = null;
+            String path = "src/Reportes/RUsuarios.jasper";
+
+            Map parametro = new HashMap();
+
+            reporte = (JasperReport) JRLoader.loadObjectFromFile(path);
+
+            JasperPrint jprint = JasperFillManager.fillReport(reporte, parametro, CConexion.getConnectionController());
+            JasperViewer view = new JasperViewer(jprint, false);
+            view.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+            view.setVisible(true);
+
+        } catch (JRException ex) {
+            Logger.getLogger(PPacientes.class.getName()).log(Level.SEVERE, null, ex);
+        }
+    }//GEN-LAST:event_jLabel14MouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private OtrasClases.BotonPersonalizado btnActualizar;
-    private OtrasClases.BotonPersonalizado btnActualizarC;
-    private OtrasClases.BotonPersonalizado btnBuscarImagen;
-    private OtrasClases.BotonPersonalizado btnBuscarImagenC;
-    private OtrasClases.BotonPersonalizado btnCargarTabla;
-    private OtrasClases.BotonPersonalizado btnCargarTablaC;
-    private OtrasClases.BotonPersonalizado btnEliminar;
-    private OtrasClases.BotonPersonalizado btnEliminarC;
-    private OtrasClases.BotonPersonalizado btnGuardar;
-    private OtrasClases.BotonPersonalizado btnGuardarC;
-    private OtrasClases.BotonPersonalizado btnLimpiarCampos;
-    private OtrasClases.BotonPersonalizado btnLimpiarCamposC;
-    private OtrasClases.ComboboxRosado cmbClinica;
-    private OtrasClases.ComboboxRosado cmbEmpleado;
-    private OtrasClases.ComboboxRosado cmbEstado;
-    private OtrasClases.ComboboxRosado cmbTipoEmpresa;
-    private OtrasClases.ImagenUsuario imagenUsuario1;
-    private OtrasClases.ImagenUsuario imagenUsuario2;
+    public static OtrasClases.BotonPersonalizado btnActualizar;
+    public static OtrasClases.BotonPersonalizado btnActualizarC;
+    public static OtrasClases.BotonPersonalizado btnBuscarImagen;
+    public static OtrasClases.BotonPersonalizado btnBuscarImagenC;
+    public static OtrasClases.BotonPersonalizado btnCargarTabla;
+    public static OtrasClases.BotonPersonalizado btnCargarTablaC;
+    public static OtrasClases.BotonPersonalizado btnEliminar;
+    public static OtrasClases.BotonPersonalizado btnEliminarC;
+    public static OtrasClases.BotonPersonalizado btnGuardar;
+    public static OtrasClases.BotonPersonalizado btnGuardarC;
+    public static OtrasClases.BotonPersonalizado btnLimpiarCampos;
+    public static OtrasClases.BotonPersonalizado btnLimpiarCamposC;
+    public static OtrasClases.ComboboxRosado cmbClinica;
+    public static OtrasClases.ComboboxRosado cmbEmpleado;
+    public static OtrasClases.ComboboxRosado cmbEstado;
+    public static OtrasClases.ComboboxRosado cmbTipoEmpresa;
+    public static OtrasClases.ImagenUsuario imagenUsuario1;
+    public static OtrasClases.ImagenUsuario imagenUsuario2;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel13;
+    private javax.swing.JLabel jLabel14;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -630,8 +1297,8 @@ public class PUsuarios extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JLabel lblID;
-    private javax.swing.JLabel lblIDC;
+    public static javax.swing.JLabel lblID;
+    public static javax.swing.JLabel lblIDC;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private OtrasClases.PanelRedondeado panelRedondeado10;
     private OtrasClases.PanelRedondeado panelRedondeado2;
@@ -642,12 +1309,12 @@ public class PUsuarios extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado7;
     private OtrasClases.PanelRedondeado panelRedondeado8;
     private OtrasClases.PanelRedondeado panelRedondeado9;
-    private OtrasClases.JtextFieldPersonalizado txtClave;
-    private OtrasClases.JtextFieldPersonalizado txtDireccion;
-    private OtrasClases.JtextFieldPersonalizado txtNIT;
-    private OtrasClases.JtextFieldPersonalizado txtNRC;
-    private OtrasClases.JtextFieldPersonalizado txtNombreC;
-    private OtrasClases.JtextFieldPersonalizado txtRepresentante;
-    private OtrasClases.JtextFieldPersonalizado txtUsuario;
+    public static OtrasClases.BordeRedondeado txtClave;
+    public static OtrasClases.JtextFieldPersonalizado txtDireccion;
+    public static OtrasClases.JtextFieldPersonalizado txtNIT;
+    public static OtrasClases.JtextFieldPersonalizado txtNRC;
+    public static OtrasClases.JtextFieldPersonalizado txtNombreC;
+    public static OtrasClases.JtextFieldPersonalizado txtRepresentante;
+    public static OtrasClases.JtextFieldPersonalizado txtUsuario;
     // End of variables declaration//GEN-END:variables
 }

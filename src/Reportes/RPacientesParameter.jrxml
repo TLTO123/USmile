@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="80251fc5-4b84-44fa-834e-190dedb0878c">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<parameter name="telefono_pac" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="id_pac" class="java.lang.Integer">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<parameter name="dui_pac" class="java.lang.String">
+		<defaultValueExpression><![CDATA[]]></defaultValueExpression>
+	</parameter>
+	<queryString>
+		<![CDATA[SELECT
+     TbPacientes."nombres_pac" AS TbPacientes_nombres_pac,
+     TbPacientes."apellidos_pac" AS TbPacientes_apellidos_pac,
+     TbPacientes."telefono_pac" AS TbPacientes_telefono_pac,
+     TbPacientes."correo_pac" AS TbPacientes_correo_pac,
+     TbPacientes."nacimiento_pac" AS TbPacientes_nacimiento_pac,
+     TbPacientes."DUI_pac" AS TbPacientes_DUI_pac,
+     TbGeneros."genero" AS TbGeneros_genero
+FROM
+     "dbo"."TbGeneros" TbGeneros INNER JOIN "dbo"."TbPacientes" TbPacientes ON TbGeneros."id_genero" = TbPacientes."id_genero"
+WHERE TbPacientes.id_pac=$P!{id_pac}]]>
+	</queryString>
+	<field name="TbPacientes_nombres_pac" class="java.lang.String"/>
+	<field name="TbPacientes_apellidos_pac" class="java.lang.String"/>
+	<field name="TbPacientes_telefono_pac" class="java.lang.String"/>
+	<field name="TbPacientes_correo_pac" class="java.lang.String"/>
+	<field name="TbPacientes_nacimiento_pac" class="java.sql.Date"/>
+	<field name="TbPacientes_DUI_pac" class="java.lang.String"/>
+	<field name="TbGeneros_genero" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="91" splitType="Stretch">
+			<image>
+				<reportElement x="226" y="0" width="137" height="88" uuid="b9a9aceb-3b05-41cc-a650-623419f39f47"/>
+				<imageExpression><![CDATA["D:\\Fernando Ortiz\\Desktop\\U-Smile\\src\\Imagenes\\U-Smile logo.png"]]></imageExpression>
+			</image>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="37" splitType="Stretch">
+			<staticText>
+				<reportElement x="202" y="0" width="187" height="35" uuid="95345ce8-d360-4440-97de-23d90e954a74"/>
+				<textElement>
+					<font size="18"/>
+				</textElement>
+				<text><![CDATA[Reporte de pacientes]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement x="0" y="0" width="100" height="20" uuid="4b504520-02e9-48c2-a76e-b47478a83972"/>
+				<text><![CDATA[Nombres]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="102" y="0" width="100" height="20" uuid="8b0a1ec7-53fe-4e01-a3f0-4addbe7e1ce0"/>
+				<text><![CDATA[Apellidos]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="202" y="0" width="51" height="20" uuid="b0da6e1e-bcf2-417c-b9f3-eb3cd460db69"/>
+				<text><![CDATA[Teléfono]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="253" y="0" width="100" height="20" uuid="428daa3e-3a94-40bf-b6c5-8b72e306be23"/>
+				<text><![CDATA[Correo Electrónico]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="353" y="0" width="67" height="32" uuid="48f0f2a2-e150-494f-a0d3-b7ac30917fb2"/>
+				<text><![CDATA[Fecha de nacimiento]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="420" y="0" width="63" height="32" uuid="64f71cef-6dac-4bf1-9d5e-134dd7ee58cf"/>
+				<text><![CDATA[DUI del paciente]]></text>
+			</staticText>
+			<staticText>
+				<reportElement x="483" y="0" width="72" height="20" uuid="3fbfdd0d-3bad-41a2-899f-c4dd8bdb502a"/>
+				<text><![CDATA[Género]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="25" splitType="Stretch">
+			<textField>
+				<reportElement x="0" y="0" width="100" height="20" uuid="61dd6d7e-8246-4a9c-8b24-ff1617cf001a"/>
+				<textFieldExpression><![CDATA[$F{TbPacientes_nombres_pac}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="102" y="0" width="100" height="20" uuid="2fdccfbb-9b11-4bf8-9482-d92f72d09005"/>
+				<textFieldExpression><![CDATA[$F{TbPacientes_apellidos_pac}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="202" y="0" width="51" height="20" uuid="1bdd2fac-6d4d-4ad3-a2a1-e124c867216f"/>
+				<textFieldExpression><![CDATA[$F{TbPacientes_telefono_pac}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="253" y="0" width="100" height="20" uuid="9bd7bd10-f889-472b-b2de-d628e323270f"/>
+				<textFieldExpression><![CDATA[$F{TbPacientes_correo_pac}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="353" y="0" width="46" height="20" uuid="c9e3b6f4-5bf6-469b-9815-22531d9c93ba"/>
+				<textFieldExpression><![CDATA[$F{TbPacientes_nacimiento_pac}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="420" y="5" width="63" height="20" uuid="96f11b17-82f8-4765-baf9-7d44f07ea851"/>
+				<textFieldExpression><![CDATA[$F{TbPacientes_DUI_pac}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement x="483" y="5" width="72" height="20" uuid="eab32f7b-481b-44b1-89cf-25ce3d6b32b3"/>
+				<textFieldExpression><![CDATA[$F{TbGeneros_genero}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="45" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="54" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch"/>
+	</summary>
+</jasperReport>

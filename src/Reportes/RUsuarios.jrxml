@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd" name="report name" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="06ea7200-8950-4668-9fe6-411e26e40f9b">
+	<property name="ireport.zoom" value="1.0"/>
+	<property name="ireport.x" value="0"/>
+	<property name="ireport.y" value="0"/>
+	<queryString>
+		<![CDATA[SELECT
+     TbUsuarios."id_usuario" AS TbUsuarios_id_usuario,
+     TbUsuarios."usuario" AS TbUsuarios_usuario,
+     TbUsuarios."clave" AS TbUsuarios_clave,
+     TbUsuarios."imagen_usuario" AS TbUsuarios_imagen_usuario,
+     TbUsuarios."intentos" AS TbUsuarios_intentos,
+     TbEstadoUsuarios."estado_u" AS TbEstadoUsuarios_estado_u,
+     TbEmpleados."nombres_empleado" AS TbEmpleados_nombres_empleado,
+     TbEmpresas."nombre_empresa" AS TbEmpresas_nombre_empresa
+FROM
+     "dbo"."TbEmpresas" TbEmpresas INNER JOIN "dbo"."TbUsuarios" TbUsuarios ON TbEmpresas."id_empresa" = TbUsuarios."id_empresa"
+     INNER JOIN "dbo"."TbEstadoUsuarios" TbEstadoUsuarios ON TbUsuarios."id_estado_u" = TbEstadoUsuarios."id_estado_u"
+     INNER JOIN "dbo"."TbEmpleados" TbEmpleados ON TbUsuarios."id_empleado" = TbEmpleados."id_empleado"]]>
+	</queryString>
+	<field name="TbUsuarios_id_usuario" class="java.lang.Integer"/>
+	<field name="TbUsuarios_usuario" class="java.lang.String"/>
+	<field name="TbUsuarios_clave" class="java.lang.String"/>
+	<field name="TbUsuarios_imagen_usuario" class="java.lang.Object"/>
+	<field name="TbUsuarios_intentos" class="java.lang.Integer"/>
+	<field name="TbEstadoUsuarios_estado_u" class="java.lang.String"/>
+	<field name="TbEmpleados_nombres_empleado" class="java.lang.String"/>
+	<field name="TbEmpresas_nombre_empresa" class="java.lang.String"/>
+	<background>
+		<band splitType="Stretch"/>
+	</background>
+	<title>
+		<band height="91" splitType="Stretch">
+			<textField pattern="dd/MM/yyyy">
+				<reportElement uuid="33c776e3-2fd0-4473-828a-2095cd72b183" x="455" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[new java.util.Date()]]></textFieldExpression>
+			</textField>
+		</band>
+	</title>
+	<pageHeader>
+		<band height="35" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="c13499e7-7497-45ac-9c5f-8669bdfc0f18" x="195" y="0" width="187" height="35"/>
+				<textElement>
+					<font size="18"/>
+				</textElement>
+				<text><![CDATA[Reporte de usuarios]]></text>
+			</staticText>
+		</band>
+	</pageHeader>
+	<columnHeader>
+		<band height="24" splitType="Stretch">
+			<staticText>
+				<reportElement uuid="236c22e3-7391-4c21-9621-cc28ceecf5fa" x="0" y="0" width="32" height="20"/>
+				<textElement/>
+				<text><![CDATA[ID]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="2789f4d0-8c50-4e7e-b627-478e46e4838b" x="32" y="0" width="100" height="20"/>
+				<textElement/>
+				<text><![CDATA[Usuario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="185d22f2-0b14-4b2d-8c82-176332225183" x="131" y="0" width="100" height="20"/>
+				<textElement/>
+				<text><![CDATA[Estado del usuario]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="90778dd1-643f-471c-9b61-ddcd8ac20edd" x="232" y="0" width="136" height="20"/>
+				<textElement/>
+				<text><![CDATA[Nombre del empleado]]></text>
+			</staticText>
+			<staticText>
+				<reportElement uuid="7516540b-0cef-40fb-841f-a2017715f3e0" x="368" y="0" width="114" height="20"/>
+				<textElement/>
+				<text><![CDATA[Nombre de la empresa]]></text>
+			</staticText>
+		</band>
+	</columnHeader>
+	<detail>
+		<band height="23" splitType="Stretch">
+			<textField>
+				<reportElement uuid="68b9d172-8a8f-47f7-8152-1c60de350045" x="0" y="0" width="32" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbUsuarios_id_usuario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="d8382f5f-f8e0-45ca-86c9-dffbcae352dc" x="32" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbUsuarios_usuario}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="c2ca485e-4752-4899-938c-cad581d2311d" x="132" y="0" width="100" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbEstadoUsuarios_estado_u}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="0963418f-9858-49cf-a9f9-e2e3007fb046" x="232" y="0" width="136" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbEmpleados_nombres_empleado}]]></textFieldExpression>
+			</textField>
+			<textField>
+				<reportElement uuid="1e5672cf-f0c8-4c74-801d-ee3110474802" x="368" y="0" width="114" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[$F{TbEmpresas_nombre_empresa}]]></textFieldExpression>
+			</textField>
+		</band>
+	</detail>
+	<columnFooter>
+		<band height="5" splitType="Stretch"/>
+	</columnFooter>
+	<pageFooter>
+		<band height="9" splitType="Stretch"/>
+	</pageFooter>
+	<summary>
+		<band height="42" splitType="Stretch">
+			<textField>
+				<reportElement uuid="1810deb7-581d-4c16-a7ac-ca35e36f20f3" x="207" y="18" width="80" height="20"/>
+				<textElement textAlignment="Right"/>
+				<textFieldExpression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></textFieldExpression>
+			</textField>
+			<textField evaluationTime="Report">
+				<reportElement uuid="41ae50e0-58be-435a-8a83-9028f0cf719b" x="287" y="18" width="40" height="20"/>
+				<textElement/>
+				<textFieldExpression><![CDATA[" " + $V{PAGE_NUMBER}]]></textFieldExpression>
+			</textField>
+		</band>
+	</summary>
+</jasperReport>

@@ -4,7 +4,11 @@
  */
 package Paneles;
 
+import Controlador.CCitas;
+import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import javax.swing.JLabel;
 
 /**
@@ -22,6 +26,10 @@ public class PAgenda extends javax.swing.JPanel {
     public PAgenda() {
         initComponents();
         fuentes();
+        ObtenerUltimoID();
+        ObtenerCita1();
+        ObtenerCita2();
+        ObtenerCita3();
     }
     
     void fuentes(){
@@ -87,6 +95,77 @@ public class PAgenda extends javax.swing.JPanel {
     
     void fuentesInfo(JLabel label){
         label.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));        
+    }
+    
+    CCitas citas = new CCitas();
+    int id_cita;
+    
+    /**
+     * Is a void method that loads the last id inserted in table appointments
+     */
+    void ObtenerUltimoID(){
+        try{
+            ResultSet rs = citas.ObtenerUltimoIDController();
+            if (rs.next()) {
+                id_cita = rs.getInt("id_cita");                
+            }
+        }catch(SQLException e){
+            System.out.println("error");                  
+        }
+    }
+    
+    /**
+     * is a void method that load an appointment
+     */
+    void ObtenerCita1(){
+        try{
+            citas.setId_cita(id_cita);
+            ResultSet rs = citas.ObtenerCitaIDController();
+            if (rs.next()) {
+                lblFecha1.setText("Fecha: " + rs.getString("fecha_cita"));
+                lblHora1.setText("Hora: " + rs.getString("hora_cita"));
+                lblPaciente1.setText("Paciente: " + rs.getString("nombres_pac") + " " + rs.getString("apellidos_pac"));
+                lblEstado1.setText("Estado: " + rs.getString("estado_cita"));                
+            }
+        }catch(SQLException e){
+            System.out.println("no se");
+        }
+    }
+    
+    /**
+     * is a void method that load an appointment
+     */
+    void ObtenerCita2(){
+        try{
+            citas.setId_cita(id_cita - 1);
+            ResultSet rs = citas.ObtenerCitaIDController();
+            if (rs.next()) {
+                lblFecha2.setText("Fecha: " + rs.getString("fecha_cita"));
+                lblHora2.setText("Hora: " + rs.getString("hora_cita"));
+                lblPaciente2.setText("Paciente: " + rs.getString("nombres_pac") + " " + rs.getString("apellidos_pac"));
+                lblEstado2.setText("Estado: " + rs.getString("estado_cita"));                
+            }
+        }catch(SQLException e){
+            System.out.println("no se");
+        }
+    }
+    
+    /**
+     * is a void method that load an appointment
+     */
+    void ObtenerCita3(){
+        try{
+            citas.setId_cita(id_cita - 2);
+            ResultSet rs = citas.ObtenerCitaIDController();
+            if (rs.next()) {
+                lblFecha3.setText("Fecha: " + rs.getString("fecha_cita"));
+                lblHora3.setText("Hora: " + rs.getString("hora_cita"));
+                lblPaciente3.setText("Paciente: " + rs.getString("nombres_pac") + " " + rs.getString("apellidos_pac"));
+                lblEstado3.setText("Estado: " + rs.getString("estado_cita"));                
+            }
+        }catch(SQLException e){
+            System.out.println("no se");
+        }
     }
 
     /**
@@ -211,6 +290,11 @@ public class PAgenda extends javax.swing.JPanel {
         btnGuardar.setColorOver(new java.awt.Color(132, 116, 161));
         btnGuardar.setPreferredSize(new java.awt.Dimension(180, 35));
         btnGuardar.setRadius(15);
+        btnGuardar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnGuardarActionPerformed(evt);
+            }
+        });
         jPanel4.add(btnGuardar);
 
         btnVerConsulta.setBackground(new java.awt.Color(204, 171, 216));
@@ -223,6 +307,11 @@ public class PAgenda extends javax.swing.JPanel {
         btnVerConsulta.setColorOver(new java.awt.Color(132, 116, 161));
         btnVerConsulta.setPreferredSize(new java.awt.Dimension(180, 35));
         btnVerConsulta.setRadius(15);
+        btnVerConsulta.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVerConsultaActionPerformed(evt);
+            }
+        });
         jPanel4.add(btnVerConsulta);
 
         jPanel3.add(jPanel4, java.awt.BorderLayout.PAGE_START);
@@ -628,6 +717,16 @@ public class PAgenda extends javax.swing.JPanel {
 
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
+        // TODO add your handling code here:
+        new CambiaPanel(this, new Paneles.PCitas());
+    }//GEN-LAST:event_btnGuardarActionPerformed
+
+    private void btnVerConsultaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerConsultaActionPerformed
+        // TODO add your handling code here:
+         new CambiaPanel(this, new Paneles.PHistorialConsulta(1));
+    }//GEN-LAST:event_btnVerConsultaActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

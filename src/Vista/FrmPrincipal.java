@@ -11,6 +11,7 @@ import OtrasClases.Fuentes;
 import Paneles.PDentista;
 import Paneles.PHome;
 import Paneles.PMenuEmpleados;
+import Paneles.PPacientes;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.GraphicsEnvironment;

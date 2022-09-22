@@ -4,8 +4,21 @@
  */
 package Paneles;
 
+import Controlador.CConsultas;
+import Notificaciones.NotificacionCorrecta;
+import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
+import Vista.FrmPrincipal;
+import java.awt.event.ItemEvent;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+import javax.swing.JTable;
+import javax.swing.table.DefaultTableModel;
 
 /**
  *
@@ -14,6 +27,8 @@ import OtrasClases.TextPrompt;
 public class PConsultas extends javax.swing.JPanel {
 
        Fuentes tipoFuente;
+       DefaultTableModel modelo;
+    FrmPrincipal principal = new FrmPrincipal();
     
     /**
      * Creates new form PConsultas
@@ -22,6 +37,15 @@ public class PConsultas extends javax.swing.JPanel {
         initComponents();
         fuentes();
         TextPrompt ph3 = new TextPrompt("Motivo de la consulta", txtMotivo);
+         String[] TituloConsulta = {"ID", "motivo de la consulta", "expediente del paciente", "cita del pacietne"};
+        modelo = new DefaultTableModel(null, TituloConsulta);
+        tbConsultas.setModel(modelo);
+        CargarComboCitas();
+        CargarComboExpedientes();
+        CargarTabla();
+        btnAgregar.setEnabled(true);
+        btnEditar.setEnabled(false);
+        btnEliminar.setEnabled(false);
     }
     
     void fuentes(){
@@ -33,7 +57,162 @@ public class PConsultas extends javax.swing.JPanel {
         lblD.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));    
         jLabel1.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));        
         txtMotivo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
-        
+    }
+    
+    private int id_cita = 0;
+    private int id_expediente = 0;
+    private List myArrayList1;
+    private List myArrayList2;
+    DefaultComboBoxModel<String> modelocombo1;
+    DefaultComboBoxModel<String> modelocombo2;
+    
+    /**
+     * is a ResulSet method that load the query wich select the entire data from the table appointments by the model with a parameter of connection.
+     */
+     void CargarTabla(){
+        CConsultas consulta = new CConsultas();
+                while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+        try {
+            ResultSet rs = consulta.CargarTabla();
+            while (rs.next()) {
+                Object[] oValores = {rs.getInt("id_consulta"), rs.getString("motivo_consulta"), rs.getInt("id_expediente"), rs.getInt("id_cita")};
+                modelo.addRow(oValores);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar tabla");
+        }
+    }
+    
+     /**
+      * Is a void method that loads appointment into a combobox to select the required data 
+      */
+    final void CargarComboCitas() {
+        CConsultas objcon = new CConsultas();
+        myArrayList1 = new ArrayList();
+        try {
+            ResultSet rs = objcon.CargasCitasResultSet();
+            if (rs.next()) {
+                modelocombo1 = new DefaultComboBoxModel<>();
+                modelocombo1.addElement("Elija una cita");
+                do {
+                    myArrayList1.add(rs.getInt("id_cita"));
+                    modelocombo1.addElement(rs.getString("fecha_cita"));
+                    cmbCita.setModel(modelocombo1);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * Is a void method that loads files into a combobox to select the required data 
+     */
+    final void CargarComboExpedientes() {
+        CConsultas objcon = new CConsultas();
+        myArrayList2 = new ArrayList();
+        try {
+            ResultSet rs = objcon.CargarExpedienteResultSet();
+            if (rs.next()) {
+                modelocombo2 = new DefaultComboBoxModel<>();
+                modelocombo2.addElement("Elija el expediente del paciente");
+                do {
+                    myArrayList2.add(rs.getInt("id_expediente"));
+                    modelocombo2.addElement(rs.getString("id_paciente"));
+                    cmbExpediente.setModel(modelocombo2);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table queries.
+     */
+    void guardarConsultas(){
+        FrmPrincipal pacientes = new FrmPrincipal();
+        if (txtMotivo.getText().isEmpty() || cmbCita.getSelectedIndex()==0 || cmbExpediente.getSelectedIndex()==0) {
+            NotificacionError error = new NotificacionError(pacientes, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("No se permiten campos vacíos, favor llenar todos los campos. ");
+            error.setVisible(true);
+        }else{
+            CConsultas add = new CConsultas();
+            add.setMotivo(txtMotivo.getText());
+            add.setId_cita(id_cita);
+            add.setId_expediente(id_expediente);
+            boolean respuesta = add.IngresarConsultasController();
+            if (respuesta == true) {
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Consulta registrada con éxito.");
+                correcta.setVisible(true);
+            } else {
+                NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al registrar la consulta, favor consultar datos.");
+                 error.setVisible(true);
+            }
+        }
+    }
+    
+    /**
+     * is a void method where the selected data row update determinated fields or the entire row in the table queries.
+     */
+    void actualizarConsulta(){
+        if (txtMotivo.getText().isEmpty() || cmbCita.getSelectedIndex()==0 || cmbExpediente.getSelectedIndex()==0) {
+            FrmPrincipal consultas = new FrmPrincipal();
+            NotificacionError error = new NotificacionError(consultas, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("No se permiten campos vacíos, favor llenar todos los campos. ");
+            error.setVisible(true);
+        }else{
+            CConsultas actu = new CConsultas();
+            actu.setMotivo(txtMotivo.getText());
+            actu.setId_expediente(id_expediente);
+            actu.setId_cita(id_cita);
+            actu.setID_Consulta(Integer.parseInt(lblD.getText()));
+            boolean respuesta = actu.ActualizarConsultasController();
+            if (respuesta == true) {
+                 NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Consulta actualizada con éxito.");
+                correcta.setVisible(true);
+                 CargarTabla();
+            } else {
+                NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al registrar la consulta, favor consultar datos.");
+                 error.setVisible(true);
+            }
+        }
+            
+    }
+    
+    /**
+     * is a void method that delete a record row from table queries by selecting the id
+     */
+    void eliminarConsultas(){
+        CConsultas consulta = new CConsultas();
+        consulta.setID_Consulta(Integer.parseInt(lblD.getText()));
+        boolean respuesta = consulta.EliminarConsultaController();
+        if (respuesta == true) {
+            NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Consulta eliminada con éxito.");
+                correcta.setVisible(true);
+        }else{
+            NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al eliminar la consulta, favor consultar datos.");
+                 error.setVisible(true);
+        }
+    }
+    
+    /**
+     * is a void method that resets text fields and combobox to a null value.
+     */
+    void LimpiarCampos(){
+        txtMotivo.setText("");
+        cmbExpediente.setSelectedIndex(0);
+        cmbCita.setSelectedIndex(0);
     }
 
     /**
@@ -80,7 +259,7 @@ public class PConsultas extends javax.swing.JPanel {
         jPanel9 = new javax.swing.JPanel();
         jPanel10 = new javax.swing.JPanel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        rSTableMetro1 = new rojerusan.RSTableMetro();
+        tbConsultas = new rojerusan.RSTableMetro();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -198,12 +377,22 @@ public class PConsultas extends javax.swing.JPanel {
         cmbExpediente.setBackground(new java.awt.Color(200, 240, 239));
         cmbExpediente.setLabeText("");
         cmbExpediente.setPreferredSize(new java.awt.Dimension(500, 35));
+        cmbExpediente.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbExpedienteItemStateChanged(evt);
+            }
+        });
         panelRedondeado5.add(cmbExpediente);
 
         cmbCita.setBackground(new java.awt.Color(200, 240, 239));
         cmbCita.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         cmbCita.setLabeText("");
         cmbCita.setPreferredSize(new java.awt.Dimension(500, 35));
+        cmbCita.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbCitaItemStateChanged(evt);
+            }
+        });
         panelRedondeado5.add(cmbCita);
 
         panelRedondeado3.add(panelRedondeado5, java.awt.BorderLayout.CENTER);
@@ -266,6 +455,11 @@ public class PConsultas extends javax.swing.JPanel {
         btnEditar.setColorOver(new java.awt.Color(47, 186, 181));
         btnEditar.setPreferredSize(new java.awt.Dimension(200, 35));
         btnEditar.setRadius(15);
+        btnEditar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEditarActionPerformed(evt);
+            }
+        });
         jPanel19.add(btnEditar);
 
         btnAgregar.setBackground(new java.awt.Color(136, 201, 199));
@@ -278,6 +472,11 @@ public class PConsultas extends javax.swing.JPanel {
         btnAgregar.setColorOver(new java.awt.Color(47, 186, 181));
         btnAgregar.setPreferredSize(new java.awt.Dimension(200, 35));
         btnAgregar.setRadius(15);
+        btnAgregar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnAgregarActionPerformed(evt);
+            }
+        });
         jPanel19.add(btnAgregar);
 
         btnEliminar.setBackground(new java.awt.Color(136, 201, 199));
@@ -290,6 +489,11 @@ public class PConsultas extends javax.swing.JPanel {
         btnEliminar.setColorOver(new java.awt.Color(47, 186, 181));
         btnEliminar.setPreferredSize(new java.awt.Dimension(200, 35));
         btnEliminar.setRadius(15);
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
         jPanel19.add(btnEliminar);
 
         btnLimpiar.setBackground(new java.awt.Color(136, 201, 199));
@@ -302,6 +506,11 @@ public class PConsultas extends javax.swing.JPanel {
         btnLimpiar.setColorOver(new java.awt.Color(47, 186, 181));
         btnLimpiar.setPreferredSize(new java.awt.Dimension(200, 35));
         btnLimpiar.setRadius(15);
+        btnLimpiar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarActionPerformed(evt);
+            }
+        });
         jPanel19.add(btnLimpiar);
 
         jPanel5.add(jPanel19, java.awt.BorderLayout.CENTER);
@@ -367,7 +576,7 @@ public class PConsultas extends javax.swing.JPanel {
         jPanel10.setBackground(new java.awt.Color(255, 255, 255));
         jPanel10.setLayout(new java.awt.BorderLayout());
 
-        rSTableMetro1.setModel(new javax.swing.table.DefaultTableModel(
+        tbConsultas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -378,17 +587,22 @@ public class PConsultas extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        rSTableMetro1.setColorBackgoundHead(new java.awt.Color(204, 171, 216));
-        rSTableMetro1.setColorBordeFilas(new java.awt.Color(151, 73, 178));
-        rSTableMetro1.setColorBordeHead(new java.awt.Color(151, 73, 178));
-        rSTableMetro1.setColorFilasBackgound1(new java.awt.Color(230, 214, 234));
-        rSTableMetro1.setColorFilasBackgound2(new java.awt.Color(230, 214, 234));
-        rSTableMetro1.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
-        rSTableMetro1.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
-        rSTableMetro1.setColorSelBackgound(new java.awt.Color(230, 214, 234));
-        rSTableMetro1.setColorSelForeground(new java.awt.Color(0, 0, 0));
-        rSTableMetro1.setPreferredSize(new java.awt.Dimension(500, 20));
-        jScrollPane1.setViewportView(rSTableMetro1);
+        tbConsultas.setColorBackgoundHead(new java.awt.Color(204, 171, 216));
+        tbConsultas.setColorBordeFilas(new java.awt.Color(151, 73, 178));
+        tbConsultas.setColorBordeHead(new java.awt.Color(151, 73, 178));
+        tbConsultas.setColorFilasBackgound1(new java.awt.Color(230, 214, 234));
+        tbConsultas.setColorFilasBackgound2(new java.awt.Color(230, 214, 234));
+        tbConsultas.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
+        tbConsultas.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
+        tbConsultas.setColorSelBackgound(new java.awt.Color(230, 214, 234));
+        tbConsultas.setColorSelForeground(new java.awt.Color(0, 0, 0));
+        tbConsultas.setPreferredSize(new java.awt.Dimension(500, 20));
+        tbConsultas.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                tbConsultasMouseClicked(evt);
+            }
+        });
+        jScrollPane1.setViewportView(tbConsultas);
 
         jPanel10.add(jScrollPane1, java.awt.BorderLayout.CENTER);
 
@@ -400,6 +614,86 @@ public class PConsultas extends javax.swing.JPanel {
 
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void cmbExpedienteItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbExpedienteItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbExpediente.getSelectedIndex();
+            if (pos == 0) {
+                id_expediente = 0;
+            } else {
+                int dim = myArrayList2.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        id_expediente = (int) myArrayList2.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbExpedienteItemStateChanged
+
+    private void cmbCitaItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbCitaItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbCita.getSelectedIndex();
+            if (pos == 0) {
+                id_cita = 0;
+            } else {
+                int dim = myArrayList1.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        id_cita = (int) myArrayList1.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbCitaItemStateChanged
+
+    private void btnAgregarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAgregarActionPerformed
+        // TODO add your handling code here:
+        guardarConsultas();
+        LimpiarCampos();
+        CargarTabla();
+    }//GEN-LAST:event_btnAgregarActionPerformed
+
+    private void tbConsultasMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbConsultasMouseClicked
+        // TODO add your handling code here:
+        JTable rcp = (JTable) evt.getSource();
+        lblD.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 0).toString());
+        txtMotivo.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 1).toString());
+        cmbExpediente.setSelectedIndex((int) rcp.getModel().getValueAt(rcp.getSelectedRow(), 2));
+        cmbCita.setSelectedIndex((int) rcp.getModel().getValueAt(rcp.getSelectedRow(), 3));
+        btnAgregar.setEnabled(false);
+        btnEditar.setEnabled(true);
+        btnEliminar.setEnabled(true);
+    }//GEN-LAST:event_tbConsultasMouseClicked
+
+    private void btnLimpiarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarActionPerformed
+        // TODO add your handling code here:
+        LimpiarCampos();
+        btnAgregar.setEnabled(true);
+        btnEditar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+    }//GEN-LAST:event_btnLimpiarActionPerformed
+
+    private void btnEditarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEditarActionPerformed
+        // TODO add your handling code here:
+        actualizarConsulta();
+        LimpiarCampos();
+        btnAgregar.setEnabled(true);
+        btnEditar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+    }//GEN-LAST:event_btnEditarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+        eliminarConsultas();
+        LimpiarCampos();
+        btnAgregar.setEnabled(true);
+        btnEditar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+        CargarTabla();
+    }//GEN-LAST:event_btnEliminarActionPerformed
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -437,7 +731,7 @@ public class PConsultas extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado3;
     private OtrasClases.PanelRedondeado panelRedondeado4;
     private OtrasClases.PanelRedondeado panelRedondeado5;
-    private rojerusan.RSTableMetro rSTableMetro1;
+    private rojerusan.RSTableMetro tbConsultas;
     private OtrasClases.JtextFieldPersonalizado txtMotivo;
     // End of variables declaration//GEN-END:variables
 }
