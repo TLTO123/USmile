@@ -4,14 +4,35 @@
  */
 package Paneles;
 
+import Controlador.CEmpleado;
+import Controlador.CValidacionesComunes;
+import Notificaciones.NotificacionCorrecta;
+import Notificaciones.NotificacionError;
 import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
+import static Paneles.PDentista.txtCorreo;
+import static Paneles.PDentista.txtNombres;
+import static Paneles.PDentista.txtTelefono;
+import Vista.FrmEmpleados;
 import Vista.FrmPrincipal;
 import java.awt.Font;
+import java.awt.Image;
+import java.awt.event.ItemEvent;
 import java.awt.font.TextAttribute;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -19,8 +40,16 @@ import java.util.Map;
  */
 public class PEmpleados extends javax.swing.JPanel {
     
-       Fuentes tipoFuente;
-
+    Fuentes tipoFuente;
+    private List myArrayList2;
+    private int genero;
+    private int cargo;
+    DefaultComboBoxModel<String> modelocombo;
+    DefaultComboBoxModel<String> modelocombo2;
+    CEmpleado empleado = new CEmpleado();
+    FrmPrincipal principal = new FrmPrincipal();
+     private byte[] icono;
+     private List myArrayList;
     
     /**
      * Creates new form PEmpleados
@@ -29,6 +58,9 @@ public class PEmpleados extends javax.swing.JPanel {
         initComponents();
         fuentes();
         textPrompt();
+         CargarComboGenero();
+        CargarComboCargo();
+        FrmEmpleados.formulario=false;
     }
     
     void textPrompt(){
@@ -65,6 +97,179 @@ public class PEmpleados extends javax.swing.JPanel {
         cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbCargo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         btnBuscarFoto.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+    }
+    
+    /**
+     * is a void method that resets text fields and combobox to a null value.
+     */
+    void limpiarCampos(){
+        txtNombres.setText("");
+        txtApellidos.setText("");
+        txtCorreo.setText("");
+        txtDUI.setText("");
+        txtTelefono.setText("");
+        cmbGenero.setSelectedIndex(0);
+        cmbCargo.setSelectedIndex(0);
+        fotoEmpleado.setImage(null);
+        btnIngresar.setEnabled(true);
+        btnBuscarFoto.setEnabled(true);
+        btnActualizar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+    }
+    
+    /**
+     * is a void method that enable every textfiel, combobox and buttoms
+     */
+    void ActivarControles(){
+         txtNombres.setEnabled(true);
+         txtApellidos.setEnabled(true);
+         txtTelefono.setEnabled(true);
+         txtCorreo.setEnabled(true);
+         txtDUI.setEnabled(true);
+         cmbGenero.setEnabled(true);
+         cmbCargo.setEnabled(true);
+         btnIngresar.setEnabled(true);
+         btnActualizar.setEnabled(false);
+         btnEliminar.setEnabled(false);
+         btnBuscarFoto.setEnabled(true);
+     }
+    
+    /**
+     * Is a void method that loads gender into a combobox to select the required data 
+     */
+    void CargarComboGenero(){
+       CEmpleado empleado = new CEmpleado();
+        myArrayList = new ArrayList();
+        try {
+            ResultSet rs = empleado.cargarGeneroResultSet();
+            if (rs.next()) {
+                modelocombo = new DefaultComboBoxModel<>();
+                modelocombo.addElement("Elija una opción");
+                do {
+                    myArrayList.add(rs.getInt("id_genero"));
+                    modelocombo.addElement(rs.getString("genero"));
+                    cmbGenero.setModel(modelocombo);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * Is a void method that loads job position into a combobox to select the required data 
+     */
+    void CargarComboCargo(){
+       CEmpleado empleado = new CEmpleado();
+        myArrayList2 = new ArrayList();
+        try {
+            ResultSet rs = empleado.cargarCargoEmpResultSet();
+            if (rs.next()) {
+                modelocombo2 = new DefaultComboBoxModel<>();
+                modelocombo2.addElement("Elija una opción");
+                do {
+                    myArrayList2.add(rs.getInt("id_cargo"));
+                    modelocombo2.addElement(rs.getString("cargo"));
+                    cmbCargo.setModel(modelocombo2);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table employees.
+     */
+    void registrarEmpleado(){
+        if (txtNombres.getText().isEmpty()|| txtApellidos.getText().isEmpty()|| txtCorreo.getText().isEmpty()||txtDUI.getText().isEmpty()||txtTelefono.getText().isEmpty()||cmbGenero.getSelectedIndex()==0||cmbCargo.getSelectedIndex()==0||fotoEmpleado.getImage()==null) {
+             NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
+                 error.setVisible(true);
+        }
+        else if(CValidacionesComunes.ValidarEmail(txtCorreo.getText())==false||CValidacionesComunes.ValidarTelefono(txtTelefono.getText())==false||CValidacionesComunes.ValidarNombresApellidos(txtNombres.getText())==false){
+                    NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Verificar formato de los campos ingresados.");
+                 error.setVisible(true);
+                }else{
+            empleado.setNombres_emp(txtNombres.getText());
+            empleado.setApellidos_emp(txtApellidos.getText());
+            empleado.setTelefono_emp(txtTelefono.getText());
+            empleado.setDUI_emp(txtDUI.getText());
+            empleado.setCorreo_emp(txtCorreo.getText());
+            empleado.setGenero_emp(genero);
+            empleado.setCargo_emp(cargo);
+            empleado.setFoto_emp(icono);
+            boolean respuesta = empleado.registrarDentistaController();
+            if (respuesta==true) {
+                limpiarCampos();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Empleado registrado con éxito.");
+                correcta.setVisible(true);
+            }else{
+                NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al registrar el empleado, favor consultar datos.");
+                 error.setVisible(true);
+            }
+        }
+    }
+    
+    /**
+     * is a void method where the selected data row update determinated fields or the entire row in the table employees.
+     */
+    void actualizarEmpleado(){
+        if (txtNombres.getText().isEmpty()|| txtApellidos.getText().isEmpty()|| txtCorreo.getText().isEmpty()||txtDUI.getText().isEmpty()||txtTelefono.getText().isEmpty()||cmbGenero.getSelectedIndex()==0||cmbCargo.getSelectedIndex()==0||fotoEmpleado.getImage()==null) {
+             NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
+                 error.setVisible(true);
+        }else if(CValidacionesComunes.ValidarEmail(txtCorreo.getText())==false||CValidacionesComunes.ValidarTelefono(txtTelefono.getText())==false||CValidacionesComunes.ValidarNombresApellidos(txtNombres.getText())==false){
+                    NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Verificar formato de los campos ingresados.");
+                 error.setVisible(true);
+                }
+        else{
+            empleado.setId_emp(Integer.parseInt(lblID.getText()));
+            empleado.setNombres_emp(txtNombres.getText());
+            empleado.setApellidos_emp(txtApellidos.getText());
+            empleado.setTelefono_emp(txtTelefono.getText());
+            empleado.setDUI_emp(txtDUI.getText());
+            empleado.setCorreo_emp(txtCorreo.getText());
+            empleado.setGenero_emp(genero);
+            empleado.setCargo_emp(cargo);
+            empleado.setFoto_emp(FrmEmpleados.icono2);
+            boolean respuesta = empleado.ActualizarDentistaController();
+            if (respuesta==true) {
+                limpiarCampos();
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Empleado actualizado con éxito.");
+                correcta.setVisible(true);
+                btnActualizar.setEnabled(false);
+            }else{
+                 NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al actualizar el empleado, favor consultar datos.");
+                 error.setVisible(true);
+            }
+        }
+    }
+    
+    /**
+     * is a void method that delete a record row from table employees by selecting the id
+     */
+    void eliminarEmpleado(){
+        empleado.setId_emp(Integer.parseInt(lblID.getText()));
+        boolean respuesta = empleado.EliminarDentistaController();
+        if (respuesta==true) {
+            limpiarCampos();
+            NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Empleado eliminado con éxito.");
+                correcta.setVisible(true); 
+                btnEliminar.setEnabled(false);
+                ActivarControles();
+        }else{
+            NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al eliminar el empleado, favor consultar datos.");
+                 error.setVisible(true);
+        }
     }
 
     /**
@@ -136,7 +341,7 @@ public class PEmpleados extends javax.swing.JPanel {
         jPanel2.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 15));
 
         jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/flechaAtras.png"))); // NOI18N
-        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
                 jLabel1MouseClicked(evt);
@@ -208,8 +413,11 @@ public class PEmpleados extends javax.swing.JPanel {
         ListaEmp.setForeground(new java.awt.Color(47, 186, 181));
         ListaEmp.setText("Ver lista de empleados");
         ListaEmp.setToolTipText("");
-        ListaEmp.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        ListaEmp.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         ListaEmp.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                ListaEmpMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 ListaEmpMouseEntered(evt);
             }
@@ -261,6 +469,11 @@ public class PEmpleados extends javax.swing.JPanel {
         btnBuscarFoto.setColorOver(new java.awt.Color(47, 186, 181));
         btnBuscarFoto.setPreferredSize(new java.awt.Dimension(150, 35));
         btnBuscarFoto.setRadius(15);
+        btnBuscarFoto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarFotoActionPerformed(evt);
+            }
+        });
         panelRedondeado4.add(btnBuscarFoto);
 
         panelRedondeado3.add(panelRedondeado4, java.awt.BorderLayout.PAGE_START);
@@ -392,6 +605,11 @@ public class PEmpleados extends javax.swing.JPanel {
         cmbGenero.setBackground(new java.awt.Color(200, 240, 239));
         cmbGenero.setLabeText("");
         cmbGenero.setPreferredSize(new java.awt.Dimension(200, 35));
+        cmbGenero.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbGeneroItemStateChanged(evt);
+            }
+        });
         jPanel12.add(cmbGenero);
 
         txtCorreo.setBackground(new java.awt.Color(200, 240, 239));
@@ -401,6 +619,11 @@ public class PEmpleados extends javax.swing.JPanel {
         cmbCargo.setBackground(new java.awt.Color(200, 240, 239));
         cmbCargo.setLabeText("");
         cmbCargo.setPreferredSize(new java.awt.Dimension(200, 35));
+        cmbCargo.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbCargoItemStateChanged(evt);
+            }
+        });
         jPanel12.add(cmbCargo);
 
         txtDUI.setBackground(new java.awt.Color(200, 240, 239));
@@ -423,6 +646,11 @@ public class PEmpleados extends javax.swing.JPanel {
         btnIngresar.setColorOver(new java.awt.Color(47, 186, 181));
         btnIngresar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnIngresar.setRadius(15);
+        btnIngresar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIngresarActionPerformed(evt);
+            }
+        });
         panelRedondeado11.add(btnIngresar);
 
         btnActualizar.setBackground(new java.awt.Color(136, 201, 199));
@@ -435,6 +663,11 @@ public class PEmpleados extends javax.swing.JPanel {
         btnActualizar.setColorOver(new java.awt.Color(47, 186, 181));
         btnActualizar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnActualizar.setRadius(15);
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
         panelRedondeado11.add(btnActualizar);
 
         btnEliminar.setBackground(new java.awt.Color(136, 201, 199));
@@ -447,6 +680,11 @@ public class PEmpleados extends javax.swing.JPanel {
         btnEliminar.setColorOver(new java.awt.Color(47, 186, 181));
         btnEliminar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnEliminar.setRadius(15);
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
         panelRedondeado11.add(btnEliminar);
 
         btnLimpiarCampos.setBackground(new java.awt.Color(136, 201, 199));
@@ -459,6 +697,11 @@ public class PEmpleados extends javax.swing.JPanel {
         btnLimpiarCampos.setColorOver(new java.awt.Color(47, 186, 181));
         btnLimpiarCampos.setPreferredSize(new java.awt.Dimension(150, 35));
         btnLimpiarCampos.setRadius(15);
+        btnLimpiarCampos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarCamposActionPerformed(evt);
+            }
+        });
         panelRedondeado11.add(btnLimpiarCampos);
 
         panelRedondeado10.add(panelRedondeado11, java.awt.BorderLayout.CENTER);
@@ -499,17 +742,100 @@ public class PEmpleados extends javax.swing.JPanel {
                 ListaEmp.setFont(font.deriveFont(attributes));
     }//GEN-LAST:event_ListaEmpMouseExited
 
+    private void ListaEmpMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_ListaEmpMouseClicked
+        // TODO add your handling code here:
+        FrmEmpleados emp = new FrmEmpleados();
+        emp.setVisible(true);
+    }//GEN-LAST:event_ListaEmpMouseClicked
+
+    private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
+        // TODO add your handling code here:
+        registrarEmpleado();
+    }//GEN-LAST:event_btnIngresarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        // TODO add your handling code here:
+        actualizarEmpleado();
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+        eliminarEmpleado();
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarCamposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarCamposActionPerformed
+        // TODO add your handling code here:
+        eliminarEmpleado();
+    }//GEN-LAST:event_btnLimpiarCamposActionPerformed
+
+    private void btnBuscarFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarFotoActionPerformed
+        // TODO add your handling code here:
+        CEmpleado empleado = new CEmpleado();
+        JFileChooser fc= new JFileChooser();
+        fc.setDialogTitle("Buscar imagen");
+        FileNameExtensionFilter fil = new FileNameExtensionFilter("JPG, PNG & GIF", "jpg", "png", "gif");
+        fc.setFileFilter(fil);
+        if (fc.showOpenDialog(this)==JFileChooser.APPROVE_OPTION) {
+            String ruta = fc.getSelectedFile().getAbsolutePath();
+            Image image=(new ImageIcon(fc.getSelectedFile().toString()).getImage());
+            fotoEmpleado.setImage(new javax.swing.ImageIcon(image));
+            try {
+                File rutapath = new File(ruta);
+                icono = new byte[(int) rutapath.length()];
+                InputStream input = new FileInputStream(rutapath);
+                input.read(icono);
+                empleado.setFoto_emp(icono);
+            } catch (Exception e) {
+                empleado.setFoto_emp(null);
+            }
+        }
+    }//GEN-LAST:event_btnBuscarFotoActionPerformed
+
+    private void cmbCargoItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbCargoItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbCargo.getSelectedIndex();
+            if (pos == 0) {
+                cargo = 0;
+            } else {
+                int dim = myArrayList2.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        cargo = (int) myArrayList2.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbCargoItemStateChanged
+
+    private void cmbGeneroItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbGeneroItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbGenero.getSelectedIndex();
+            if (pos == 0) {
+                genero = 0;
+            } else {
+                int dim = myArrayList.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        genero = (int) myArrayList.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbGeneroItemStateChanged
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JLabel ListaEmp;
-    private OtrasClases.BotonPersonalizado btnActualizar;
-    private OtrasClases.BotonPersonalizado btnBuscarFoto;
-    private OtrasClases.BotonPersonalizado btnEliminar;
-    private OtrasClases.BotonPersonalizado btnIngresar;
-    private OtrasClases.BotonPersonalizado btnLimpiarCampos;
-    private OtrasClases.Combobox cmbCargo;
-    private OtrasClases.Combobox cmbGenero;
-    private OtrasClases.ImagenUsuario fotoEmpleado;
+    public static OtrasClases.BotonPersonalizado btnActualizar;
+    public static OtrasClases.BotonPersonalizado btnBuscarFoto;
+    public static OtrasClases.BotonPersonalizado btnEliminar;
+    public static OtrasClases.BotonPersonalizado btnIngresar;
+    public static OtrasClases.BotonPersonalizado btnLimpiarCampos;
+    public static OtrasClases.Combobox cmbCargo;
+    public static OtrasClases.Combobox cmbGenero;
+    public static OtrasClases.ImagenUsuario fotoEmpleado;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
@@ -525,14 +851,14 @@ public class PEmpleados extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JLabel lblApellidos;
-    private javax.swing.JLabel lblCargo;
-    private javax.swing.JLabel lblCorreo;
-    private javax.swing.JLabel lblGenero;
-    private javax.swing.JLabel lblID;
-    private javax.swing.JLabel lblNombreEmp;
-    private javax.swing.JLabel lblNombres;
-    private javax.swing.JLabel lblTelefono;
+    public static javax.swing.JLabel lblApellidos;
+    public static javax.swing.JLabel lblCargo;
+    public static javax.swing.JLabel lblCorreo;
+    public static javax.swing.JLabel lblGenero;
+    public static javax.swing.JLabel lblID;
+    public static javax.swing.JLabel lblNombreEmp;
+    public static javax.swing.JLabel lblNombres;
+    public static javax.swing.JLabel lblTelefono;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private OtrasClases.PanelRedondeado panelRedondeado10;
     private OtrasClases.PanelRedondeado panelRedondeado11;
@@ -544,11 +870,11 @@ public class PEmpleados extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado7;
     private OtrasClases.PanelRedondeado panelRedondeado8;
     private OtrasClases.PanelRedondeado panelRedondeado9;
-    private OtrasClases.JtextFieldPersonalizado txtApellidos;
+    public static OtrasClases.JtextFieldPersonalizado txtApellidos;
     private OtrasClases.JtextFieldPersonalizado txtBuscar;
-    private OtrasClases.JtextFieldPersonalizado txtCorreo;
-    private OtrasClases.JtextFieldPersonalizado txtDUI;
-    private OtrasClases.JtextFieldPersonalizado txtNombres;
-    private OtrasClases.JtextFieldPersonalizado txtTelefono;
+    public static OtrasClases.JtextFieldPersonalizado txtCorreo;
+    public static OtrasClases.JtextFieldPersonalizado txtDUI;
+    public static OtrasClases.JtextFieldPersonalizado txtNombres;
+    public static OtrasClases.JtextFieldPersonalizado txtTelefono;
     // End of variables declaration//GEN-END:variables
 }

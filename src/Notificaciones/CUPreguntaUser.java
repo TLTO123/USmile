@@ -5,6 +5,9 @@
  */
 package Notificaciones;
 
+import OtrasClases.Fuentes;
+import OtrasClases.lineaBordeRedonda;
+import java.awt.Color;
 import java.awt.Shape;
 import java.awt.geom.RoundRectangle2D;
 
@@ -16,6 +19,7 @@ public class CUPreguntaUser extends javax.swing.JDialog {
     
     public  boolean actualizar=false;
     public  boolean eliminar=false;
+    Fuentes tipoFuente;
     
     /**
      * Creates new form CUPreguntaUser
@@ -27,6 +31,10 @@ public class CUPreguntaUser extends javax.swing.JDialog {
         setLocationRelativeTo(null);
         Shape forma = new RoundRectangle2D.Double(0,0,this.getBounds().width,this.getBounds().height,27,27);
         this.setShape(forma);
+        Color c1 = new Color(44,173,169);
+        jPanel3.setBorder(new lineaBordeRedonda(c1, 3, 20));
+        tipoFuente = new Fuentes();
+        texto.setFont(tipoFuente.fuente(tipoFuente.InterRegular, 0, 14));
     }
 
     /**
@@ -38,9 +46,9 @@ public class CUPreguntaUser extends javax.swing.JDialog {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel3 = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        jSeparator1 = new javax.swing.JSeparator();
         btnActualizar = new OtrasClases.BotonPersonalizado();
         texto = new javax.swing.JLabel();
         btnEliminar = new OtrasClases.BotonPersonalizado();
@@ -48,7 +56,10 @@ public class CUPreguntaUser extends javax.swing.JDialog {
         setDefaultCloseOperation(javax.swing.WindowConstants.DISPOSE_ON_CLOSE);
         setUndecorated(true);
 
-        jPanel1.setBackground(new java.awt.Color(251, 249, 249));
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(null);
+
+        jPanel1.setBackground(new java.awt.Color(46, 184, 179));
         jPanel1.setPreferredSize(new java.awt.Dimension(400, 40));
 
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
@@ -62,12 +73,11 @@ public class CUPreguntaUser extends javax.swing.JDialog {
             .addGap(0, 40, Short.MAX_VALUE)
         );
 
-        getContentPane().add(jPanel1, java.awt.BorderLayout.PAGE_START);
+        jPanel3.add(jPanel1);
+        jPanel1.setBounds(0, 0, 719, 40);
 
         jPanel2.setBackground(new java.awt.Color(251, 249, 249));
-
-        jSeparator1.setBackground(new java.awt.Color(47, 186, 181));
-        jSeparator1.setForeground(new java.awt.Color(47, 186, 181));
+        jPanel2.setLayout(null);
 
         btnActualizar.setBackground(new java.awt.Color(47, 186, 181));
         btnActualizar.setBorder(null);
@@ -86,9 +96,14 @@ public class CUPreguntaUser extends javax.swing.JDialog {
                 btnActualizarMouseClicked(evt);
             }
         });
+        jPanel2.add(btnActualizar);
+        btnActualizar.setBounds(66, 81, 166, 32);
 
         texto.setForeground(new java.awt.Color(51, 51, 51));
+        texto.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
         texto.setText("¿Desea actualizar o eliminar el usuario?");
+        jPanel2.add(texto);
+        texto.setBounds(27, 37, 650, 15);
 
         btnEliminar.setBackground(new java.awt.Color(47, 186, 181));
         btnEliminar.setBorder(null);
@@ -107,37 +122,13 @@ public class CUPreguntaUser extends javax.swing.JDialog {
                 btnEliminarMouseClicked(evt);
             }
         });
+        jPanel2.add(btnEliminar);
+        btnEliminar.setBounds(493, 81, 166, 32);
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addComponent(jSeparator1)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(237, 237, 237)
-                .addComponent(texto)
-                .addContainerGap(255, Short.MAX_VALUE))
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addGap(66, 66, 66)
-                .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 166, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(60, 60, 60))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addComponent(jSeparator1, javax.swing.GroupLayout.PREFERRED_SIZE, 10, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(27, 27, 27)
-                .addComponent(texto)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 34, Short.MAX_VALUE)
-                .addGroup(jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(btnActualizar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(btnEliminar, javax.swing.GroupLayout.PREFERRED_SIZE, 32, javax.swing.GroupLayout.PREFERRED_SIZE))
-                .addContainerGap())
-        );
+        jPanel3.add(jPanel2);
+        jPanel2.setBounds(3, 42, 710, 115);
 
-        getContentPane().add(jPanel2, java.awt.BorderLayout.CENTER);
+        getContentPane().add(jPanel3, java.awt.BorderLayout.CENTER);
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -204,7 +195,7 @@ public class CUPreguntaUser extends javax.swing.JDialog {
     private OtrasClases.BotonPersonalizado btnEliminar;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
-    private javax.swing.JSeparator jSeparator1;
+    private javax.swing.JPanel jPanel3;
     public static javax.swing.JLabel texto;
     // End of variables declaration//GEN-END:variables
 }

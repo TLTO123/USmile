@@ -10,8 +10,6 @@ import Notificaciones.CUPreguntaUser;
 import OtrasClases.TextPrompt;
 import Paneles.PDentista;
 import Paneles.PEmpleados;
-import Paneles.PUsuarios;
-import static Vista.FrmLogin.usuario;
 import java.awt.Image;
 import java.awt.Shape;
 import java.awt.Toolkit;
@@ -156,7 +154,7 @@ public class FrmEmpleados extends javax.swing.JFrame {
                 InputStream in = new ByteArrayInputStream(bi);
                 image = ImageIO.read(in);
                 imgi2 = new ImageIcon(image);
-                PEmpleados.foto.setImage(imgi2);
+                PEmpleados.fotoEmpleado.setImage(imgi2);
             }else{
                 
             }
@@ -358,48 +356,48 @@ public class FrmEmpleados extends javax.swing.JFrame {
              }
             }else{
                 PEmpleados.lblID.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 0).toString());
-                PEmpleados.txtNombresEmpleado.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 1).toString());
+                PEmpleados.txtNombres.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 1).toString());
                 PEmpleados.lblNombres.setText("Nombres: "+rcp.getModel().getValueAt(rcp.getSelectedRow(), 1).toString());
-                PEmpleados.txtApellidosEmpleado.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 2).toString());
+                PEmpleados.txtApellidos.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 2).toString());
                 PEmpleados.lblApellidos.setText("Apellidos: "+rcp.getModel().getValueAt(rcp.getSelectedRow(), 2).toString());
-                PEmpleados.txtTelefonoEmpleado.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 3).toString());
+                PEmpleados.txtTelefono.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 3).toString());
                 PEmpleados.lblTelefono.setText("Teléfono: "+rcp.getModel().getValueAt(rcp.getSelectedRow(), 3).toString());
                 PEmpleados.txtDUI.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 4).toString());
-                PEmpleados.txtCorreoEmpleado.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 5).toString());
+                PEmpleados.txtCorreo.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 5).toString());
                 PEmpleados.lblCorreo.setText("Correo: "+rcp.getModel().getValueAt(rcp.getSelectedRow(), 5).toString());
                 PEmpleados.cmbGenero.setSelectedItem(rcp.getModel().getValueAt(rcp.getSelectedRow(), 6).toString());
                 PEmpleados.lblGenero.setText("Género: "+rcp.getModel().getValueAt(rcp.getSelectedRow(), 6).toString());
                 PEmpleados.cmbCargo.setSelectedItem(rcp.getModel().getValueAt(rcp.getSelectedRow(), 7).toString());
                 PEmpleados.lblCargo.setText("Cargo: "+rcp.getModel().getValueAt(rcp.getSelectedRow(), 7).toString());
-                PEmpleados.jLabel5.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 1).toString());
+                PEmpleados.lblNombreEmp.setText(rcp.getModel().getValueAt(rcp.getSelectedRow(), 1).toString());
                 cargarImagenUser2();
                 PEmpleados.btnIngresar.setEnabled(false);
              FrmPrincipal principal = new FrmPrincipal();
              CUPreguntaUser pregunta = new CUPreguntaUser(principal, true);
              pregunta.setVisible(true);
              if (pregunta.eliminar==true) {
-                 PEmpleados.txtNombresEmpleado.setEnabled(false);
-                 PEmpleados.txtApellidosEmpleado.setEnabled(false);
-                 PEmpleados.txtCorreoEmpleado.setEnabled(false);
+                 PEmpleados.txtNombres.setEnabled(false);
+                 PEmpleados.txtApellidos.setEnabled(false);
+                 PEmpleados.txtCorreo.setEnabled(false);
                  PEmpleados.txtDUI.setEnabled(false);
-                 PEmpleados.txtTelefonoEmpleado.setEnabled(false);
+                 PEmpleados.txtTelefono.setEnabled(false);
                  PEmpleados.cmbGenero.setEnabled(false);
                  PEmpleados.cmbCargo.setEnabled(false);
                  PEmpleados.btnActualizar.setEnabled(false);
                  PEmpleados.btnEliminar.setEnabled(true);
-                 PEmpleados.btnBuscarImagen.setEnabled(false);
+                 PEmpleados.btnBuscarFoto.setEnabled(false);
                  this.dispose();
              }else if(pregunta.actualizar==true){
-                 PEmpleados.txtNombresEmpleado.setEnabled(true);
-                 PEmpleados.txtApellidosEmpleado.setEnabled(true);
-                 PEmpleados.txtCorreoEmpleado.setEnabled(true);
+                 PEmpleados.txtNombres.setEnabled(true);
+                 PEmpleados.txtApellidos.setEnabled(true);
+                 PEmpleados.txtCorreo.setEnabled(true);
                  PEmpleados.txtDUI.setEnabled(true);
-                 PEmpleados.txtTelefonoEmpleado.setEnabled(true);
+                 PEmpleados.txtTelefono.setEnabled(true);
                  PEmpleados.cmbGenero.setEnabled(true);
                  PEmpleados.cmbCargo.setEnabled(true);
                  PEmpleados.btnActualizar.setEnabled(true);
                  PEmpleados.btnEliminar.setEnabled(false);
-                 PEmpleados.btnBuscarImagen.setEnabled(true);
+                 PEmpleados.btnBuscarFoto.setEnabled(true);
                  this.dispose();
              }
             }

@@ -25,7 +25,7 @@ import org.apache.commons.codec.binary.Base64;
 public class CValidacionesComunes {
 
     String secretKey = "Uhlelo";
-    Character s;
+    static Character s;
 
 //    public static String getMD5(String input) {
 //        try {
@@ -96,7 +96,7 @@ public class CValidacionesComunes {
      * @param email
      * @return 
      */
-    public boolean ValidarEmail(String email) {
+    public static boolean ValidarEmail(String email) {
         // Patron para validar el email
         Pattern pattern = Pattern.compile("^[_A-Za-z0-9-\\+]+(\\.[_A-Za-z0-9-]+)*@[A-Za-z0-9-]+(\\.[A-Za-z0-9]+)*(\\.[A-Za-z]{2,})$");
         Matcher mather = pattern.matcher(email);
@@ -108,7 +108,7 @@ public class CValidacionesComunes {
      * @param telefono
      * @return 
      */
-    public boolean ValidarTelefono(String telefono) {
+    public static boolean ValidarTelefono(String telefono) {
         // Patron para validar el telefono
         Pattern pattern = Pattern.compile("^(\\d{4}[-])\\d{4}$");
         Matcher mather = pattern.matcher(telefono);
@@ -120,7 +120,7 @@ public class CValidacionesComunes {
      * @param dui
      * @return 
      */
-    public boolean ValidarDUI(String dui) {
+    public static boolean ValidarDUI(String dui) {
         // Patron para validar el dui
         Pattern pattern = Pattern.compile("^(\\d{8}[-])\\d{1}$");
         Matcher mather = pattern.matcher(dui);
@@ -132,7 +132,7 @@ public class CValidacionesComunes {
      * @param texto
      * @return 
      */
-    public boolean ValidarNombresApellidos(String texto) {
+    public static boolean ValidarNombresApellidos(String texto) {
         // Patron para validar el nombre
         Pattern pattern = Pattern.compile("^([A-Z]{1}[a-z\\u00E0-\\u00FC\\u00f1\\u00d1]*)[ ]([A-Z]{1}[a-z\\u00E0-\\u00FC\\u00f1\\u00d1]*)$");
         Matcher mather = pattern.matcher(texto);
@@ -144,7 +144,7 @@ public class CValidacionesComunes {
      * @param nit
      * @return 
      */
-    public boolean ValidarNIT(String nit) {
+    public static boolean ValidarNIT(String nit) {
         // Patron para validar el NIT
         Pattern pattern = Pattern.compile("^(\\d{4}[-])(\\d{6}[-])(\\d{3}[-])\\d{1}$");
         Matcher mather = pattern.matcher(nit);
@@ -156,7 +156,7 @@ public class CValidacionesComunes {
      * @param nrc
      * @return 
      */
-    public boolean ValidarNRC(String nrc) {
+    public static boolean ValidarNRC(String nrc) {
         // Patron para validar el NCR
         Pattern pattern = Pattern.compile("^(\\d{6}[-])\\d{1}$");
         Matcher mather = pattern.matcher(nrc);
@@ -167,7 +167,7 @@ public class CValidacionesComunes {
      * is a boolean methhod that verify that NIT only had letters 
      * @param evt 
      */
-    public void SoloLetras(KeyEvent evt) {
+    public static void SoloLetras(KeyEvent evt) {
         // Crear evento keyTyped 
         s = evt.getKeyChar();
         if (!Character.isLetter(s) && s != KeyEvent.VK_SPACE) {

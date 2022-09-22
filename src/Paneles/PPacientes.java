@@ -4,12 +4,36 @@
  */
 package Paneles;
 
+import Controlador.CPaciente;
+import Controlador.CResponsables;
+import Controlador.CValidacionesComunes;
+import Notificaciones.NotificacionCorrecta;
+import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
+import Vista.FrmPaciente;
+import Vista.FrmPrincipal;
+import Vista.FrmResponsablesPaciente;
 import java.awt.Font;
+import java.awt.Image;
+import java.awt.event.ItemEvent;
 import java.awt.font.TextAttribute;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
+import java.util.GregorianCalendar;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
+import javax.swing.filechooser.FileNameExtensionFilter;
+import jnafilechooser.api.JnaFileChooser;
 
 /**
  *
@@ -18,6 +42,17 @@ import java.util.Map;
 public class PPacientes extends javax.swing.JPanel {
 
        Fuentes tipoFuente;
+       FrmPrincipal principal = new FrmPrincipal();
+        private byte[] icono;
+        public static int ultimoID;
+        int idRes;
+        private int genero = 1;
+        private int estado_civil = 1;
+        private List myArrayList1;
+        private List myArrayList2;
+        DefaultComboBoxModel<String> modelocombo1;
+        DefaultComboBoxModel<String> modelocombo2;
+        public static boolean registrarOeliminar;
     
     
     /**
@@ -27,6 +62,21 @@ public class PPacientes extends javax.swing.JPanel {
         initComponents();
         fuentes();
         textPrompt();
+        btnActualizar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+        lblNombres.setText("Nombre:");
+        lblApellidos.setText("Apellido:");
+        lblCorreo.setText("Correo:");
+        lblDireccion.setText("Direccion:");
+        lblTelefono.setText("Teléfono:");
+        lblID.setText("0");
+        lblGenero.setText("Género:");
+        lblNacimiento.setText("Fecha de nacimiento:");
+        lblDUI.setText("DUI:");
+        lblEstadoCivil.setText("Estado civil:");
+        FrmPaciente.Formulario = true;
+        CargarComboEstadoCivil();
+        CargarComboGenero();
     }
     
     void fuentes(){
@@ -56,6 +106,7 @@ public class PPacientes extends javax.swing.JPanel {
         txtCorreo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         txtTelefono.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         cmbGenero.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbEstadoCivil.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         txtDireccion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         dcNacimiento.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
     }
@@ -70,6 +121,324 @@ public class PPacientes extends javax.swing.JPanel {
       TextPrompt ph8 = new TextPrompt("Dirección", txtDireccion);
       
     }
+    
+    /**
+     * Is a void method that loads gender into a combobox to select the required data 
+     */
+    final void CargarComboGenero() {
+        CPaciente objPac = new CPaciente();
+        myArrayList1 = new ArrayList();
+        try {
+            ResultSet rs = objPac.CargarGenerosResultSet();
+            if (rs.next()) {
+                modelocombo1 = new DefaultComboBoxModel<>();
+                modelocombo1.addElement("Elija un genero");
+                do {
+                    myArrayList1.add(rs.getInt("id_genero"));
+                    modelocombo1.addElement(rs.getString("genero"));
+                    cmbGenero.setModel(modelocombo1);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+
+    /**
+     * Is a void method that loads civil status into a combobox to select the required data 
+     */
+    final void CargarComboEstadoCivil() {
+        CPaciente objPac = new CPaciente();
+        myArrayList2 = new ArrayList();
+        try {
+            ResultSet rs = objPac.CargarEstadoCivilResultSet();
+            if (rs.next()) {
+                modelocombo2 = new DefaultComboBoxModel<>();
+                modelocombo2.addElement("Elija el estado civil");
+                do {
+                    myArrayList2.add(rs.getInt("id_estado_civil"));
+                    modelocombo2.addElement(rs.getString("estado_civil"));
+                    cmbEstadoCivil.setModel(modelocombo2);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * Is a void method that loads the last id inserted in table patients
+     */
+    void obtenerUltimoIDIngresado(){
+        try {
+            CPaciente paciente = new CPaciente();
+            ResultSet rs = paciente.obtenerUltimoIDController();
+            if (rs.next()) {
+                ultimoID = rs.getInt("id_paciente");
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * Is a void method that loads the selected responsible from table patients responsible
+     */
+    void obtenerResponsableEliminar(){
+        try{
+            CPaciente pac = new CPaciente();
+            pac.setID_pac(Integer.parseInt(lblID.getText()));
+            ResultSet rs = pac.obtenerResponsableEliminar();
+            if (rs.next()) {
+                idRes=rs.getInt("id_responsable");
+            }
+        }catch(SQLException e){
+            System.out.println("error");
+        }
+    }
+
+    private Calendar c;
+    private Calendar c2;
+
+    /**
+     * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table patients.
+     */
+    void guardarPaciente() {
+        int años = MayoriaEdad();
+        FrmPrincipal pacientes = new FrmPrincipal();
+        if (txtNombres.getText().isEmpty() || txtApellidos.getText().isEmpty() || txtTelefono.getText().isEmpty() || txtCorreo.getText().isEmpty() || txtDireccion.getText().isEmpty() || cmbGenero.getSelectedIndex()==0 || cmbEstadoCivil.getSelectedIndex()==0) {
+
+            NotificacionError error = new NotificacionError(pacientes, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("No se permiten campos vacíos, favor llenar todos los campos. ");
+            error.setVisible(true);
+        }else if(CValidacionesComunes.ValidarDUI(txtDUI.getText())==false||CValidacionesComunes.ValidarEmail(txtCorreo.getText())==false|| CValidacionesComunes.ValidarTelefono(txtTelefono.getText())==false|| CValidacionesComunes.ValidarNombresApellidos(txtNombres.getText())==false|| CValidacionesComunes.ValidarNombresApellidos(txtApellidos.getText())==false){
+            NotificacionError error = new NotificacionError(pacientes, true);
+            error.CodigoError.setText("UH-E0030: ");
+            error.texto.setText("Verificar formato de los campos ingresados ");
+            error.setVisible(true);
+        } 
+        else{
+            CPaciente pacientecontroller = new CPaciente();
+            pacientecontroller.setNombre(txtNombres.getText());
+            pacientecontroller.setApellido(txtApellidos.getText());
+            pacientecontroller.setTelefono(txtTelefono.getText());
+            pacientecontroller.setCorreo(txtCorreo.getText());
+            Date date = dcNacimiento.getDatoFecha();
+            c = new GregorianCalendar();
+            c.setTime(date);
+            String Fecha = String.valueOf(c.get(Calendar.YEAR) + "/" + (c.get(Calendar.MONTH) + 1) + "/" + c.get(Calendar.DAY_OF_MONTH));
+            pacientecontroller.setNacimiento(Fecha);
+            pacientecontroller.setDireccion(txtDireccion.getText());
+            pacientecontroller.setFoto(icono);
+            if (años>18) {
+                pacientecontroller.setDui(txtDUI.getText());
+            }else{
+                pacientecontroller.setDui("");
+            }
+            pacientecontroller.setId_genero(genero);
+            pacientecontroller.setId_estado_civil(estado_civil);
+            boolean respuesta = pacientecontroller.RegistrarPacienteController();
+            if (años < 18 && respuesta == true) {
+                registrarOeliminar=false;
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("El paciente ingresado tiene menoría de edad, llenar los datos del parentesco.");
+                correcta.setVisible(true);
+                obtenerUltimoIDIngresado();
+                FrmResponsablesPaciente next = new FrmResponsablesPaciente();
+                next.setVisible(true);
+            } 
+            else if (respuesta == true) {
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Paciente registrado con éxito.");
+                correcta.setVisible(true);
+            } else {
+                NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al registrar el paciente, favor consultar datos.");
+                 error.setVisible(true);
+            }
+        }
+    }
+/**
+ * is a void method where the selected data row update determinated fields or the entire row in the table patients.
+ */
+    public void ActualizarPacientes() {
+                FrmPrincipal pacientes = new FrmPrincipal();
+                int años = MayoriaEdad();
+        if ((txtNombres.getText().isEmpty() || txtApellidos.getText().isEmpty() || txtTelefono.getText().isEmpty() || txtCorreo.getText().isEmpty() || txtDUI.getText().isEmpty() || txtDireccion.getText().isEmpty())) {
+            NotificacionError error = new NotificacionError(pacientes, true);
+            error.CodigoError.setText("UH-E0025: ");
+            error.texto.setText("No se permiten campos vacíos, favor llenar todos los campos. ");
+            error.setVisible(true);
+        }else if(CValidacionesComunes.ValidarDUI(txtDUI.getText())==false||CValidacionesComunes.ValidarEmail(txtCorreo.getText())==false|| CValidacionesComunes.ValidarTelefono(txtTelefono.getText())==false|| CValidacionesComunes.ValidarNombresApellidos(txtNombres.getText())==false|| CValidacionesComunes.ValidarNombresApellidos(txtApellidos.getText())==false){
+            NotificacionError error = new NotificacionError(pacientes, true);
+            error.CodigoError.setText("UH-E0030: ");
+            error.texto.setText("Verificar formato de los campos ingresados ");
+            error.setVisible(true);
+        } 
+        else {
+            CPaciente pacientecontroller = new CPaciente();
+
+            pacientecontroller.setNombre(txtNombres.getText());
+            pacientecontroller.setApellido(txtApellidos.getText());
+            pacientecontroller.setTelefono(txtTelefono.getText());
+            pacientecontroller.setCorreo(txtCorreo.getText());
+            Date date = dcNacimiento.getDatoFecha();
+            c = new GregorianCalendar();
+            c.setTime(date);
+            String Fecha = String.valueOf(c.get(Calendar.YEAR) + "/" + (c.get(Calendar.MONTH) + 1) + "/" + c.get(Calendar.DAY_OF_MONTH));
+            pacientecontroller.setNacimiento(Fecha);
+            pacientecontroller.setDireccion(txtDireccion.getText());
+            pacientecontroller.setFoto(icono);
+            if (años>18) {
+                pacientecontroller.setDui(txtDUI.getText());
+            }else{
+                pacientecontroller.setDui("");
+            }
+            pacientecontroller.setId_genero(genero);
+            pacientecontroller.setId_estado_civil(estado_civil);
+            pacientecontroller.setID_pac(Integer.parseInt(lblID.getText()));
+            boolean respuesta = pacientecontroller.ActualizarPacienteController();
+            if (respuesta == true) {
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Paciente actualizado con éxito.");
+                correcta.setVisible(true);
+            } else {
+                 NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Error al actualizar el paciente, favor consultar datos.");
+                 error.setVisible(true);
+            }
+        }
+    }
+    
+    
+    /**
+     * is a void method that delete a record row from table patients by selecting the id
+     */
+    void EliminarPaciente(){
+        int años = MayoriaEdad();
+        CPaciente pac = new CPaciente();
+        CResponsables res = new CResponsables();
+        pac.setID_pac(Integer.parseInt(lblID.getText()));
+        if (años < 18) {
+            obtenerResponsableEliminar();
+            res.setId_res(idRes);
+            boolean eliminarDetalle = pac.eliminarDetalleResponsable();
+            if (eliminarDetalle == true) {
+                boolean eliminarPac = pac.EliminarPacienteController();
+                boolean eliminarRes = res.EliminarResponsable();
+                if (eliminarPac == true && eliminarRes == true) {
+                    NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                    correcta.texto.setText("Paciente eliminado con éxito.");
+                    correcta.setVisible(true);
+                } else {
+                    NotificacionError error = new NotificacionError(principal, true);
+                    error.texto.setText("Error al eliminar el paciente, favor consultar datos.");
+                    error.setVisible(true);
+                }
+            } else {
+                NotificacionError error = new NotificacionError(principal, true);
+                error.texto.setText("Error al eliminar el paciente, favor consultar datos.");
+                error.setVisible(true);
+            }
+
+        } else {
+            boolean respuesta = pac.EliminarPacienteController();
+            if (respuesta == true) {
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Paciente eliminado con éxito.");
+                correcta.setVisible(true);
+            } else {
+                NotificacionError error = new NotificacionError(principal, true);
+                error.texto.setText("Error al eliminar el paciente, favor consultar datos.");
+                error.setVisible(true);
+            }
+        }
+       
+    }
+
+    /**
+     * s a void method that verify if the age is older than 18 years old
+     * @return 
+     */
+    public int MayoriaEdad(){
+        Date date = dcNacimiento.getDatoFecha();
+        c = new GregorianCalendar();
+        c.setTime(date);
+        Calendar hoy = Calendar.getInstance();
+        int difAnio = hoy.get(Calendar.YEAR) - c.get(Calendar.YEAR);
+        int difMes = hoy.get(Calendar.MONTH) - c.get(Calendar.MONTH);
+        int difDia = hoy.get(Calendar.DAY_OF_MONTH) - c.get(Calendar.DAY_OF_MONTH);
+        if (difMes < 0 || (difMes == 0 && difDia == 0)) {
+            difAnio = difAnio - 1;
+        }else{
+            return difAnio;
+        }
+        return 0;
+    }
+    
+    
+    /**
+     * is a void method that disable every textfiel, combobox and buttoms
+     */
+   public static void bloquear(){
+        txtNombres.setEnabled(false);
+        txtApellidos.setEnabled(false);
+        txtTelefono.setEnabled(false);
+        txtDUI.setEnabled(false);
+        txtDireccion.setEnabled(false);
+        txtCorreo.setEnabled(false);
+        cmbGenero.setEnabled(false);
+        cmbEstadoCivil.setEnabled(false);
+        dcNacimiento.setEnabled(false);
+        btnBuscarFoto.setEnabled(false);
+    }
+   
+   /**
+    * is a void method that enable every textfiel, combobox and buttoms
+    */
+   public static void activar(){
+        txtNombres.setEnabled(true);
+        txtApellidos.setEnabled(true);
+        txtTelefono.setEnabled(true);
+        txtDUI.setEnabled(true);
+        txtDireccion.setEnabled(true);
+        txtCorreo.setEnabled(true);
+        cmbGenero.setEnabled(true);
+        cmbEstadoCivil.setEnabled(true);
+        dcNacimiento.setEnabled(true);
+        btnBuscarFoto.setEnabled(true);
+    }
+    
+   /**
+    * is a void method that resets text fields and combobox to a null value.
+    */
+    final void LimpiarCampos() {
+        txtNombres.setText("");
+        txtApellidos.setText("");
+        txtTelefono.setText("");
+        txtDUI.setText("");
+        txtDireccion.setText("");
+        txtCorreo.setText("");
+        cmbGenero.setSelectedIndex(0);
+        cmbEstadoCivil.setSelectedIndex(0);
+        dcNacimiento.setDatoFecha(null);
+        imagenUsuario1.setImage(null);
+        lblNombres.setText("Nombre:");
+        lblApellidos.setText("Apellido:");
+        lblCorreo.setText("Correo:");
+        lblDireccion.setText("Direccion:");
+        lblTelefono.setText("Teléfono:");
+        lblID.setText("0");
+        lblGenero.setText("Género:");
+        lblNacimiento.setText("Fecha de nacimiento:");
+        lblDUI.setText("DUI:");
+        lblEstadoCivil.setText("Estado civil:");
+        btnIngresar.setEnabled(true);
+        btnActualizar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+        activar();
+    }
+
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -191,7 +560,7 @@ public class PPacientes extends javax.swing.JPanel {
         lblVerResponsables.setForeground(new java.awt.Color(47, 186, 181));
         lblVerResponsables.setText("Ver responsables");
         lblVerResponsables.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        lblVerResponsables.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblVerResponsables.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         lblVerResponsables.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 lblVerResponsablesMouseEntered(evt);
@@ -205,8 +574,11 @@ public class PPacientes extends javax.swing.JPanel {
         lblVerListaPacientes.setForeground(new java.awt.Color(47, 186, 181));
         lblVerListaPacientes.setText("Ver lista de pacientes");
         lblVerListaPacientes.setVerticalAlignment(javax.swing.SwingConstants.TOP);
-        lblVerListaPacientes.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+        lblVerListaPacientes.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         lblVerListaPacientes.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                lblVerListaPacientesMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 lblVerListaPacientesMouseEntered(evt);
             }
@@ -254,6 +626,11 @@ public class PPacientes extends javax.swing.JPanel {
         btnBuscarFoto.setColorOver(new java.awt.Color(47, 186, 181));
         btnBuscarFoto.setPreferredSize(new java.awt.Dimension(150, 35));
         btnBuscarFoto.setRadius(15);
+        btnBuscarFoto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarFotoActionPerformed(evt);
+            }
+        });
         panelRedondeado3.add(btnBuscarFoto);
 
         panelRedondeado1.add(panelRedondeado3, java.awt.BorderLayout.PAGE_START);
@@ -387,8 +764,14 @@ public class PPacientes extends javax.swing.JPanel {
         jPanel10.add(txtTelefono);
 
         cmbGenero.setBackground(new java.awt.Color(200, 240, 239));
+        cmbGenero.setForeground(new java.awt.Color(47, 186, 181));
         cmbGenero.setLabeText("");
         cmbGenero.setPreferredSize(new java.awt.Dimension(200, 35));
+        cmbGenero.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbGeneroItemStateChanged(evt);
+            }
+        });
         jPanel10.add(cmbGenero);
 
         txtCorreo.setBackground(new java.awt.Color(200, 240, 239));
@@ -414,9 +797,15 @@ public class PPacientes extends javax.swing.JPanel {
         jPanel10.add(txtDireccion);
 
         cmbEstadoCivil.setBackground(new java.awt.Color(200, 240, 239));
+        cmbEstadoCivil.setForeground(new java.awt.Color(47, 186, 181));
         cmbEstadoCivil.setLabeText("");
         cmbEstadoCivil.setName(""); // NOI18N
         cmbEstadoCivil.setPreferredSize(new java.awt.Dimension(425, 35));
+        cmbEstadoCivil.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbEstadoCivilItemStateChanged(evt);
+            }
+        });
         jPanel10.add(cmbEstadoCivil);
 
         panelRedondeado8.add(jPanel10, java.awt.BorderLayout.PAGE_START);
@@ -438,6 +827,11 @@ public class PPacientes extends javax.swing.JPanel {
         btnIngresar.setColorOver(new java.awt.Color(47, 186, 181));
         btnIngresar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnIngresar.setRadius(15);
+        btnIngresar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIngresarActionPerformed(evt);
+            }
+        });
         panelRedondeado9.add(btnIngresar);
 
         btnActualizar.setBackground(new java.awt.Color(136, 201, 199));
@@ -450,6 +844,11 @@ public class PPacientes extends javax.swing.JPanel {
         btnActualizar.setColorOver(new java.awt.Color(47, 186, 181));
         btnActualizar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnActualizar.setRadius(15);
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
         panelRedondeado9.add(btnActualizar);
 
         btnEliminar.setBackground(new java.awt.Color(136, 201, 199));
@@ -462,6 +861,11 @@ public class PPacientes extends javax.swing.JPanel {
         btnEliminar.setColorOver(new java.awt.Color(47, 186, 181));
         btnEliminar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnEliminar.setRadius(15);
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
         panelRedondeado9.add(btnEliminar);
 
         btnLimpiarCampos.setBackground(new java.awt.Color(136, 201, 199));
@@ -474,6 +878,11 @@ public class PPacientes extends javax.swing.JPanel {
         btnLimpiarCampos.setColorOver(new java.awt.Color(47, 186, 181));
         btnLimpiarCampos.setPreferredSize(new java.awt.Dimension(150, 35));
         btnLimpiarCampos.setRadius(15);
+        btnLimpiarCampos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarCamposActionPerformed(evt);
+            }
+        });
         panelRedondeado9.add(btnLimpiarCampos);
 
         panelRedondeado8.add(panelRedondeado9, java.awt.BorderLayout.CENTER);
@@ -521,17 +930,103 @@ public class PPacientes extends javax.swing.JPanel {
                 lblVerListaPacientes.setFont(font.deriveFont(attributes));
     }//GEN-LAST:event_lblVerListaPacientesMouseExited
 
+    private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
+        // TODO add your handling code here:
+        guardarPaciente();
+    }//GEN-LAST:event_btnIngresarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        // TODO add your handling code here:
+        ActualizarPacientes();
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+        EliminarPaciente();
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarCamposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarCamposActionPerformed
+        // TODO add your handling code here:
+        LimpiarCampos();
+    }//GEN-LAST:event_btnLimpiarCamposActionPerformed
+
+    private void lblVerListaPacientesMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerListaPacientesMouseClicked
+        // TODO add your handling code here:
+        FrmPaciente pac = new FrmPaciente();
+        pac.setVisible(true);
+    }//GEN-LAST:event_lblVerListaPacientesMouseClicked
+
+    private void btnBuscarFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarFotoActionPerformed
+        // TODO add your handling code here:
+        CPaciente paciente = new CPaciente();
+        FrmPrincipal principal = new FrmPrincipal();
+        JnaFileChooser fc = new JnaFileChooser();
+        fc.setTitle("Buscar imagen");
+        FileNameExtensionFilter fil = new FileNameExtensionFilter("JPG, PNG & GIF", "jpg", "png", "gif");
+        fc.setMode(JnaFileChooser.Mode.Files);
+        fc.setDefaultFileName("JPG, PNG & GIF");
+        if (fc.showOpenDialog(principal)) {
+            String ruta = fc.getSelectedFile().getAbsolutePath();
+            Image image = (new ImageIcon(fc.getSelectedFile().toString()).getImage());
+            imagenUsuario1.setImage(new javax.swing.ImageIcon(image));
+            try {
+                File rutapath = new File(ruta);
+                icono = new byte[(int) rutapath.length()];
+                InputStream input = new FileInputStream(rutapath);
+                input.read(icono);
+                paciente.setFoto(icono);
+            } catch (Exception e) {
+                paciente.setFoto(null);
+            }
+
+        }
+    }//GEN-LAST:event_btnBuscarFotoActionPerformed
+
+    private void cmbGeneroItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbGeneroItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbGenero.getSelectedIndex();
+            if (pos == 0) {
+                genero = 0;
+            } else {
+                int dim = myArrayList1.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        genero = (int) myArrayList1.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbGeneroItemStateChanged
+
+    private void cmbEstadoCivilItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbEstadoCivilItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbEstadoCivil.getSelectedIndex();
+            if (pos == 0) {
+                estado_civil = 0;
+            } else {
+                int dim = myArrayList2.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        estado_civil = (int) myArrayList2.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbEstadoCivilItemStateChanged
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private OtrasClases.BotonPersonalizado btnActualizar;
-    private OtrasClases.BotonPersonalizado btnBuscarFoto;
-    private OtrasClases.BotonPersonalizado btnEliminar;
-    private OtrasClases.BotonPersonalizado btnIngresar;
-    private OtrasClases.BotonPersonalizado btnLimpiarCampos;
-    private OtrasClases.Combobox cmbEstadoCivil;
-    private OtrasClases.Combobox cmbGenero;
-    private rojeru_san.componentes.RSDateChooser dcNacimiento;
-    private OtrasClases.ImagenUsuario imagenUsuario1;
+    public static OtrasClases.BotonPersonalizado btnActualizar;
+    public static OtrasClases.BotonPersonalizado btnBuscarFoto;
+    public static OtrasClases.BotonPersonalizado btnEliminar;
+    public static OtrasClases.BotonPersonalizado btnIngresar;
+    public static OtrasClases.BotonPersonalizado btnLimpiarCampos;
+    public static OtrasClases.Combobox cmbEstadoCivil;
+    public static OtrasClases.Combobox cmbGenero;
+    public static rojeru_san.componentes.RSDateChooser dcNacimiento;
+    public static OtrasClases.ImagenUsuario imagenUsuario1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;
@@ -544,16 +1039,16 @@ public class PPacientes extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel7;
     private javax.swing.JPanel jPanel8;
     private javax.swing.JPanel jPanel9;
-    private javax.swing.JLabel lblApellidos;
-    private javax.swing.JLabel lblCorreo;
-    private javax.swing.JLabel lblDUI;
-    private javax.swing.JLabel lblDireccion;
-    private javax.swing.JLabel lblEstadoCivil;
-    private javax.swing.JLabel lblGenero;
-    private javax.swing.JLabel lblID;
-    private javax.swing.JLabel lblNacimiento;
-    private javax.swing.JLabel lblNombres;
-    private javax.swing.JLabel lblTelefono;
+    public static javax.swing.JLabel lblApellidos;
+    public static javax.swing.JLabel lblCorreo;
+    public static javax.swing.JLabel lblDUI;
+    public static javax.swing.JLabel lblDireccion;
+    public static javax.swing.JLabel lblEstadoCivil;
+    public static javax.swing.JLabel lblGenero;
+    public static javax.swing.JLabel lblID;
+    public static javax.swing.JLabel lblNacimiento;
+    public static javax.swing.JLabel lblNombres;
+    public static javax.swing.JLabel lblTelefono;
     private javax.swing.JLabel lblVerListaPacientes;
     private javax.swing.JLabel lblVerResponsables;
     private OtrasClases.PanelRedondeado panelRedondeado1;
@@ -565,12 +1060,12 @@ public class PPacientes extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado7;
     private OtrasClases.PanelRedondeado panelRedondeado8;
     private OtrasClases.PanelRedondeado panelRedondeado9;
-    private OtrasClases.JtextFieldPersonalizado txtApellidos;
+    public static OtrasClases.JtextFieldPersonalizado txtApellidos;
     private OtrasClases.JtextFieldPersonalizado txtBuscar;
-    private OtrasClases.JtextFieldPersonalizado txtCorreo;
-    private OtrasClases.JtextFieldPersonalizado txtDUI;
-    private OtrasClases.JtextFieldPersonalizado txtDireccion;
-    private OtrasClases.JtextFieldPersonalizado txtNombres;
-    private OtrasClases.JtextFieldPersonalizado txtTelefono;
+    public static OtrasClases.JtextFieldPersonalizado txtCorreo;
+    public static OtrasClases.JtextFieldPersonalizado txtDUI;
+    public static OtrasClases.JtextFieldPersonalizado txtDireccion;
+    public static OtrasClases.JtextFieldPersonalizado txtNombres;
+    public static OtrasClases.JtextFieldPersonalizado txtTelefono;
     // End of variables declaration//GEN-END:variables
 }

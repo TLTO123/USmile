@@ -5,6 +5,7 @@
 package Paneles;
 
 import Controlador.CEmpleado;
+import Controlador.CValidacionesComunes;
 import Notificaciones.NotificacionCorrecta;
 import Notificaciones.NotificacionError;
 import OtrasClases.CambiaPanel;
@@ -14,7 +15,12 @@ import Vista.FrmEmpleados;
 import Vista.FrmPrincipal;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.Image;
+import java.awt.event.ItemEvent;
 import java.awt.font.TextAttribute;
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.InputStream;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
@@ -22,9 +28,12 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javax.swing.DefaultComboBoxModel;
+import javax.swing.ImageIcon;
+import javax.swing.JFileChooser;
 import javax.swing.JTextField;
 import javax.swing.event.DocumentEvent;
 import javax.swing.event.DocumentListener;
+import javax.swing.filechooser.FileNameExtensionFilter;
 
 /**
  *
@@ -52,6 +61,11 @@ public class PDentista extends javax.swing.JPanel {
         textPrompt();
         setJTexFieldChanged(txtcambioTamanio);
         txtcambioTamanio.setVisible(false);
+        CargarComboGenero();
+        CargarComboEspecialidad();
+        btnActualizar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+        FrmEmpleados.formulario=true;
     }
     
     public PDentista(int tamanio){
@@ -61,6 +75,11 @@ public class PDentista extends javax.swing.JPanel {
         TamanioPequenio();
         setJTexFieldChanged(txtcambioTamanio);
         txtcambioTamanio.setVisible(false);
+        CargarComboGenero();
+        CargarComboEspecialidad();
+        btnActualizar.setEnabled(false);
+        btnEliminar.setEnabled(false);
+        FrmEmpleados.formulario=true;
     }
     
     private void setJTexFieldChanged(JTextField txt)
@@ -336,15 +355,21 @@ public class PDentista extends javax.swing.JPanel {
      
     /**
      * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table employees.
-     */
+     */ 
     void guardarDentista(){
         CEmpleado empleado = new CEmpleado();
         FrmPrincipal principal = new FrmPrincipal();
-        if (txtNombres.getText().isEmpty()||txtApellidos.getText().isEmpty()||txtCorreo.getText().isEmpty()||txtDUI.getText().isEmpty()||cmbGenero.getSelectedIndex()==0||cmbEspecialidad.getSelectedIndex()==0) {
+        if (txtNombres.getText().isEmpty()||txtApellidos.getText().isEmpty()||txtCorreo.getText().isEmpty()||txtDUI.getText().isEmpty()||cmbGenero.getSelectedIndex()==0||cmbEspecialidad.getSelectedIndex()==0||icono==null) {
             NotificacionError error = new NotificacionError(principal, true);
                  error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
                  error.setVisible(true);
-        }else{
+                
+        }else if(CValidacionesComunes.ValidarEmail(txtCorreo.getText())==false||CValidacionesComunes.ValidarTelefono(txtTelefono.getText())==false||CValidacionesComunes.ValidarNombresApellidos(txtNombres.getText())==false){
+                    NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Verificar formato de los campos ingresados.");
+                 error.setVisible(true);
+                }
+        else{
             empleado.setNombres_emp(txtNombres.getText());
             empleado.setApellidos_emp(txtApellidos.getText());
             empleado.setTelefono_emp(txtTelefono.getText());
@@ -381,7 +406,12 @@ public class PDentista extends javax.swing.JPanel {
             NotificacionError error = new NotificacionError(principal, true);
                  error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
                  error.setVisible(true);
-        }else{
+        }else if(CValidacionesComunes.ValidarEmail(txtCorreo.getText())==false||CValidacionesComunes.ValidarTelefono(txtTelefono.getText())==false||CValidacionesComunes.ValidarNombresApellidos(txtNombres.getText())==false ||CValidacionesComunes.ValidarNombresApellidos(txtApellidos.getText())==false){
+                    NotificacionError error = new NotificacionError(principal, true);
+                 error.texto.setText("Verificar formato de los campos ingresados.");
+                 error.setVisible(true);
+                }
+        else{
             empleado.setNombres_emp(txtNombres.getText());
             empleado.setApellidos_emp(txtApellidos.getText());
             empleado.setTelefono_emp(txtTelefono.getText());
@@ -576,6 +606,9 @@ public class PDentista extends javax.swing.JPanel {
         listaEmp.setText("Ver lista de dentistas");
         listaEmp.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
         listaEmp.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                listaEmpMouseClicked(evt);
+            }
             public void mouseEntered(java.awt.event.MouseEvent evt) {
                 listaEmpMouseEntered(evt);
             }
@@ -621,6 +654,11 @@ public class PDentista extends javax.swing.JPanel {
         btnBuscarFoto.setColorOver(new java.awt.Color(47, 186, 181));
         btnBuscarFoto.setPreferredSize(new java.awt.Dimension(150, 35));
         btnBuscarFoto.setRadius(15);
+        btnBuscarFoto.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnBuscarFotoActionPerformed(evt);
+            }
+        });
         panelRedondeado3.add(btnBuscarFoto);
 
         panelRedondeado1.add(panelRedondeado3, java.awt.BorderLayout.PAGE_START);
@@ -756,8 +794,14 @@ public class PDentista extends javax.swing.JPanel {
         jPanel13.add(txtTelefono);
 
         cmbGenero.setBackground(new java.awt.Color(200, 240, 239));
+        cmbGenero.setForeground(new java.awt.Color(47, 186, 181));
         cmbGenero.setLabeText("");
         cmbGenero.setPreferredSize(new java.awt.Dimension(200, 35));
+        cmbGenero.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbGeneroItemStateChanged(evt);
+            }
+        });
         jPanel13.add(cmbGenero);
 
         txtCorreo.setBackground(new java.awt.Color(200, 240, 239));
@@ -766,8 +810,14 @@ public class PDentista extends javax.swing.JPanel {
         jPanel13.add(txtCorreo);
 
         cmbEspecialidad.setBackground(new java.awt.Color(200, 240, 239));
+        cmbEspecialidad.setForeground(new java.awt.Color(47, 186, 181));
         cmbEspecialidad.setLabeText("");
         cmbEspecialidad.setPreferredSize(new java.awt.Dimension(200, 35));
+        cmbEspecialidad.addItemListener(new java.awt.event.ItemListener() {
+            public void itemStateChanged(java.awt.event.ItemEvent evt) {
+                cmbEspecialidadItemStateChanged(evt);
+            }
+        });
         jPanel13.add(cmbEspecialidad);
 
         txtDUI.setBackground(new java.awt.Color(200, 240, 239));
@@ -792,6 +842,11 @@ public class PDentista extends javax.swing.JPanel {
         btnIngresar.setColorOver(new java.awt.Color(47, 186, 181));
         btnIngresar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnIngresar.setRadius(15);
+        btnIngresar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnIngresarActionPerformed(evt);
+            }
+        });
         panelRedondeado10.add(btnIngresar);
 
         btnActualizar.setBackground(new java.awt.Color(136, 201, 199));
@@ -804,6 +859,11 @@ public class PDentista extends javax.swing.JPanel {
         btnActualizar.setColorOver(new java.awt.Color(47, 186, 181));
         btnActualizar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnActualizar.setRadius(15);
+        btnActualizar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnActualizarActionPerformed(evt);
+            }
+        });
         panelRedondeado10.add(btnActualizar);
 
         btnEliminar.setBackground(new java.awt.Color(136, 201, 199));
@@ -816,6 +876,11 @@ public class PDentista extends javax.swing.JPanel {
         btnEliminar.setColorOver(new java.awt.Color(47, 186, 181));
         btnEliminar.setPreferredSize(new java.awt.Dimension(150, 35));
         btnEliminar.setRadius(15);
+        btnEliminar.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnEliminarActionPerformed(evt);
+            }
+        });
         panelRedondeado10.add(btnEliminar);
 
         btnLimpiarCampos.setBackground(new java.awt.Color(136, 201, 199));
@@ -828,6 +893,11 @@ public class PDentista extends javax.swing.JPanel {
         btnLimpiarCampos.setColorOver(new java.awt.Color(47, 186, 181));
         btnLimpiarCampos.setPreferredSize(new java.awt.Dimension(150, 35));
         btnLimpiarCampos.setRadius(15);
+        btnLimpiarCampos.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnLimpiarCamposActionPerformed(evt);
+            }
+        });
         panelRedondeado10.add(btnLimpiarCampos);
 
         panelRedondeado9.add(panelRedondeado10, java.awt.BorderLayout.CENTER);
@@ -849,7 +919,13 @@ public class PDentista extends javax.swing.JPanel {
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         // TODO add your handling code here:
-        new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PMenuEmpleados());
+        if (txtcambioTamanio.getText()=="Uhlelo")
+        {
+            new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PMenuEmpleados());
+        }else{
+            new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PMenuEmpleados(1));
+        }
+        
     }//GEN-LAST:event_jLabel1MouseClicked
 
     private void listaEmpMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_listaEmpMouseEntered
@@ -867,6 +943,89 @@ public class PDentista extends javax.swing.JPanel {
                 attributes.put(TextAttribute.UNDERLINE, -1);
                 listaEmp.setFont(font.deriveFont(attributes));
     }//GEN-LAST:event_listaEmpMouseExited
+
+    private void btnIngresarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnIngresarActionPerformed
+        // TODO add your handling code here:
+        guardarDentista();
+    }//GEN-LAST:event_btnIngresarActionPerformed
+
+    private void btnActualizarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnActualizarActionPerformed
+        // TODO add your handling code here:
+        actualizarDentista();
+    }//GEN-LAST:event_btnActualizarActionPerformed
+
+    private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
+        // TODO add your handling code here:
+        EliminarDentista();
+    }//GEN-LAST:event_btnEliminarActionPerformed
+
+    private void btnLimpiarCamposActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnLimpiarCamposActionPerformed
+        // TODO add your handling code here:
+        limpiarCampos();
+    }//GEN-LAST:event_btnLimpiarCamposActionPerformed
+
+    private void cmbGeneroItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbGeneroItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbGenero.getSelectedIndex();
+            if (pos == 0) {
+                genero = 0;
+            } else {
+                int dim = myArrayList.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        genero = (int) myArrayList.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbGeneroItemStateChanged
+
+    private void cmbEspecialidadItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbEspecialidadItemStateChanged
+        // TODO add your handling code here:
+        if (evt.getStateChange() == ItemEvent.SELECTED) {
+            int pos = cmbEspecialidad.getSelectedIndex();
+            if (pos == 0) {
+                especialidad = 0;
+            } else {
+                int dim = myArrayList2.size();//Longitud de la lista (2)
+                for (int i = 0; i < dim; i++) {
+                    if (i == pos - 1) {
+                        especialidad = (int) myArrayList2.get(i);
+                    }
+                }
+            }
+        }
+    }//GEN-LAST:event_cmbEspecialidadItemStateChanged
+
+    private void btnBuscarFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarFotoActionPerformed
+        // TODO add your handling code here:
+        CEmpleado empleado = new CEmpleado();
+        JFileChooser fc= new JFileChooser();
+        fc.setDialogTitle("Buscar imagen");
+        FileNameExtensionFilter fil = new FileNameExtensionFilter("JPG, PNG & GIF", "jpg", "png", "gif");
+        fc.setFileFilter(fil);
+        if (fc.showOpenDialog(this)==JFileChooser.APPROVE_OPTION) {
+            String ruta = fc.getSelectedFile().getAbsolutePath();
+            Image image=(new ImageIcon(fc.getSelectedFile().toString()).getImage());
+            fotoDentista.setImage(new javax.swing.ImageIcon(image));
+            try {
+                File rutapath = new File(ruta);
+                icono = new byte[(int) rutapath.length()];
+                InputStream input = new FileInputStream(rutapath);
+                input.read(icono);
+                empleado.setFoto_emp(icono);
+            } catch (Exception e) {
+                empleado.setFoto_emp(null);
+            }
+        }
+    }//GEN-LAST:event_btnBuscarFotoActionPerformed
+
+    private void listaEmpMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_listaEmpMouseClicked
+        // TODO add your handling code here:
+        FrmEmpleados emp = new FrmEmpleados();
+        emp.setVisible(true);
+    }//GEN-LAST:event_listaEmpMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -4,15 +4,26 @@
  */
 package Paneles;
 
+import Controlador.CExpediente;
+import Notificaciones.NotificacionCorrecta;
 import Notificaciones.NotificacionError;
 import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import Vista.FrmLogin;
+import Vista.FrmPaciente;
 import Vista.FrmPrincipal;
 import java.awt.Font;
 import java.awt.font.TextAttribute;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.text.SimpleDateFormat;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Date;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
+import javax.swing.DefaultComboBoxModel;
 
 /**
  *
@@ -21,6 +32,12 @@ import java.util.Map;
 public class PExpedientes extends javax.swing.JPanel {
 
     Fuentes tipoFuente;
+    private int patologia = 1;
+    private int genero = 1;
+    private List myArrayList1;
+    private List myArrayList2;
+    DefaultComboBoxModel<String> modelocombo1;
+    DefaultComboBoxModel<String> modelocombo2;
     
     /**
      * Creates new form PExpedientes
@@ -56,8 +73,87 @@ public class PExpedientes extends javax.swing.JPanel {
        
     }
     
-    void textPrompt(){
-        
+    /**
+     * Is a void method that loads pathologies into a combobox to select the required data 
+     */
+    final void CargarComboPatologias() {
+        CExpediente objExp = new CExpediente();
+        myArrayList1 = new ArrayList();
+        try {
+            ResultSet rs = objExp.CargarPatologiasResultSet();
+            if (rs.next()) {
+                modelocombo1= new DefaultComboBoxModel<>();
+                modelocombo1.addElement("Elija una opción");
+                do {
+                    myArrayList1.add(rs.getInt("id_tipo_p"));
+                    modelocombo1.addElement(rs.getString("tipo_patologias"));
+                    cmbPatologia.setModel(modelocombo1);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * Is a void method that loads gender into a combobox to select the required data 
+     */
+    final void CargarComboGeneros() {
+        CExpediente objExp = new CExpediente();
+        myArrayList2 = new ArrayList();
+        try {
+            ResultSet rs = objExp.CargarGenerosResultSet();
+            if (rs.next()) {
+                modelocombo2= new DefaultComboBoxModel<>();
+                modelocombo2.addElement("Elija una opción");
+                do {
+                    myArrayList2.add(rs.getInt("id_genero"));
+                    modelocombo2.addElement(rs.getString("genero"));
+                    cmbGenero.setModel(modelocombo2);
+                } while (rs.next());
+            } else {
+            }
+        } catch (SQLException e) {
+        }
+    }
+    
+    /**
+     * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table files.
+     */
+    void guardarExpediente() {
+        CExpediente expediente = new CExpediente();
+        FrmPrincipal principal = new FrmPrincipal();
+        if (cmbPatologia.getSelectedIndex() == 0 || txtReceta.getText().isEmpty()) {
+            NotificacionError error = new NotificacionError(principal, true);
+            error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
+            error.setVisible(true);
+        }
+        else{
+            SimpleDateFormat dtf = new SimpleDateFormat("yyyy/MM/dd");
+            Calendar calendar = Calendar.getInstance();
+            Date dateObj = calendar.getTime();
+            String formattedDate = dtf.format(dateObj);
+            expediente.setFecha(formattedDate);
+            expediente.setIDpaciente(Integer.parseInt(txtNPaciente.getText()));
+            expediente.setAntecedentes(txtReceta.getText());
+            expediente.setId_tipo_p(patologia);
+            boolean respuesta = expediente.RegistrarExpedienteController();
+            if (respuesta == true) {
+                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                correcta.texto.setText("Expediente registrado con éxito.");
+                correcta.setVisible(true);
+                cmbPatologia.setSelectedIndex(0);
+                txtReceta.setText("");
+                cmbPatologia.setEnabled(false);
+                txtReceta.setEnabled(false);
+                btnGuardar.setEnabled(false);
+            }else{
+                NotificacionError error = new NotificacionError(principal, true);
+                error.texto.setText("Error al registrar el expediente, favor consultar datos.");
+                error.setVisible(true);
+            }
+            
+        }
     }
     
 
@@ -200,6 +296,11 @@ public class PExpedientes extends javax.swing.JPanel {
         btnVerPaciente.setColorOver(new java.awt.Color(132, 116, 161));
         btnVerPaciente.setPreferredSize(new java.awt.Dimension(180, 35));
         btnVerPaciente.setRadius(15);
+        btnVerPaciente.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVerPacienteActionPerformed(evt);
+            }
+        });
         jPanel7.add(btnVerPaciente);
 
         btnVerResponsable.setBackground(new java.awt.Color(204, 171, 216));
@@ -212,6 +313,11 @@ public class PExpedientes extends javax.swing.JPanel {
         btnVerResponsable.setColorOver(new java.awt.Color(132, 116, 161));
         btnVerResponsable.setPreferredSize(new java.awt.Dimension(180, 35));
         btnVerResponsable.setRadius(15);
+        btnVerResponsable.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnVerResponsableActionPerformed(evt);
+            }
+        });
         jPanel7.add(btnVerResponsable);
 
         btnVerAntecedente.setBackground(new java.awt.Color(204, 171, 216));
@@ -392,9 +498,7 @@ public class PExpedientes extends javax.swing.JPanel {
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
-        NotificacionError error = new NotificacionError(new FrmLogin(), true);
-        NotificacionError.texto.setText("Error al registrar el empleado, favor consultar datos.");
-        error.setVisible(true);
+        guardarExpediente();
     }//GEN-LAST:event_btnGuardarActionPerformed
 
     private void lblVerOdontogramaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerOdontogramaMouseClicked
@@ -402,15 +506,25 @@ public class PExpedientes extends javax.swing.JPanel {
         new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.POdontograma());
     }//GEN-LAST:event_lblVerOdontogramaMouseClicked
 
+    private void btnVerPacienteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerPacienteActionPerformed
+        // TODO add your handling code here:
+         FrmPaciente pacientes = new FrmPaciente();
+        pacientes.setVisible(true);
+    }//GEN-LAST:event_btnVerPacienteActionPerformed
+
+    private void btnVerResponsableActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerResponsableActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnVerResponsableActionPerformed
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private OtrasClases.BotonPersonalizado btnGuardar;
-    private OtrasClases.BotonPersonalizado btnVerAntecedente;
-    private OtrasClases.BotonPersonalizado btnVerPaciente;
-    private OtrasClases.BotonPersonalizado btnVerResponsable;
-    private OtrasClases.Combobox cmbGenero;
-    private OtrasClases.ComboboxRosado cmbPatologia;
-    private OtrasClases.ImagenUsuario imagenUsuario1;
+    public static OtrasClases.BotonPersonalizado btnGuardar;
+    public static OtrasClases.BotonPersonalizado btnVerAntecedente;
+    public static OtrasClases.BotonPersonalizado btnVerPaciente;
+    public static OtrasClases.BotonPersonalizado btnVerResponsable;
+    public static OtrasClases.Combobox cmbGenero;
+    public static OtrasClases.ComboboxRosado cmbPatologia;
+    public static OtrasClases.ImagenUsuario imagenUsuario1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
@@ -434,11 +548,11 @@ public class PExpedientes extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado2;
     private OtrasClases.PanelRedondeado panelRedondeado3;
     private OtrasClases.PanelRedondeado panelRedondeado4;
-    private OtrasClases.JtextFieldPersonalizado txtApellidos;
-    private OtrasClases.JtextFieldPersonalizado txtDUI;
-    private OtrasClases.JtextFieldPersonalizado txtNPaciente;
-    private OtrasClases.JtextFieldPersonalizado txtNombres;
-    private OtrasClases.JtextFieldPersonalizado txtParentesco;
-    private javax.swing.JTextArea txtReceta;
+    public static OtrasClases.JtextFieldPersonalizado txtApellidos;
+    public static OtrasClases.JtextFieldPersonalizado txtDUI;
+    public static OtrasClases.JtextFieldPersonalizado txtNPaciente;
+    public static OtrasClases.JtextFieldPersonalizado txtNombres;
+    public static OtrasClases.JtextFieldPersonalizado txtParentesco;
+    public static javax.swing.JTextArea txtReceta;
     // End of variables declaration//GEN-END:variables
 }
