@@ -269,5 +269,8 @@ public class CUsuario {
          return musuario.ComprobarUsuario(CConexion.getConnectionController());
     }
     
+    public ResultSet SearchCrnt(String letra){
+        return musuario.SearchCrnt(letra, con);
+    }
          
 }

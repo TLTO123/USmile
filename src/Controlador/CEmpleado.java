@@ -6,6 +6,7 @@
 package Controlador;
 
 import Modelo.MEmpleado;
+import java.sql.Connection;
 import java.sql.ResultSet;
 
 /**
@@ -288,5 +289,15 @@ public class CEmpleado {
      */
     public boolean EliminarDetalleDentistaController(){
         return empleado.EliminarDetalleDentista(id_emp, CConexion.getConnectionController());
+    }
+    
+    Connection con = CConexion.getConnectionController();
+        
+        public ResultSet SearchCrntDent(String letra){
+        return empleado.SearchCrntDent(letra,con);
+    }
+    
+    public ResultSet SearchCrntEmp(String letra){
+        return empleado.SearchCrntEmp(letra,con);
     }
 }

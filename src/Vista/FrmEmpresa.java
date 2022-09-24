@@ -26,7 +26,7 @@ import javax.swing.JTable;
 import javax.swing.table.DefaultTableModel;
 
 /**
- * is the main class of the "FrmPrincipal" view in which the following methods are used
+ * is thse main class of the "FrmPrincipal" view in which the following methods are used
  * @author Alejandro Granados10
  */
 public class FrmEmpresa extends javax.swing.JFrame {
@@ -255,7 +255,7 @@ public class FrmEmpresa extends javax.swing.JFrame {
             int tipoemp = (int) rcp.getModel().getValueAt(rcp.getSelectedRow(), 7);
             PUsuarios.cmbTipoEmpresa.setSelectedIndex(tipoemp);           
             PUsuarios.btnGuardarC.setEnabled(false);
-            FrmPrincipal principal = new FrmPrincipal();
+            FrmPrimerUso principal = new FrmPrimerUso();
             CUPreguntaUser pregunta = new CUPreguntaUser(principal, true);
              pregunta.setVisible(true);
              if (pregunta.eliminar==true) {

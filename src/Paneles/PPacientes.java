@@ -13,7 +13,7 @@ import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import Vista.FrmPaciente;
-import Vista.FrmPrincipal;
+import Vista.FrmPrimerUso;
 import Vista.FrmResponsablesPaciente;
 import java.awt.Font;
 import java.awt.Image;
@@ -52,7 +52,6 @@ import net.sf.jasperreports.view.JasperViewer;
 public class PPacientes extends javax.swing.JPanel {
 
        Fuentes tipoFuente;
-       FrmPrincipal principal = new FrmPrincipal();
         private byte[] icono;
         public static int ultimoID;
         int idRes;
@@ -214,8 +213,9 @@ public class PPacientes extends javax.swing.JPanel {
      * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table patients.
      */
     void guardarPaciente() {
+        
         int años = MayoriaEdad();
-        FrmPrincipal pacientes = new FrmPrincipal();
+        FrmPrimerUso pacientes = new FrmPrimerUso();
         if (txtNombres.getText().isEmpty() || txtApellidos.getText().isEmpty() || txtTelefono.getText().isEmpty() || txtCorreo.getText().isEmpty() || txtDireccion.getText().isEmpty() || cmbGenero.getSelectedIndex()==0 || cmbEstadoCivil.getSelectedIndex()==0) {
 
             NotificacionError error = new NotificacionError(pacientes, true);
@@ -251,7 +251,7 @@ public class PPacientes extends javax.swing.JPanel {
             boolean respuesta = pacientecontroller.RegistrarPacienteController();
             if (años < 18 && respuesta == true) {
                 registrarOeliminar=false;
-                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                NotificacionCorrecta correcta = new NotificacionCorrecta(pacientes,false);
                 correcta.texto.setText("El paciente ingresado tiene menoría de edad, llenar los datos del parentesco.");
                 correcta.setVisible(true);
                 obtenerUltimoIDIngresado();
@@ -259,11 +259,11 @@ public class PPacientes extends javax.swing.JPanel {
                 next.setVisible(true);
             } 
             else if (respuesta == true) {
-                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                NotificacionCorrecta correcta = new NotificacionCorrecta(pacientes, true);
                 correcta.texto.setText("Paciente registrado con éxito.");
                 correcta.setVisible(true);
             } else {
-                NotificacionError error = new NotificacionError(principal, true);
+                NotificacionError error = new NotificacionError(pacientes, true);
                  error.texto.setText("Error al registrar el paciente, favor consultar datos.");
                  error.setVisible(true);
             }
@@ -273,7 +273,7 @@ public class PPacientes extends javax.swing.JPanel {
  * is a void method where the selected data row update determinated fields or the entire row in the table patients.
  */
     public void ActualizarPacientes() {
-                FrmPrincipal pacientes = new FrmPrincipal();
+                FrmPrimerUso pacientes = new FrmPrimerUso();
                 int años = MayoriaEdad();
         if ((txtNombres.getText().isEmpty() || txtApellidos.getText().isEmpty() || txtTelefono.getText().isEmpty() || txtCorreo.getText().isEmpty() || txtDUI.getText().isEmpty() || txtDireccion.getText().isEmpty())) {
             NotificacionError error = new NotificacionError(pacientes, true);
@@ -310,11 +310,11 @@ public class PPacientes extends javax.swing.JPanel {
             pacientecontroller.setID_pac(Integer.parseInt(lblID.getText()));
             boolean respuesta = pacientecontroller.ActualizarPacienteController();
             if (respuesta == true) {
-                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                NotificacionCorrecta correcta = new NotificacionCorrecta(pacientes, true);
                 correcta.texto.setText("Paciente actualizado con éxito.");
                 correcta.setVisible(true);
             } else {
-                 NotificacionError error = new NotificacionError(principal, true);
+                 NotificacionError error = new NotificacionError(pacientes, true);
                  error.texto.setText("Error al actualizar el paciente, favor consultar datos.");
                  error.setVisible(true);
             }
@@ -326,6 +326,7 @@ public class PPacientes extends javax.swing.JPanel {
      * is a void method that delete a record row from table patients by selecting the id
      */
     void EliminarPaciente(){
+        FrmPrimerUso pacientes = new FrmPrimerUso();
         int años = MayoriaEdad();
         CPaciente pac = new CPaciente();
         CResponsables res = new CResponsables();
@@ -338,16 +339,16 @@ public class PPacientes extends javax.swing.JPanel {
                 boolean eliminarPac = pac.EliminarPacienteController();
                 boolean eliminarRes = res.EliminarResponsable();
                 if (eliminarPac == true && eliminarRes == true) {
-                    NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                    NotificacionCorrecta correcta = new NotificacionCorrecta(pacientes, true);
                     correcta.texto.setText("Paciente eliminado con éxito.");
                     correcta.setVisible(true);
                 } else {
-                    NotificacionError error = new NotificacionError(principal, true);
+                    NotificacionError error = new NotificacionError(pacientes, true);
                     error.texto.setText("Error al eliminar el paciente, favor consultar datos.");
                     error.setVisible(true);
                 }
             } else {
-                NotificacionError error = new NotificacionError(principal, true);
+                NotificacionError error = new NotificacionError(pacientes, true);
                 error.texto.setText("Error al eliminar el paciente, favor consultar datos.");
                 error.setVisible(true);
             }
@@ -355,11 +356,11 @@ public class PPacientes extends javax.swing.JPanel {
         } else {
             boolean respuesta = pac.EliminarPacienteController();
             if (respuesta == true) {
-                NotificacionCorrecta correcta = new NotificacionCorrecta(principal, true);
+                NotificacionCorrecta correcta = new NotificacionCorrecta(pacientes, true);
                 correcta.texto.setText("Paciente eliminado con éxito.");
                 correcta.setVisible(true);
             } else {
-                NotificacionError error = new NotificacionError(principal, true);
+                NotificacionError error = new NotificacionError(pacientes, true);
                 error.texto.setText("Error al eliminar el paciente, favor consultar datos.");
                 error.setVisible(true);
             }
@@ -600,7 +601,7 @@ public class PPacientes extends javax.swing.JPanel {
             }
         });
         jPanel8.add(lblVerListaPacientes);
-        lblVerListaPacientes.setBounds(770, 0, 170, 27);
+        lblVerListaPacientes.setBounds(770, 0, 220, 27);
 
         jLabel2.setForeground(new java.awt.Color(47, 186, 181));
         jLabel2.setText("Generar reportes");
@@ -932,10 +933,10 @@ public class PPacientes extends javax.swing.JPanel {
 
     private void lblVerResponsablesMouseExited(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerResponsablesMouseExited
         // TODO add your handling code here:
-        Font font = lblVerResponsables.getFont();
-                Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
-                attributes.put(TextAttribute.UNDERLINE, -1);
-                lblVerResponsables.setFont(font.deriveFont(attributes));
+//        Font font = lblVerResponsables.getFont();
+//                Map<TextAttribute, Object> attributes = new HashMap<>(font.getAttributes());
+//                attributes.put(TextAttribute.UNDERLINE, -1);
+//                lblVerResponsables.setFont(font.deriveFont(attributes));
     }//GEN-LAST:event_lblVerResponsablesMouseExited
 
     private void lblVerListaPacientesMouseEntered(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_lblVerListaPacientesMouseEntered
@@ -983,7 +984,7 @@ public class PPacientes extends javax.swing.JPanel {
     private void btnBuscarFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarFotoActionPerformed
         // TODO add your handling code here:
         CPaciente paciente = new CPaciente();
-        FrmPrincipal principal = new FrmPrincipal();
+        FrmPrimerUso principal = new FrmPrimerUso();
         JnaFileChooser fc = new JnaFileChooser();
         fc.setTitle("Buscar imagen");
         FileNameExtensionFilter fil = new FileNameExtensionFilter("JPG, PNG & GIF", "jpg", "png", "gif");
@@ -1042,46 +1043,46 @@ public class PPacientes extends javax.swing.JPanel {
 
     private void jLabel2MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel2MouseClicked
         // TODO add your handling code here:
-//        if (txtNombres.getText().trim().isEmpty()) {
-//            try {
-//            // TODO add your handling code here:
-//            JasperReport reporte = null;
-//            String path = "src/Reportes/RPacientes.jasper";
-//
-//            Map parametro = new HashMap();
-//
-//            reporte = (JasperReport) JRLoader.loadObjectFromFile(path);
-//
-//            JasperPrint jprint = JasperFillManager.fillReport(reporte, parametro, CConexion.getConnectionController());
-//            JasperViewer view = new JasperViewer(jprint, false);
-//            view.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-//
-//            view.setVisible(true);
-//
-//        } catch (JRException ex) {
-//            Logger.getLogger(PPacientes.class.getName()).log(Level.SEVERE, null, ex);
-//        }
-//        }else{
-//            try {
-//            // TODO add your handling code here:
-//            JasperReport reporte = null;
-//            String path = "src/Reportes/RPacientes.jasper";
-//
-//            Map parametro = new HashMap();
-//            parametro.put("Nombre", txtNombres.getText());
-//
-//            reporte = (JasperReport) JRLoader.loadObjectFromFile(path);
-//
-//            JasperPrint jprint = JasperFillManager.fillReport(reporte, parametro, CConexion.getConnectionController());
-//            JasperViewer view = new JasperViewer(jprint, false);
-//            view.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
-//
-//            view.setVisible(true);
-//
-//        } catch (JRException ex) {
-//            Logger.getLogger(PPacientes.class.getName()).log(Level.SEVERE, null, ex);
-//        }
-//        }
+        if (txtNombres.getText().trim().isEmpty()) {
+            try {
+            // TODO add your handling code here:
+            JasperReport reporte = null;
+            String path = "src/Reportes/RPacientes.jasper";
+
+            Map parametro = new HashMap();
+
+            reporte = (JasperReport) JRLoader.loadObjectFromFile(path);
+
+            JasperPrint jprint = JasperFillManager.fillReport(reporte, parametro, CConexion.getConnectionController());
+            JasperViewer view = new JasperViewer(jprint, false);
+            view.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+            view.setVisible(true);
+
+        } catch (JRException ex) {
+            Logger.getLogger(PPacientes.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        }else{
+            try {
+            // TODO add your handling code here:
+            JasperReport reporte = null;
+            String path = "src/Reportes/RPacientes.jasper";
+
+            Map parametro = new HashMap();
+            parametro.put("Nombre", txtNombres.getText());
+
+            reporte = (JasperReport) JRLoader.loadObjectFromFile(path);
+
+            JasperPrint jprint = JasperFillManager.fillReport(reporte, parametro, CConexion.getConnectionController());
+            JasperViewer view = new JasperViewer(jprint, false);
+            view.setDefaultCloseOperation(DISPOSE_ON_CLOSE);
+
+            view.setVisible(true);
+
+        } catch (JRException ex) {
+            Logger.getLogger(PPacientes.class.getName()).log(Level.SEVERE, null, ex);
+        }
+        }
     }//GEN-LAST:event_jLabel2MouseClicked
 
 

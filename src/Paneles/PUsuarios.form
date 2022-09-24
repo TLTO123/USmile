@@ -1087,6 +1087,9 @@
                                     <Property name="background" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
                                       <Color blue="e8" green="d1" red="e3" type="rgb"/>
                                     </Property>
+                                    <Property name="foreground" type="java.awt.Color" editor="org.netbeans.beaninfo.editors.ColorEditor">
+                                      <Color blue="a1" green="74" red="84" type="rgb"/>
+                                    </Property>
                                     <Property name="labeText" type="java.lang.String" value=""/>
                                     <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                                       <Dimension value="[230, 35]"/>

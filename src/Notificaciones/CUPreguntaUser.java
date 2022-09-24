@@ -135,14 +135,14 @@ public class CUPreguntaUser extends javax.swing.JDialog {
 
     private void btnActualizarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnActualizarMouseClicked
         // TODO add your handling code here:
-        this.setVisible(false);
+        this.dispose();
         actualizar=true;
         eliminar=false;
     }//GEN-LAST:event_btnActualizarMouseClicked
 
     private void btnEliminarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnEliminarMouseClicked
         // TODO add your handling code here:
-          this.setVisible(false);
+          this.dispose();
           actualizar=false;
           eliminar=true;
     }//GEN-LAST:event_btnEliminarMouseClicked

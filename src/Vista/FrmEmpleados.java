@@ -5,6 +5,7 @@
  */
 package Vista;
 
+import Controlador.CConexion;
 import Controlador.CEmpleado;
 import Notificaciones.CUPreguntaUser;
 import OtrasClases.TextPrompt;
@@ -38,6 +39,8 @@ public class FrmEmpleados extends javax.swing.JFrame {
     private ImageIcon imgi;
     private ImageIcon imgi2;
     public static boolean formulario;
+    CEmpleado objEmpleado = new CEmpleado();
+    CConexion conn = new CConexion();
     
     /**
      * Creates new form FrmEmpleados
@@ -164,6 +167,37 @@ public class FrmEmpleados extends javax.swing.JFrame {
             JOptionPane.showMessageDialog(null, ex.toString());
         } 
     }
+    
+    void buscarDent() {
+        while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+        try {
+            ResultSet rs = objEmpleado.SearchCrntDent(txtBuscarUsuario.getText() + "%");
+            while (rs.next()) {
+                Object[] oValores = {rs.getInt("id_empleado"), rs.getString("nombres_empleado"), rs.getString("apellidos_empleado"), rs.getString("telefono_emp"), rs.getString("DUI_emp"), rs.getString("correo_emp"), rs.getString("genero"), rs.getString("cargo"), rs.getString("especialidad"), true, conn};
+                modelo.addRow(oValores);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar tabla");
+        }
+    }
+
+    void buscarEmp() {
+        while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+        try {
+            ResultSet rs = objEmpleado.SearchCrntEmp(txtBuscarUsuario.getText() + "%");
+            while (rs.next()) {
+                Object[] oValores = {rs.getInt("id_empleado"), rs.getString("nombres_empleado"), rs.getString("apellidos_empleado"), rs.getString("telefono_emp"), rs.getString("DUI_emp"), rs.getString("correo_emp"), rs.getString("genero"), rs.getString("cargo"), true, conn};
+                modelo.addRow(oValores);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar tabla");
+        }
+
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -203,6 +237,11 @@ public class FrmEmpleados extends javax.swing.JFrame {
         txtBuscarUsuario.setForeground(new java.awt.Color(47, 186, 181));
         txtBuscarUsuario.setCaretColor(new java.awt.Color(47, 186, 181));
         txtBuscarUsuario.setSelectionColor(new java.awt.Color(47, 186, 181));
+        txtBuscarUsuario.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBuscarUsuarioKeyReleased(evt);
+            }
+        });
 
         tbEmpleados.setBackground(new java.awt.Color(255, 255, 255));
         tbEmpleados.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
@@ -403,6 +442,15 @@ public class FrmEmpleados extends javax.swing.JFrame {
             }
         }
     }//GEN-LAST:event_tbEmpleadosMouseClicked
+
+    private void txtBuscarUsuarioKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarUsuarioKeyReleased
+        // TODO add your handling code here:
+        if (formulario == true) {
+            buscarDent();
+        } else{
+            buscarEmp();
+        }
+    }//GEN-LAST:event_txtBuscarUsuarioKeyReleased
 
     /**
      * @param args the command line arguments

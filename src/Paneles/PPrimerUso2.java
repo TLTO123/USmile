@@ -157,7 +157,7 @@ public class PPrimerUso2 extends javax.swing.JPanel  {
                  flecha.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/flecha gris.png")));
                  lblIniciarSesion.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Iniciar sesión.png")));
                  NotificacionCorrecta correcta = new NotificacionCorrecta(primeruso, true);
-                 correcta.texto.setText("Empresa registrada exitosamente.");
+                 correcta.texto.setText("Usuario registrado exitosamente.");
                  correcta.setVisible(true);
              }
          }

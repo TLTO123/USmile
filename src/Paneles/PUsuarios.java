@@ -12,7 +12,7 @@ import Notificaciones.NotificacionCorrecta;
 import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import Vista.FrmEmpresa;
-import Vista.FrmPrincipal;
+import Vista.FrmPrimerUso;
 import Vista.FrmUsuario;
 import java.awt.Image;
 import java.awt.event.ItemEvent;
@@ -262,7 +262,7 @@ public class PUsuarios extends javax.swing.JPanel {
      * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table users.
      */
      void guardarUsuario(){
-        FrmPrincipal principal = new FrmPrincipal();
+         FrmPrimerUso principal = new FrmPrimerUso();
          if (txtUsuario.getText().trim().isEmpty()||txtClave.getText().trim().isEmpty()) {
              
              NotificacionError error = new NotificacionError(principal, true);
@@ -297,7 +297,7 @@ public class PUsuarios extends javax.swing.JPanel {
       * is a void method where the selected data row update determinated fields or the entire row in the table users.
       */
      void actualizarUsuario(){
-        FrmPrincipal principal = new FrmPrincipal();
+        FrmPrimerUso principal = new FrmPrimerUso();
         CUsuario usuariocontroller = new CUsuario();
             usuariocontroller.setId_usuario(Integer.parseInt(lblID.getText()));
             usuariocontroller.setUsuario(txtUsuario.getText());
@@ -329,7 +329,7 @@ public class PUsuarios extends javax.swing.JPanel {
       * is a void method that delete a record row from table users by selecting the id
       */
      void eliminarUsuario(){
-         FrmPrincipal principal = new FrmPrincipal();
+         FrmPrimerUso principal = new FrmPrimerUso();
          CUsuario usuario = new CUsuario();
          usuario.setId_usuario(Integer.parseInt(lblID.getText()));
          boolean respuesta= usuario.EliminarUsuarioController();
@@ -355,7 +355,7 @@ public class PUsuarios extends javax.swing.JPanel {
       * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table company.
       */
     void guardarEmpresa(){
-        FrmPrincipal principal = new FrmPrincipal();
+        FrmPrimerUso principal = new FrmPrimerUso();
          if (txtNombreC.getText().trim().isEmpty()|| txtNIT.getText().trim().isEmpty() || txtRepresentante.getText().trim().isEmpty() || txtNRC.getText().trim().isEmpty() || txtDireccion.getText().trim().isEmpty()) {     
              NotificacionError error = new NotificacionError(principal, true);
              error.CodigoError.setText("UH-E0025: ");
@@ -389,7 +389,7 @@ public class PUsuarios extends javax.swing.JPanel {
      * is a void method where the selected data row update determinated fields or the entire row in the table company.
      */
     void actualizarEmpresa(){
-        FrmPrincipal principal = new FrmPrincipal();
+        FrmPrimerUso principal = new FrmPrimerUso();
         CEmpresa empresacontroller = new CEmpresa();
         empresacontroller.setId_empresa(Integer.parseInt(lblIDC.getText()));
         empresacontroller.setNombreEmpresa(txtNombreC.getText());
@@ -421,7 +421,7 @@ public class PUsuarios extends javax.swing.JPanel {
      *  is a void method that delete a record row from table users by selecting the id
      */
     void eliminarEmpresa(){
-         FrmPrincipal principal = new FrmPrincipal();
+         FrmPrimerUso principal = new FrmPrimerUso();
          CEmpresa empresa = new CEmpresa();
          empresa.setId_empresa(Integer.parseInt(lblIDC.getText()));
          boolean respuesta= empresa.EliminarEmpresaController();
@@ -917,6 +917,7 @@ public class PUsuarios extends javax.swing.JPanel {
         txtDireccion.setBounds(270, 138, 230, 38);
 
         cmbTipoEmpresa.setBackground(new java.awt.Color(227, 209, 232));
+        cmbTipoEmpresa.setForeground(new java.awt.Color(132, 116, 161));
         cmbTipoEmpresa.setLabeText("");
         cmbTipoEmpresa.setPreferredSize(new java.awt.Dimension(230, 35));
         cmbTipoEmpresa.addItemListener(new java.awt.event.ItemListener() {

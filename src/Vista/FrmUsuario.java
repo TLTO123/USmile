@@ -32,9 +32,7 @@ import javax.swing.table.DefaultTableModel;
  */
 public class FrmUsuario extends javax.swing.JFrame {
     
-    PUsuarios usuario = new PUsuarios();
     DefaultTableModel modelo;
-     String secretKey = "SomosProgramadores";
      public static byte[] icono;
      private ImageIcon imgi;
     public static byte [] imagen;
@@ -53,7 +51,6 @@ public class FrmUsuario extends javax.swing.JFrame {
         modelo = new DefaultTableModel(null, TituloUsuarios);
         tbUsuarios.setModel(modelo);
         Cargartabla();
-
     }
     
     @Override
@@ -141,6 +138,11 @@ public class FrmUsuario extends javax.swing.JFrame {
         txtBuscarUsuario.setForeground(new java.awt.Color(47, 186, 181));
         txtBuscarUsuario.setCaretColor(new java.awt.Color(47, 186, 181));
         txtBuscarUsuario.setSelectionColor(new java.awt.Color(47, 186, 181));
+        txtBuscarUsuario.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBuscarUsuarioKeyReleased(evt);
+            }
+        });
 
         tbUsuarios.setBackground(new java.awt.Color(255, 255, 255));
         tbUsuarios.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
@@ -260,7 +262,7 @@ public class FrmUsuario extends javax.swing.JFrame {
             PUsuarios.cmbEmpleado.setSelectedIndex(empleado);
             cargarImagenUser();
             PUsuarios.btnGuardar.setEnabled(false);
-            FrmPrincipal principal = new FrmPrincipal();
+            FrmPrimerUso principal = new FrmPrimerUso();
              CUPreguntaUser pregunta = new CUPreguntaUser(principal, true);
              pregunta.setVisible(true);
              if (pregunta.eliminar==true) {
@@ -286,6 +288,23 @@ public class FrmUsuario extends javax.swing.JFrame {
              }           
         }
     }//GEN-LAST:event_tbUsuariosMouseClicked
+
+    private void txtBuscarUsuarioKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarUsuarioKeyReleased
+        // TODO add your handling code here:
+        CUsuario objUsuario = new CUsuario();
+        while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+        try {
+            ResultSet rs = objUsuario.SearchCrnt(txtBuscarUsuario.getText()+"%");
+            while (rs.next()) {
+                Object[] oValores = {rs.getInt("id_usuario"), rs.getString("usuario"), rs.getString("clave"), rs.getInt("id_estado_u"), rs.getInt("id_empresa"), rs.getInt("id_empleado"), rs.getString("imagen_usuario"), rs.getInt("intentos")};
+                modelo.addRow(oValores);
+            }
+        } catch (Exception e){
+            JOptionPane.showMessageDialog(null, "Error al cargar tabla");
+        }
+    }//GEN-LAST:event_txtBuscarUsuarioKeyReleased
 
     /**
      * @param args the command line arguments
@@ -328,7 +347,7 @@ public class FrmUsuario extends javax.swing.JFrame {
     private javax.swing.JPanel Contenedor;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane1;
-    private rojerusan.RSTableMetro tbUsuarios;
+    public static rojerusan.RSTableMetro tbUsuarios;
     private OtrasClases.JtextFieldPersonalizado txtBuscarUsuario;
     // End of variables declaration//GEN-END:variables
 }

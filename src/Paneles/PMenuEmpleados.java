@@ -26,6 +26,7 @@ public class PMenuEmpleados extends javax.swing.JPanel {
      */
     public PMenuEmpleados() {
         initComponents();
+        txtcambioTamanio.setText("Uhlelo");
         tipoFuente = new Fuentes();
         btnEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
         btnDentista.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
@@ -37,6 +38,7 @@ public class PMenuEmpleados extends javax.swing.JPanel {
     
     public PMenuEmpleados(int tamanio){
         initComponents();
+        txtcambioTamanio.setText("Uhlelo2");
         tipoFuente = new Fuentes();
         setJTexFieldChanged(txtcambioTamanio);
         tamanioPequenio();

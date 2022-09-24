@@ -5,6 +5,7 @@
  */
 package Vista;
 
+import Controlador.CConexion;
 import Controlador.CExpediente;
 import Controlador.CPaciente;
 import Notificaciones.CUPreguntaUser;
@@ -189,6 +190,11 @@ public class FrmPaciente extends javax.swing.JFrame {
         txtBuscarPaciente.setForeground(new java.awt.Color(47, 186, 181));
         txtBuscarPaciente.setCaretColor(new java.awt.Color(47, 186, 181));
         txtBuscarPaciente.setSelectionColor(new java.awt.Color(47, 186, 181));
+        txtBuscarPaciente.addKeyListener(new java.awt.event.KeyAdapter() {
+            public void keyReleased(java.awt.event.KeyEvent evt) {
+                txtBuscarPacienteKeyReleased(evt);
+            }
+        });
 
         tbPaciente.setBackground(new java.awt.Color(255, 255, 255));
         tbPaciente.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
@@ -356,6 +362,25 @@ public class FrmPaciente extends javax.swing.JFrame {
             
         }
     }//GEN-LAST:event_tbPacienteMouseClicked
+
+    private void txtBuscarPacienteKeyReleased(java.awt.event.KeyEvent evt) {//GEN-FIRST:event_txtBuscarPacienteKeyReleased
+        // TODO add your handling code here:
+        CPaciente objPaciente = new CPaciente();
+        CConexion conn = new CConexion();
+        while (modelo.getRowCount() > 0) {
+            modelo.removeRow(0);
+        }
+        try {
+            ResultSet rs = objPaciente.SearchCrnt(txtBuscarPaciente.getText()+"%");
+            while (rs.next()) {
+                Object[] oValores = {rs.getInt("id_pac"), rs.getString("nombres_pac"), rs.getString("apellidos_pac"), rs.getString("telefono_pac"), rs.getString("correo_pac"), rs.getString("nacimiento_pac"), rs.getString("direccion_pac"), rs.getString("DUI_pac"), rs.getString("genero"), rs.getString("estado_civil"),true,conn};
+                
+                modelo.addRow(oValores);
+            }
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error al cargar tabla");
+        }
+    }//GEN-LAST:event_txtBuscarPacienteKeyReleased
 
     /**
      * @param args the command line arguments

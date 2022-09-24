@@ -263,4 +263,16 @@ public class MUsuario {
         }
     }
     
+    public ResultSet SearchCrnt(String nombre, Connection con) {
+          try {
+            String query = "SELECT * FROM TbUsuarios WHERE usuario like(?)";
+            ps = con.prepareStatement(query);
+            ps.setString(1, nombre);
+            ResultSet rs = ps.executeQuery();
+            return rs;
+        } catch (Exception e) {
+            return  null;
+        }
+    }
+    
 }

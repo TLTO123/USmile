@@ -10,7 +10,7 @@ import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import OtrasClases.TextPrompt2;
-import Vista.FrmPrincipal;
+import Vista.FrmPrimerUso;
 import java.awt.event.ItemEvent;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -44,31 +44,31 @@ public class PFacturas extends javax.swing.JPanel {
     private int id_estado = 0;
     private int id_tipo_trabajo = 0;
     private int id_factura = 0;
+    Calendar c2 = new GregorianCalendar();
     
     /**
      * Creates new form PFacturas
      */
     public PFacturas() {
         initComponents();
-        fuentes();
-        textPrompt();
         CargarConsulta();
         CargarEstado();
         CargarTipoTrabajo();
         CargarFactura();
         String[] Facturas = {"N° de factura", "N° de consulta", "Monto total", "Estado", "Fecha"};
         modelo = new DefaultTableModel(null, Facturas);
-        tbFactura.setModel(modelo);
+        tbFacturas.setModel(modelo);
         cargarTabla();
         Calendar c2 = new GregorianCalendar();
         dcFecha.setCalendar(c2);
         dcFecha.setEnabled(false);
         String[] Detalle_Facturas = {"N° de factura", "Cantidad", "Tipo Trabajo", "IVA", "Total parcial", "Factura"};
         modelo2 = new DefaultTableModel(null, Detalle_Facturas);
-        tbFactura.setModel(modelo2);
+        tbDetalleFactura.setModel(modelo2);
         cargarTablaDetalle();
         dcFecha.setVisible(false);
         btnEliminar.setEnabled(false);
+        
     }
     
     void fuentes(){
@@ -154,7 +154,7 @@ public class PFacturas extends javax.swing.JPanel {
      * is a void method that loads data for the table "tbcitas" wich show the entire information of each query.
      */
     final void CargarConsulta() {
-        FrmPrincipal fac = new FrmPrincipal();
+        FrmPrimerUso fac = new FrmPrimerUso();
         Cfactura objfac = new Cfactura();
         myArrayList = new ArrayList();
         try {
@@ -186,7 +186,7 @@ public class PFacturas extends javax.swing.JPanel {
      * Is a void method that loads type of job into a combobox to select the required data 
      */
     final void CargarTipoTrabajo() {
-        FrmPrincipal fac = new FrmPrincipal();
+        FrmPrimerUso fac = new FrmPrimerUso();
         Cfactura objfac2 = new Cfactura();
         myArrayList2 = new ArrayList();
         try {
@@ -218,7 +218,7 @@ public class PFacturas extends javax.swing.JPanel {
      * Is a void method that loads bills into a combobox to select the required data 
      */
     final void CargarFactura() {
-        FrmPrincipal fac = new FrmPrincipal();
+        FrmPrimerUso fac = new FrmPrimerUso();
         Cfactura objfac2 = new Cfactura();
         myArrayList3 = new ArrayList();
         try {
@@ -247,7 +247,7 @@ public class PFacturas extends javax.swing.JPanel {
      * Is a void method that loads bill status into a combobox to select the required data 
      */
     final void CargarEstado() {
-        FrmPrincipal fac1 = new FrmPrincipal();
+        FrmPrimerUso fac1 = new FrmPrimerUso();
         Cfactura objfac1 = new Cfactura();
         myArrayList1 = new ArrayList();
         try {
@@ -282,14 +282,14 @@ public class PFacturas extends javax.swing.JPanel {
      */
     void CrearFactura() {
         if (txtMonto.getText().trim().isEmpty()) {
-            FrmPrincipal fac1 = new FrmPrincipal();
+            FrmPrimerUso fac1 = new FrmPrimerUso();
             NotificacionError error = new NotificacionError(fac1, true);
             error.CodigoError.setText("UH-E0025: ");
             error.texto.setText("Existen campos vacios, informacion incompleta");
             error.setVisible(true);
         } else {
             Cfactura add = new Cfactura();
-            add.id_consulta = (cmbNConsulta.getSelectedIndex());
+            add.id_consulta = (id_consulta);
             add.monto_total = txtMonto.getText();
             add.id_estado_factura = (cmbEstado.getSelectedIndex());
             Date date = dcFecha.getDate();
@@ -299,13 +299,13 @@ public class PFacturas extends javax.swing.JPanel {
             add.setFecha_factura(fecha);
             boolean respuesta = add.FechaController();
             if (respuesta == true) {
-                FrmPrincipal fac1 = new FrmPrincipal();
+                FrmPrimerUso fac1 = new FrmPrimerUso();
                 NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
                 gg.texto.setText("Factura generada exitosamente");
                 gg.setVisible(true);
                 limpiarCamposFactura();
             } else {
-                FrmPrincipal fac2 = new FrmPrincipal();
+                FrmPrimerUso fac2 = new FrmPrimerUso();
                 NotificacionError error = new NotificacionError(fac2, true);
                 error.CodigoError.setText("UH-E0022: ");
                 error.texto.setText("Ocurrio un error al generar la factura");
@@ -340,7 +340,7 @@ public class PFacturas extends javax.swing.JPanel {
      */
     void CrearDetalleFactura() {
         if (txtCantidad.getText().trim().isEmpty() || txtTotalParcial.getText().trim().isEmpty()) {
-            FrmPrincipal fac1 = new FrmPrincipal();
+            FrmPrimerUso fac1 = new FrmPrimerUso();
             NotificacionError error = new NotificacionError(fac1, true);
             error.CodigoError.setText("UH-E0025: ");
             error.texto.setText("Existen campos vacios, informacion incompleta");
@@ -357,14 +357,14 @@ public class PFacturas extends javax.swing.JPanel {
             add2.setTotal_parcial(total_parcial1);
             boolean respuesta2 = add2.DetalleFacturaControler();
             if (respuesta2 == true) {
-                FrmPrincipal fac1 = new FrmPrincipal();
+                FrmPrimerUso fac1 = new FrmPrimerUso();
                 NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
                 gg.texto.setText("El detalle de la factura se a generado exitosamente");
                 gg.setVisible(true);
                 cargarTablaDetalle();
                 limpiarCamposDetalleFac();
             } else {
-                FrmPrincipal fac2 = new FrmPrincipal();
+                FrmPrimerUso fac2 = new FrmPrimerUso();
                 NotificacionError error = new NotificacionError(fac2, true);
                 error.CodigoError.setText("UH-E0022: ");
                 error.texto.setText("Ocurrio un error al generar el detalle de la factura");
@@ -399,10 +399,10 @@ public class PFacturas extends javax.swing.JPanel {
         jLabel4 = new javax.swing.JLabel();
         jLabel5 = new javax.swing.JLabel();
         jScrollPane1 = new javax.swing.JScrollPane();
-        rSTableMetro1 = new rojerusan.RSTableMetro();
+        tbFacturas = new rojerusan.RSTableMetro();
         jPanel3 = new javax.swing.JPanel();
         jScrollPane2 = new javax.swing.JScrollPane();
-        tbFactura = new rojerusan.RSTableMetro();
+        tbDetalleFactura = new rojerusan.RSTableMetro();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
         panelRedondeado5 = new OtrasClases.PanelRedondeado();
         jLabel6 = new javax.swing.JLabel();
@@ -482,6 +482,7 @@ public class PFacturas extends javax.swing.JPanel {
 
         txtIDFactura.setBackground(new java.awt.Color(200, 240, 239));
         txtIDFactura.setForeground(new java.awt.Color(47, 186, 181));
+        txtIDFactura.setEnabled(false);
         txtIDFactura.setPreferredSize(new java.awt.Dimension(200, 35));
         panelRedondeado3.add(txtIDFactura, new org.netbeans.lib.awtextra.AbsoluteConstraints(466, 35, -1, -1));
 
@@ -522,7 +523,7 @@ public class PFacturas extends javax.swing.JPanel {
 
         jPanel2.add(panelRedondeado1);
 
-        rSTableMetro1.setModel(new javax.swing.table.DefaultTableModel(
+        tbFacturas.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -533,18 +534,18 @@ public class PFacturas extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        rSTableMetro1.setColorBackgoundHead(new java.awt.Color(47, 186, 181));
-        rSTableMetro1.setColorBordeFilas(new java.awt.Color(136, 201, 199));
-        rSTableMetro1.setColorBordeHead(new java.awt.Color(136, 201, 199));
-        rSTableMetro1.setColorFilasBackgound1(new java.awt.Color(200, 240, 239));
-        rSTableMetro1.setColorFilasBackgound2(new java.awt.Color(200, 240, 239));
-        rSTableMetro1.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
-        rSTableMetro1.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
-        rSTableMetro1.setColorSelBackgound(new java.awt.Color(47, 186, 181));
-        rSTableMetro1.setColorSelForeground(new java.awt.Color(0, 0, 0));
-        rSTableMetro1.setPreferredScrollableViewportSize(new java.awt.Dimension(950, 150));
-        rSTableMetro1.setPreferredSize(new java.awt.Dimension(400, 50));
-        jScrollPane1.setViewportView(rSTableMetro1);
+        tbFacturas.setColorBackgoundHead(new java.awt.Color(47, 186, 181));
+        tbFacturas.setColorBordeFilas(new java.awt.Color(136, 201, 199));
+        tbFacturas.setColorBordeHead(new java.awt.Color(136, 201, 199));
+        tbFacturas.setColorFilasBackgound1(new java.awt.Color(200, 240, 239));
+        tbFacturas.setColorFilasBackgound2(new java.awt.Color(200, 240, 239));
+        tbFacturas.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
+        tbFacturas.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
+        tbFacturas.setColorSelBackgound(new java.awt.Color(47, 186, 181));
+        tbFacturas.setColorSelForeground(new java.awt.Color(0, 0, 0));
+        tbFacturas.setPreferredScrollableViewportSize(new java.awt.Dimension(950, 150));
+        tbFacturas.setPreferredSize(new java.awt.Dimension(400, 50));
+        jScrollPane1.setViewportView(tbFacturas);
 
         jPanel2.add(jScrollPane1);
 
@@ -553,7 +554,7 @@ public class PFacturas extends javax.swing.JPanel {
         jPanel3.setBackground(new java.awt.Color(255, 255, 255));
         jPanel3.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 40, 40));
 
-        tbFactura.setModel(new javax.swing.table.DefaultTableModel(
+        tbDetalleFactura.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null},
                 {null, null, null, null},
@@ -564,23 +565,23 @@ public class PFacturas extends javax.swing.JPanel {
                 "Title 1", "Title 2", "Title 3", "Title 4"
             }
         ));
-        tbFactura.setColorBackgoundHead(new java.awt.Color(204, 171, 216));
-        tbFactura.setColorBordeFilas(new java.awt.Color(151, 73, 178));
-        tbFactura.setColorBordeHead(new java.awt.Color(151, 73, 178));
-        tbFactura.setColorFilasBackgound1(new java.awt.Color(230, 214, 234));
-        tbFactura.setColorFilasBackgound2(new java.awt.Color(230, 214, 234));
-        tbFactura.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
-        tbFactura.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
-        tbFactura.setColorSelBackgound(new java.awt.Color(151, 73, 178));
-        tbFactura.setColorSelForeground(new java.awt.Color(0, 0, 0));
-        tbFactura.setPreferredScrollableViewportSize(new java.awt.Dimension(600, 200));
-        tbFactura.setPreferredSize(new java.awt.Dimension(310, 64));
-        tbFactura.addMouseListener(new java.awt.event.MouseAdapter() {
+        tbDetalleFactura.setColorBackgoundHead(new java.awt.Color(204, 171, 216));
+        tbDetalleFactura.setColorBordeFilas(new java.awt.Color(151, 73, 178));
+        tbDetalleFactura.setColorBordeHead(new java.awt.Color(151, 73, 178));
+        tbDetalleFactura.setColorFilasBackgound1(new java.awt.Color(230, 214, 234));
+        tbDetalleFactura.setColorFilasBackgound2(new java.awt.Color(230, 214, 234));
+        tbDetalleFactura.setColorFilasForeground1(new java.awt.Color(0, 0, 0));
+        tbDetalleFactura.setColorFilasForeground2(new java.awt.Color(0, 0, 0));
+        tbDetalleFactura.setColorSelBackgound(new java.awt.Color(151, 73, 178));
+        tbDetalleFactura.setColorSelForeground(new java.awt.Color(0, 0, 0));
+        tbDetalleFactura.setPreferredScrollableViewportSize(new java.awt.Dimension(600, 200));
+        tbDetalleFactura.setPreferredSize(new java.awt.Dimension(310, 64));
+        tbDetalleFactura.addMouseListener(new java.awt.event.MouseAdapter() {
             public void mouseClicked(java.awt.event.MouseEvent evt) {
-                tbFacturaMouseClicked(evt);
+                tbDetalleFacturaMouseClicked(evt);
             }
         });
-        jScrollPane2.setViewportView(tbFactura);
+        jScrollPane2.setViewportView(tbDetalleFactura);
 
         jPanel3.add(jScrollPane2);
 
@@ -770,7 +771,7 @@ public class PFacturas extends javax.swing.JPanel {
         }
     }//GEN-LAST:event_cmbNFacturaItemStateChanged
 
-    private void tbFacturaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbFacturaMouseClicked
+    private void tbDetalleFacturaMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tbDetalleFacturaMouseClicked
         // TODO add your handling code here:
         if (evt.getClickCount() ==1) {
             JTable rcp =(JTable) evt.getSource();
@@ -786,7 +787,7 @@ public class PFacturas extends javax.swing.JPanel {
             btnGuardar.setEnabled(false);
             btnEliminar.setEnabled(true);
         }
-    }//GEN-LAST:event_tbFacturaMouseClicked
+    }//GEN-LAST:event_tbDetalleFacturaMouseClicked
 
     private void btnGuardarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnGuardarActionPerformed
         // TODO add your handling code here:
@@ -796,7 +797,7 @@ public class PFacturas extends javax.swing.JPanel {
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
         // TODO add your handling code here:
         if (txtIDFactura.getText().trim().isEmpty()) {
-            FrmPrincipal fac2 = new FrmPrincipal();
+            FrmPrimerUso fac2 = new FrmPrimerUso();
             NotificacionError error = new NotificacionError(fac2, true);
             error.CodigoError.setText("UH-E0022: ");
             error.texto.setText("Seleccione el registro");
@@ -806,7 +807,7 @@ public class PFacturas extends javax.swing.JPanel {
             objeliminar.setId_detalle_factura(Integer.parseInt(txtIDFactura.getText()));
             boolean valor = objeliminar.EliminarDetalleFactura();
             if (valor == true) {
-                FrmPrincipal fac1 = new FrmPrincipal();
+                FrmPrimerUso fac1 = new FrmPrimerUso();
                 NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
                 gg.texto.setText("El detalle de la factura se elimino exitosamente");
                 gg.setVisible(true);
@@ -814,7 +815,7 @@ public class PFacturas extends javax.swing.JPanel {
                 btnGuardar.setEnabled(true);
                  btnEliminar.setEnabled(false);
             }else{
-                FrmPrincipal fac2 = new FrmPrincipal();
+                FrmPrimerUso fac2 = new FrmPrimerUso();
                 NotificacionError error = new NotificacionError(fac2, true);
                 error.CodigoError.setText("UH-E0022: ");
                 error.texto.setText("Ocurrio un error al eliminar el detalle de la factura");
@@ -852,8 +853,8 @@ public class PFacturas extends javax.swing.JPanel {
     private OtrasClases.PanelRedondeado panelRedondeado5;
     private OtrasClases.PanelRedondeado panelRedondeado6;
     private OtrasClases.PanelRedondeado panelRedondeado7;
-    private rojerusan.RSTableMetro rSTableMetro1;
-    private rojerusan.RSTableMetro tbFactura;
+    private rojerusan.RSTableMetro tbDetalleFactura;
+    private rojerusan.RSTableMetro tbFacturas;
     private OtrasClases.JtextFieldPersonalizado txtCantidad;
     private OtrasClases.JtextFieldPersonalizado txtIDFactura;
     private OtrasClases.JtextFieldPersonalizado txtMonto;

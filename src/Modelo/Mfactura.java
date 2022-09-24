@@ -6,6 +6,7 @@
 package Modelo;
 
 import Notificaciones.NotificacionError;
+import Vista.FrmPrimerUso;
 import Vista.FrmPrincipal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -19,7 +20,7 @@ import javax.swing.JOptionPane;
  */
 public class Mfactura {
 
-    FrmPrincipal fac = new FrmPrincipal();
+    FrmPrimerUso fac = new FrmPrimerUso();
     private PreparedStatement ps;
 
     /**

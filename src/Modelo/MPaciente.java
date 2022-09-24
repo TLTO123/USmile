@@ -272,7 +272,7 @@ public class MPaciente {
          */
        public ResultSet obtenerUltimoIDIngresado(Connection con){
          try {
-             String query="SELECT ident_current('TbPacientes') as id_paciente";
+             String query="SELECT TOP 1 id_pac as 'id_paciente' FROM TbPacientes ORDER BY id_pac DESC";
              ps=con.prepareStatement(query);
              ResultSet rs =ps.executeQuery();
              return rs;
@@ -280,5 +280,19 @@ public class MPaciente {
             return null;
         }
     } 
+       
+     public ResultSet SearchCrnt(String nombre, Connection con) {
+        try {
+            String query = "SELECT * FROM vwPaciente WHERE nombres_pac like(?) or apellidos_pac like(?) or DUI_pac like(?)";
+            ps = con.prepareStatement(query);
+            ps.setString(1, nombre);
+            ps.setString(2, nombre);
+            ps.setString(3, nombre);
+            ResultSet rs = ps.executeQuery();
+            return rs;
+        } catch (Exception e) {
+            return  null;
+        }
+    }  
 
 }

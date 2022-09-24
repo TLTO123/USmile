@@ -315,5 +315,33 @@ public class MEmpleado {
            return false;
         }
     }
+     
+     public ResultSet SearchCrntEmp(String nombre, Connection con) {
+          try {
+            String query = "SELECT * FROM vwEmpleados2 WHERE nombres_empleado like(?) or apellidos_empleado like(?) or DUI_emp like(?) AND cargo='Secretaria/o' or cargo='Practicante'";
+            ps = con.prepareStatement(query);
+            ps.setString(1, nombre);
+            ps.setString(2, nombre);
+            ps.setString(3, nombre);
+            ResultSet rs = ps.executeQuery();
+            return rs;
+        } catch (Exception e) {
+            return  null;
+        }
+    }
+     
+      public ResultSet SearchCrntDent(String nombre, Connection con) {
+          try {
+            String query = "SELECT * FROM vwEmpleado WHERE nombres_empleado like(?) or apellidos_empleado like(?) or DUI_emp like(?)";
+            ps = con.prepareStatement(query);
+            ps.setString(1, nombre);
+            ps.setString(2, nombre);
+            ps.setString(3, nombre);
+            ResultSet rs = ps.executeQuery();
+            return rs;
+        } catch (Exception e) {
+            return  null;
+        }
+    }
 }
     

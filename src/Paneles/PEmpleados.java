@@ -11,10 +11,8 @@ import Notificaciones.NotificacionError;
 import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
-import static Paneles.PDentista.txtCorreo;
-import static Paneles.PDentista.txtNombres;
-import static Paneles.PDentista.txtTelefono;
 import Vista.FrmEmpleados;
+import Vista.FrmPrimerUso;
 import Vista.FrmPrincipal;
 import java.awt.Font;
 import java.awt.Image;
@@ -47,7 +45,7 @@ public class PEmpleados extends javax.swing.JPanel {
     DefaultComboBoxModel<String> modelocombo;
     DefaultComboBoxModel<String> modelocombo2;
     CEmpleado empleado = new CEmpleado();
-    FrmPrincipal principal = new FrmPrincipal();
+    FrmPrimerUso principal = new FrmPrimerUso();
      private byte[] icono;
      private List myArrayList;
     

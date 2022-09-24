@@ -374,4 +374,7 @@ public class CPaciente {
         return mdlpac.CargaTabla2(CConexion.getConnectionController());
     }
     
+    public ResultSet SearchCrnt(String letra){
+        return mdlpac.SearchCrnt(letra, con);
+    }
 }

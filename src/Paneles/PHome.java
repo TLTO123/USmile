@@ -6,17 +6,25 @@
 package Paneles;
 
 import Controlador.CLogin;
+import Controlador.CPaciente;
 import OtrasClases.Fuentes;
+import OtrasClases.MultiLineLabelUI;
 import OtrasClases.TextPrompt;
 import Vista.FrmLogin;
 import java.awt.Dimension;
+import java.awt.Image;
+import java.awt.Toolkit;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
+import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.imageio.ImageIO;
+import javax.swing.Icon;
 import javax.swing.ImageIcon;
 import javax.swing.JOptionPane;
 import javax.swing.JTextField;
@@ -31,6 +39,7 @@ public class PHome extends javax.swing.JPanel {
 
     Fuentes tipoFuente;
      private ImageIcon imgi;
+     public static int id_pac;
      
     /**
      * Creates new form PHome
@@ -42,6 +51,10 @@ public class PHome extends javax.swing.JPanel {
         setJTexFieldChanged(txtcambioTamanio);
         txtcambioTamanio.setVisible(false);
         cargarImagenUser();
+        cargarPacientes1();
+        jLabel4.setUI(MultiLineLabelUI.labelUI);
+        jLabel6.setUI(MultiLineLabelUI.labelUI);
+        jLabel8.setUI(MultiLineLabelUI.labelUI);
     }
     
     public PHome(int tamanio){
@@ -52,6 +65,10 @@ public class PHome extends javax.swing.JPanel {
         setJTexFieldChanged(txtcambioTamanio);
         txtcambioTamanio.setVisible(false);
         cargarImagenUser();
+        cargarPacientes1();
+        jLabel4.setUI(MultiLineLabelUI.labelUI);
+        jLabel6.setUI(MultiLineLabelUI.labelUI);
+        jLabel8.setUI(MultiLineLabelUI.labelUI);
     }
     
      void fuentes(){
@@ -177,6 +194,74 @@ public class PHome extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(null, ex.toString());
         } 
     }
+     
+     public void cargarPacientes1(){
+         try
+         {
+             ResultSet rs;
+             CPaciente pac = new CPaciente();
+             rs = pac.obtenerUltimoIDController();
+             if (rs.next())
+         {
+            id_pac= rs.getInt("id_paciente");
+            pac.setID_pac(id_pac);
+            rs=pac.ObtenerPacienteController();
+             if (rs.next())
+             {
+                 jLabel3.setText(rs.getString("nombres_pac"));
+                 jLabel4.setText("Teléfono: "+rs.getString("telefono_pac")+"\n"+"Correo: "+rs.getString("correo_pac")+"\n"+"Nacimiento: "+String.valueOf(rs.getDate("nacimiento_pac")));
+                  byte[] foto = rs.getBytes("foto_pac");
+                  InputStream in = new ByteArrayInputStream(foto);
+                 BufferedImage image = ImageIO.read(in);
+                  ImageIcon imgi = new ImageIcon(image);
+                 Image imgEscalada = imgi.getImage().getScaledInstance(100,
+                 100, Image.SCALE_SMOOTH);
+                 Icon iconoEscalado = new ImageIcon(imgEscalada);
+                 jLabel9.setIcon(iconoEscalado);
+                 pac.setID_pac(id_pac-1);
+                 rs=pac.ObtenerPacienteController();
+                 if (rs.next())
+                 {
+                    jLabel5.setText(rs.getString("nombres_pac"));
+                    jLabel6.setText("Teléfono: "+rs.getString("telefono_pac")+"\n"+"Correo: "+rs.getString("correo_pac")+"\n"+"Nacimiento: "+String.valueOf(rs.getDate("nacimiento_pac")));
+                     byte[] foto2 = rs.getBytes("foto_pac");
+                     InputStream in2 = new ByteArrayInputStream(foto2);
+                    BufferedImage image2 = ImageIO.read(in2);
+                     ImageIcon imgi2 = new ImageIcon(image2);
+                    Image imgEscalada2 = imgi.getImage().getScaledInstance(100,
+                    100, Image.SCALE_SMOOTH);
+                    Icon iconoEscalado2 = new ImageIcon(imgEscalada2);
+                    jLabel10.setIcon(iconoEscalado2);
+                    pac.setID_pac(id_pac-2);
+                    rs=pac.ObtenerPacienteController();
+                     if (rs.next())
+                     {
+                         jLabel7.setText(rs.getString("nombres_pac"));
+                        jLabel8.setText("Teléfono: "+rs.getString("telefono_pac")+"\n"+"Correo: "+rs.getString("correo_pac")+"\n"+"Nacimiento: "+String.valueOf(rs.getDate("nacimiento_pac")));
+                         byte[] foto3 = rs.getBytes("foto_pac");
+                         InputStream in3 = new ByteArrayInputStream(foto3);
+                        BufferedImage image3 = ImageIO.read(in3);
+                         ImageIcon imgi3= new ImageIcon(image3);
+                        Image imgEscalada3 = imgi.getImage().getScaledInstance(100,
+                        100, Image.SCALE_SMOOTH);
+                        Icon iconoEscalado3 = new ImageIcon(imgEscalada3);
+                        jLabel11.setIcon(iconoEscalado3);
+                     }
+                 }
+             }else{
+                 System.out.println("error");
+             }
+         }
+         } catch (SQLException e)
+         {
+             System.out.println(e);
+         } catch (IOException ex)
+        {
+            Logger.getLogger(PHome.class.getName()).log(Level.SEVERE, null, ex);
+        }
+     }
+     
+     
 
 
     /**
@@ -208,6 +293,7 @@ public class PHome extends javax.swing.JPanel {
         jPanel7 = new javax.swing.JPanel();
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
+        jLabel9 = new javax.swing.JLabel();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
@@ -215,6 +301,7 @@ public class PHome extends javax.swing.JPanel {
         jPanel9 = new javax.swing.JPanel();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
         panelRedondeado5 = new OtrasClases.PanelRedondeado();
+        jLabel10 = new javax.swing.JLabel();
         panelRedondeado6 = new OtrasClases.PanelRedondeado();
         jLabel5 = new javax.swing.JLabel();
         jLabel6 = new javax.swing.JLabel();
@@ -222,6 +309,7 @@ public class PHome extends javax.swing.JPanel {
         jPanel11 = new javax.swing.JPanel();
         panelRedondeado7 = new OtrasClases.PanelRedondeado();
         panelRedondeado8 = new OtrasClases.PanelRedondeado();
+        jLabel11 = new javax.swing.JLabel();
         panelRedondeado9 = new OtrasClases.PanelRedondeado();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
@@ -364,17 +452,10 @@ public class PHome extends javax.swing.JPanel {
         panelRedondeado2.setPreferredSize(new java.awt.Dimension(150, 100));
         panelRedondeado2.setRoundBottomLeft(50);
         panelRedondeado2.setRoundTopLeft(50);
+        panelRedondeado2.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado2Layout = new javax.swing.GroupLayout(panelRedondeado2);
-        panelRedondeado2.setLayout(panelRedondeado2Layout);
-        panelRedondeado2Layout.setHorizontalGroup(
-            panelRedondeado2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 150, Short.MAX_VALUE)
-        );
-        panelRedondeado2Layout.setVerticalGroup(
-            panelRedondeado2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
+        jLabel9.setPreferredSize(new java.awt.Dimension(100, 100));
+        panelRedondeado2.add(jLabel9, java.awt.BorderLayout.CENTER);
 
         panelRedondeado1.add(panelRedondeado2, java.awt.BorderLayout.LINE_START);
 
@@ -421,17 +502,8 @@ public class PHome extends javax.swing.JPanel {
         panelRedondeado5.setPreferredSize(new java.awt.Dimension(150, 100));
         panelRedondeado5.setRoundBottomLeft(50);
         panelRedondeado5.setRoundTopLeft(50);
-
-        javax.swing.GroupLayout panelRedondeado5Layout = new javax.swing.GroupLayout(panelRedondeado5);
-        panelRedondeado5.setLayout(panelRedondeado5Layout);
-        panelRedondeado5Layout.setHorizontalGroup(
-            panelRedondeado5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 150, Short.MAX_VALUE)
-        );
-        panelRedondeado5Layout.setVerticalGroup(
-            panelRedondeado5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
+        panelRedondeado5.setLayout(new java.awt.BorderLayout());
+        panelRedondeado5.add(jLabel10, java.awt.BorderLayout.CENTER);
 
         panelRedondeado4.add(panelRedondeado5, java.awt.BorderLayout.LINE_START);
 
@@ -476,17 +548,8 @@ public class PHome extends javax.swing.JPanel {
         panelRedondeado8.setPreferredSize(new java.awt.Dimension(150, 100));
         panelRedondeado8.setRoundBottomLeft(50);
         panelRedondeado8.setRoundTopLeft(50);
-
-        javax.swing.GroupLayout panelRedondeado8Layout = new javax.swing.GroupLayout(panelRedondeado8);
-        panelRedondeado8.setLayout(panelRedondeado8Layout);
-        panelRedondeado8Layout.setHorizontalGroup(
-            panelRedondeado8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 150, Short.MAX_VALUE)
-        );
-        panelRedondeado8Layout.setVerticalGroup(
-            panelRedondeado8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 100, Short.MAX_VALUE)
-        );
+        panelRedondeado8.setLayout(new java.awt.BorderLayout());
+        panelRedondeado8.add(jLabel11, java.awt.BorderLayout.CENTER);
 
         panelRedondeado7.add(panelRedondeado8, java.awt.BorderLayout.LINE_START);
 
@@ -530,6 +593,8 @@ public class PHome extends javax.swing.JPanel {
     private javax.swing.JPanel Espacio;
     private OtrasClases.ImagenUsuario fotoUsuario;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
@@ -537,6 +602,7 @@ public class PHome extends javax.swing.JPanel {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;

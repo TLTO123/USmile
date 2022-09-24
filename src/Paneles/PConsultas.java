@@ -9,7 +9,7 @@ import Notificaciones.NotificacionCorrecta;
 import Notificaciones.NotificacionError;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
-import Vista.FrmPrincipal;
+import Vista.FrmPrimerUso;
 import java.awt.event.ItemEvent;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -28,7 +28,7 @@ public class PConsultas extends javax.swing.JPanel {
 
        Fuentes tipoFuente;
        DefaultTableModel modelo;
-    FrmPrincipal principal = new FrmPrincipal();
+       FrmPrimerUso principal = new FrmPrimerUso();
     
     /**
      * Creates new form PConsultas
@@ -56,6 +56,8 @@ public class PConsultas extends javax.swing.JPanel {
         btnLimpiar.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         lblD.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));    
         jLabel1.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));        
+        cmbExpediente.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
+        cmbCita.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
         txtMotivo.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 15));
     }
     
@@ -133,7 +135,7 @@ public class PConsultas extends javax.swing.JPanel {
      * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table queries.
      */
     void guardarConsultas(){
-        FrmPrincipal pacientes = new FrmPrincipal();
+        FrmPrimerUso pacientes = new FrmPrimerUso();
         if (txtMotivo.getText().isEmpty() || cmbCita.getSelectedIndex()==0 || cmbExpediente.getSelectedIndex()==0) {
             NotificacionError error = new NotificacionError(pacientes, true);
             error.CodigoError.setText("UH-E0025: ");
@@ -162,7 +164,7 @@ public class PConsultas extends javax.swing.JPanel {
      */
     void actualizarConsulta(){
         if (txtMotivo.getText().isEmpty() || cmbCita.getSelectedIndex()==0 || cmbExpediente.getSelectedIndex()==0) {
-            FrmPrincipal consultas = new FrmPrincipal();
+            FrmPrimerUso consultas = new FrmPrimerUso();
             NotificacionError error = new NotificacionError(consultas, true);
             error.CodigoError.setText("UH-E0025: ");
             error.texto.setText("No se permiten campos vacíos, favor llenar todos los campos. ");
@@ -375,6 +377,7 @@ public class PConsultas extends javax.swing.JPanel {
         panelRedondeado5.add(txtMotivo);
 
         cmbExpediente.setBackground(new java.awt.Color(200, 240, 239));
+        cmbExpediente.setForeground(new java.awt.Color(47, 186, 181));
         cmbExpediente.setLabeText("");
         cmbExpediente.setPreferredSize(new java.awt.Dimension(500, 35));
         cmbExpediente.addItemListener(new java.awt.event.ItemListener() {
@@ -386,6 +389,7 @@ public class PConsultas extends javax.swing.JPanel {
 
         cmbCita.setBackground(new java.awt.Color(200, 240, 239));
         cmbCita.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        cmbCita.setForeground(new java.awt.Color(47, 186, 181));
         cmbCita.setLabeText("");
         cmbCita.setPreferredSize(new java.awt.Dimension(500, 35));
         cmbCita.addItemListener(new java.awt.event.ItemListener() {

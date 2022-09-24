@@ -34,6 +34,8 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
         tipoFuente = new Fuentes();
         texto.setFont(tipoFuente.fuente(tipoFuente.InterRegular, 0, 14));
     }
+    
+    
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -138,7 +140,7 @@ public class NotificacionCorrecta extends javax.swing.JDialog {
 
     private void btnOKMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnOKMouseClicked
         // TODO add your handling code here:
-        this.setVisible(false);
+        this.dispose();
     }//GEN-LAST:event_btnOKMouseClicked
 
     /**
