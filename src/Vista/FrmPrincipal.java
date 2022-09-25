@@ -124,6 +124,12 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 iconLabels(iconConfig, "/Imagenes/confiAzul.png");
                 iconLabels(jLabel24, "/Imagenes/exit.png");
                 break;
+            case 9:
+                obtenerCargoGrande();
+                iconLabels(jLabel4, "/Imagenes/Rectangle 57.png");
+                iconLabels(iconAcercaDe, "/Imagenes/information-circle azul.png");
+                iconLabels(jLabel24, "/Imagenes/exit.png");
+                break;
             default:
                 obtenerCargoGrande();
                 iconLabels(jLabel4, "/Imagenes/Rectangle 57.png");
@@ -187,8 +193,14 @@ public class FrmPrincipal extends javax.swing.JFrame {
       iconConfig.setHorizontalAlignment(iconConfig.CENTER);
       lblConfiguracion.setHorizontalAlignment(lblConfiguracion.LEFT);
       lblConfiguracion.setBounds(90,0,141, 48);
+      /*Acerca de*/
+      AcercaDe.setBounds(0,442,232,48);
+      iconAcercaDe.setBounds(5, 0, 45, 48);
+      iconAcercaDe.setHorizontalAlignment(iconAcercaDe.CENTER);
+      lblAcercaDe.setHorizontalAlignment(lblAcercaDe.LEFT);
+      lblAcercaDe.setBounds(90,0,141, 48);
       /*Cerrar sesion*/
-      CerrarSesion.setBounds(0, 491, CerrarSesion.getWidth(), CerrarSesion.getHeight());
+      CerrarSesion.setBounds(0, 520, CerrarSesion.getWidth(), CerrarSesion.getHeight());
       jLabel24.setBounds(5, 0, 45, 48);
       jLabel24.setHorizontalAlignment(jLabel24.CENTER);
       lblCerrarSesion.setHorizontalAlignment(lblCerrarSesion.LEFT);
@@ -257,6 +269,11 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 iconLabels(iconConfig, "/Imagenes/Rectangle 52Azul.png");
                 iconLabels(jLabel24, "/Imagenes/exit (1).png");
                 break;
+            case 9:
+                obtenerCargoPequenio();
+                iconLabels(jLabel4, "/Imagenes/Rectangle 57_1.png");
+                iconLabels(iconAcercaDe, "/Imagenes/information-circle azulP.png");
+                iconLabels(jLabel24, "/Imagenes/exit (1).png");
             default:
                 obtenerCargoPequenio();
                 iconLabels(jLabel4, "/Imagenes/Rectangle 57_1.png");
@@ -320,8 +337,14 @@ public class FrmPrincipal extends javax.swing.JFrame {
       iconConfig.setHorizontalAlignment(iconConfig.CENTER);
       lblConfiguracion.setHorizontalAlignment(lblConfiguracion.CENTER);
       lblConfiguracion.setBounds(62,0,90, 40);
+      /*Acerca de*/
+      AcercaDe.setBounds(0,370,164,41);
+      iconAcercaDe.setBounds(0, 0, 60, 40);
+      iconAcercaDe.setHorizontalAlignment(iconAcercaDe.CENTER);
+      lblAcercaDe.setHorizontalAlignment(lblAcercaDe.CENTER);
+      lblAcercaDe.setBounds(62,0,90, 40);
       /*Cerrar sesion*/
-      CerrarSesion.setBounds(0, 420, CerrarSesion.getWidth(), CerrarSesion.getHeight());
+      CerrarSesion.setBounds(0, 425, CerrarSesion.getWidth(), CerrarSesion.getHeight());
       jLabel24.setBounds(0, 0, 60, 40);
       jLabel24.setHorizontalAlignment(jLabel24.CENTER);
       lblCerrarSesion.setHorizontalAlignment(lblCerrarSesion.CENTER);
@@ -358,6 +381,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
             lblUsuarios.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
             lblConfiguracion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
             lblCerrarSesion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
+            lblAcercaDe.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 16));
          }else{
            lblHome.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
            lblEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
@@ -369,6 +393,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
             lblUsuarios.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
             lblConfiguracion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
             lblCerrarSesion.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
+            lblAcercaDe.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
          } 
      } 
     
@@ -483,6 +508,16 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 cargo=rs.getInt("id_cargo");  
                 switch(cargo){
                     case 1:
+                        iconLabels(iconPacientes, "/Imagenes/Rectangle 24_1.png");
+                        iconLabels(iconExpedientes, "/Imagenes/Rectangle 28_1.png");
+                        iconLabels(iconHome, "/Imagenes/Rectangle 47Blanco.png");
+                        iconLabels(iconAgenda, "/Imagenes/Rectangle 50_1.png");
+                        iconLabels(iconConsultas, "/Imagenes/Rectangle 43_1.png");
+                        iconLabels(iconFacturas, "/Imagenes/cart.png");
+                        iconLabels(iconConfig, "/Imagenes/Rectangle 52_1.png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle blancoP.png");
+                        iconLabels(iconEmpleados, "/Imagenes/Rectangle 48_1.png");
+                        iconLabels(iconUsuarios, "/Imagenes/Rectangle 51_1.png");
                         break;
                     case 2:
                         iconLabels(iconPacientes, "/Imagenes/Rectangle 24_1.png");
@@ -492,6 +527,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                         iconLabels(iconConsultas, "/Imagenes/Rectangle 43_1.png");
                         iconLabels(iconFacturas, "/Imagenes/cart.png");
                         iconLabels(iconConfig, "/Imagenes/Rectangle 52_1.png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle blancoP.png");
                         iconLabels(jLabel24, "/Imagenes/exit (1).png");
                         iconEmpleados.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/icono empleados gris.png")));
                         lblEmpleado.setForeground(Color.lightGray);
@@ -505,6 +541,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                         iconLabels(iconConfig, "/Imagenes/Rectangle 52_1.png");
                         iconLabels(iconHome, "/Imagenes/Rectangle 47Blanco.png");
                         iconLabels(iconPacientes, "/Imagenes/Rectangle 24_1.png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle blancoP.png");
                         lblUsuarios.setForeground(Color.lightGray);
                         iconUsuarios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51 gris.png")));
                         lblAgenda.setForeground(Color.lightGray);
@@ -519,6 +556,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                         iconLabels(iconConfig, "/Imagenes/Rectangle 52_1.png");
                         iconLabels(iconHome, "/Imagenes/Rectangle 47Blanco.png");
                         iconLabels(iconPacientes, "/Imagenes/Rectangle 24_1.png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle blancoP.png");
                         iconEmpleados.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/icono empleados gris.png")));
                         lblEmpleado.setForeground(Color.lightGray);
                         iconUsuarios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51 gris.png")));
@@ -546,6 +584,17 @@ public class FrmPrincipal extends javax.swing.JFrame {
                 cargo=rs.getInt("id_cargo");  
                 switch(cargo){
                     case 1:
+                        iconLabels(iconPacientes, "/Imagenes/Rectangle 24.png");
+                        iconLabels(iconExpedientes, "/Imagenes/Rectangle 28.png");
+                        iconLabels(iconAgenda, "/Imagenes/Rectangle 50.png");
+                        iconLabels(iconConsultas, "/Imagenes/Rectangle 43.png");
+                        iconLabels(iconFacturas, "/Imagenes/cart (1).png");
+                        iconLabels(iconHome, "/Imagenes/HomeBlanco.png");
+                        iconLabels(iconConfig, "/Imagenes/Rectangle 52.png");
+                        iconLabels(jLabel24, "/Imagenes/exit.png");
+                        iconLabels(iconEmpleados, "/Imagenes/Rectangle 48.png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle.png");
+                        iconLabels(iconUsuarios, "/Imagenes/Rectangle 51.png");
                         break;
                     case 2:
                         iconLabels(iconPacientes, "/Imagenes/Rectangle 24.png");
@@ -556,6 +605,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                         iconLabels(iconHome, "/Imagenes/HomeBlanco.png");
                         iconLabels(iconConfig, "/Imagenes/Rectangle 52.png");
                         iconLabels(jLabel24, "/Imagenes/exit.png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle.png");
                         iconEmpleados.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 48GrandeGris.png")));
                         lblEmpleado.setForeground(Color.lightGray);
                         iconUsuarios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51GrandeGris.png")));
@@ -569,6 +619,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                         iconLabels(iconConfig, "/Imagenes/Rectangle 52.png");
                         iconLabels(jLabel24, "/Imagenes/exit.png");
                         iconLabels(iconFacturas, "/Imagenes/cart (1).png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle.png");
                         lblUsuarios.setForeground(Color.lightGray);
                         iconUsuarios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51GrandeGris.png")));
                         lblAgenda.setForeground(Color.lightGray);
@@ -584,6 +635,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
                         iconLabels(jLabel24, "/Imagenes/exit.png");
                         iconLabels(iconAgenda, "/Imagenes/Rectangle 50.png");
                         iconLabels(iconConsultas, "/Imagenes/Rectangle 43.png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle.png");
                         iconEmpleados.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 48GrandeGris.png")));
                         lblEmpleado.setForeground(Color.lightGray);
                         iconUsuarios.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/Rectangle 51GrandeGris.png")));
@@ -750,6 +802,19 @@ public class FrmPrincipal extends javax.swing.JFrame {
          }
          
      }
+     
+     void AcercaDeAzul(){
+         Color color1= new Color(41,186,181);
+         AcercaDe.setBackground(color1);
+         lblAcercaDe.setForeground(Color.white);
+         if (restaurarPantalla==false)
+         {
+             iconAcercaDe.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/information-circle.png")));
+         }else{
+             iconAcercaDe.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/information-circle blancoP.png")));
+         }
+         
+     }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -796,6 +861,9 @@ public class FrmPrincipal extends javax.swing.JFrame {
         CerrarSesion = new javax.swing.JPanel();
         jLabel24 = new javax.swing.JLabel();
         lblCerrarSesion = new javax.swing.JLabel();
+        AcercaDe = new javax.swing.JPanel();
+        iconAcercaDe = new javax.swing.JLabel();
+        lblAcercaDe = new javax.swing.JLabel();
         ContenedorGrande = new javax.swing.JPanel();
         BarraMenu = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
@@ -1124,7 +1192,31 @@ public class FrmPrincipal extends javax.swing.JFrame {
         lblCerrarSesion.setBounds(90, 0, 141, 48);
 
         OpcionesMenu.add(CerrarSesion);
-        CerrarSesion.setBounds(0, 491, 232, 48);
+        CerrarSesion.setBounds(0, 530, 232, 48);
+
+        AcercaDe.setBackground(new java.awt.Color(47, 186, 181));
+        AcercaDe.setPreferredSize(new java.awt.Dimension(232, 48));
+        AcercaDe.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                AcercaDeMouseClicked(evt);
+            }
+        });
+        AcercaDe.setLayout(null);
+
+        iconAcercaDe.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        iconAcercaDe.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/information-circle.png"))); // NOI18N
+        iconAcercaDe.setPreferredSize(new java.awt.Dimension(45, 48));
+        AcercaDe.add(iconAcercaDe);
+        iconAcercaDe.setBounds(5, 0, 45, 48);
+
+        lblAcercaDe.setForeground(new java.awt.Color(255, 255, 255));
+        lblAcercaDe.setText("Acerca de");
+        lblAcercaDe.setPreferredSize(new java.awt.Dimension(141, 48));
+        AcercaDe.add(lblAcercaDe);
+        lblAcercaDe.setBounds(90, 0, 141, 48);
+
+        OpcionesMenu.add(AcercaDe);
+        AcercaDe.setBounds(0, 442, 232, 48);
 
         javax.swing.GroupLayout MenuContenedorLayout = new javax.swing.GroupLayout(MenuContenedor);
         MenuContenedor.setLayout(MenuContenedorLayout);
@@ -1392,6 +1484,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
         if (restaurarPantalla==false)
         {
             new CambiaPanel(ContenedorPaneles, new Paneles.PMenuEmpleados());
@@ -1425,6 +1518,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
         if (restaurarPantalla==false)
         {
                     new CambiaPanel(ContenedorPaneles, new Paneles.PHome());
@@ -1459,6 +1553,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
         new CambiaPanel(ContenedorPaneles, new Paneles.PPacientes());
         PanelSuperiorBlanco();
         menuSeleccion=2;
@@ -1486,6 +1581,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
         new CambiaPanel(ContenedorPaneles, new Paneles.PExpedientes());
         PanelSuperiorBlanco();
         menuSeleccion=3;
@@ -1516,6 +1612,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
         new CambiaPanel(ContenedorPaneles, new Paneles.PAgenda());
         PanelSuperiorBlanco();
         menuSeleccion=4;}
@@ -1546,6 +1643,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
         new CambiaPanel(ContenedorPaneles, new Paneles.PConsultas());
         PanelSuperiorBlanco();
         menuSeleccion=5;}
@@ -1576,6 +1674,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
         new CambiaPanel(ContenedorPaneles, new Paneles.PFacturas());
         PanelSuperiorBlanco();     
         menuSeleccion=6;}
@@ -1606,6 +1705,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         FacturasAzul();
         ConfiguracionAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
          new CambiaPanel(ContenedorPaneles, new Paneles.PUsuarios());
         PanelSuperiorBlanco();        
         menuSeleccion=7;}
@@ -1633,6 +1733,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
         FacturasAzul();
         UsuariosAzul();
         CerrarSesionAzul();
+        AcercaDeAzul();
         menuSeleccion=8;
     }//GEN-LAST:event_ConfiguracionMouseClicked
 
@@ -1661,6 +1762,32 @@ public class FrmPrincipal extends javax.swing.JFrame {
         login.setVisible(true);
         this.dispose();
     }//GEN-LAST:event_CerrarSesionMouseClicked
+
+    private void AcercaDeMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_AcercaDeMouseClicked
+        // TODO add your handling code here:
+        menupanel=false;
+        AcercaDe.setBackground(Color.white);
+        Color color1= new Color(41,186,181);
+        if (restaurarPantalla==false)
+        {
+            iconAcercaDe.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/information-circle azul.png")));
+        }else{
+            iconAcercaDe.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/information-circle azulP.png")));
+        }
+        
+        lblAcercaDe.setForeground(color1);
+        HomeAzul();
+        EmpleadosAzul();
+        PacientesAzul();
+        ExpedientesAzul();
+        AgendaAzul();
+        ConsultaAzul();
+        FacturasAzul();
+        UsuariosAzul();
+        CerrarSesionAzul();
+        ConfiguracionAzul();
+        menuSeleccion=9;
+    }//GEN-LAST:event_AcercaDeMouseClicked
 
     /**
      * @param args the command line arguments
@@ -1698,6 +1825,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel AcercaDe;
     private javax.swing.JPanel Agenda;
     private javax.swing.JPanel BarraMenu;
     private javax.swing.JPanel Cerrar;
@@ -1719,6 +1847,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private javax.swing.JPanel OpcionesMenu;
     private javax.swing.JPanel Pacientes;
     private javax.swing.JPanel Usuarios;
+    private javax.swing.JLabel iconAcercaDe;
     private javax.swing.JLabel iconAgenda;
     private javax.swing.JLabel iconConfig;
     private javax.swing.JLabel iconConsultas;
@@ -1733,6 +1862,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel24;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel jPanel1;
+    private javax.swing.JLabel lblAcercaDe;
     private javax.swing.JLabel lblAgenda;
     private javax.swing.JLabel lblCerrar;
     private javax.swing.JLabel lblCerrarSesion;

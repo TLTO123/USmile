@@ -174,4 +174,16 @@ public class CCitas {
         return mcita.obtenerCita(id_cita, con);
     }
     
+    public ResultSet obtenerNCitasHoyController(){
+        return mcita.obtenerNCitasHoy(con);
+    }
+    
+    public ResultSet obtenerNCitasAyerController(){
+        return mcita.obtenerNCitasAyer(con);
+    }
+    
+    public ResultSet obtenerNCitasAnteayerController(){
+        return mcita.obtenerNCitasAnteayer(con);
+    }
+    
 }

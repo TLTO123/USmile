@@ -36,6 +36,7 @@ public class MCitas {
         }
     }
     
+    
     /**
      * IS a Boolean method that insert by sql server query data into the appointment table 
      * @param fecha
@@ -142,6 +143,42 @@ public class MCitas {
             return rs;
         } catch (Exception e) {
             JOptionPane.showMessageDialog(null, "Error al cargar tabla");
+            return null;
+        }
+    }
+    
+    public ResultSet obtenerNCitasHoy(Connection con) {
+        try {
+            String query = "select count(id_cita) as 'N Citas' from TbCitas where fecha_cita=CONVERT (date, SYSDATETIME())";
+            ps = con.prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            return rs;
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.toString());
+            return null;
+        }
+    }
+    
+     public ResultSet obtenerNCitasAyer(Connection con) {
+        try {
+            String query = "SELECT count(id_cita) as 'N Citas' from TbCitas where fecha_cita= CONVERT(VARCHAR, DATEADD(d,-1,GETDATE()), 110)";
+            ps = con.prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            return rs;
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.toString());
+            return null;
+        }
+    }
+     
+     public ResultSet obtenerNCitasAnteayer(Connection con) {
+        try {
+            String query = "SELECT count(id_cita) as 'N Citas' from TbCitas where fecha_cita= CONVERT(VARCHAR, DATEADD(d,-2,GETDATE()), 110)";
+            ps = con.prepareStatement(query);
+            ResultSet rs = ps.executeQuery();
+            return rs;
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, e.toString());
             return null;
         }
     }

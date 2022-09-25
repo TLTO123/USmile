@@ -59,6 +59,7 @@ public class PDentista extends javax.swing.JPanel {
         initComponents();
         fuentes();
         textPrompt();
+        txtcambioTamanio.setText("Uhlelo");
         setJTexFieldChanged(txtcambioTamanio);
         txtcambioTamanio.setVisible(false);
         CargarComboGenero();
@@ -72,7 +73,7 @@ public class PDentista extends javax.swing.JPanel {
         initComponents();
         fuentesPequenio();
         textPrompt();
-        TamanioPequenio();
+        txtcambioTamanio.setText("Uhlelo2");
         setJTexFieldChanged(txtcambioTamanio);
         txtcambioTamanio.setVisible(false);
         CargarComboGenero();
@@ -919,6 +920,7 @@ public class PDentista extends javax.swing.JPanel {
 
     private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
         // TODO add your handling code here:
+        System.out.println(txtcambioTamanio.getText());
         if (txtcambioTamanio.getText()=="Uhlelo")
         {
             new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PMenuEmpleados());

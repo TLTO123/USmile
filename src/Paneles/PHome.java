@@ -5,18 +5,22 @@
  */
 package Paneles;
 
+import Controlador.CCitas;
 import Controlador.CLogin;
 import Controlador.CPaciente;
+import Graficos.Chart;
+import Graficos.LineChart;
+import Graficos.ModelChart;
 import OtrasClases.Fuentes;
 import OtrasClases.MultiLineLabelUI;
 import OtrasClases.TextPrompt;
 import Vista.FrmLogin;
+import com.mxrck.autocompleter.TextAutoCompleter;
+import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Image;
-import java.awt.Toolkit;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
-import java.io.FileInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.sql.ResultSet;
@@ -40,6 +44,19 @@ public class PHome extends javax.swing.JPanel {
     Fuentes tipoFuente;
      private ImageIcon imgi;
      public static int id_pac;
+     int NcitasHoy;
+     int NcitasAyer;
+     int NcitasAnteayer;
+     private TextAutoCompleter ac;
+    Chart chart1 = new Chart();
+    Chart chart = new Chart();
+    LineChart lineChart = new LineChart();
+    CLogin clogin = new CLogin();
+     
+    @Override
+    public boolean imageUpdate(Image img, int infoflags, int x, int y, int w, int h) {
+        return super.imageUpdate(img, infoflags, x, y, w, h); // Generated from nbfs://nbhost/SystemFileSystem/Templates/Classes/Code/OverriddenMethodBody
+    }
      
     /**
      * Creates new form PHome
@@ -48,13 +65,23 @@ public class PHome extends javax.swing.JPanel {
         initComponents();
         fuentes();
         TextPrompt ph2 = new TextPrompt("Buscar...", txtBuscar);
+        ac = new TextAutoCompleter(txtBuscar);
+        ac.addItem("Pacientes");
+        ac.addItem("Citas");
+        ac.addItem("Empleados");
+        ac.addItem("Usuarios");
         setJTexFieldChanged(txtcambioTamanio);
+        setBuscadorChanged(txtBuscar);
         txtcambioTamanio.setVisible(false);
         cargarImagenUser();
         cargarPacientes1();
         jLabel4.setUI(MultiLineLabelUI.labelUI);
         jLabel6.setUI(MultiLineLabelUI.labelUI);
         jLabel8.setUI(MultiLineLabelUI.labelUI);
+        obtenerNCitas();
+        init();
+        lblBienvenida.setText("Bienvenido "+clogin.getUsuario());
+//        cargarGraficoCitas();
     }
     
     public PHome(int tamanio){
@@ -69,6 +96,7 @@ public class PHome extends javax.swing.JPanel {
         jLabel4.setUI(MultiLineLabelUI.labelUI);
         jLabel6.setUI(MultiLineLabelUI.labelUI);
         jLabel8.setUI(MultiLineLabelUI.labelUI);
+        cargarGraficoCitas();
     }
     
      void fuentes(){
@@ -82,6 +110,7 @@ public class PHome extends javax.swing.JPanel {
          jLabel6.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
          jLabel7.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
          jLabel8.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 14));
+         lblTituloGrafico.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 12));
      }
      
      void fuentesPequenio(){
@@ -261,8 +290,148 @@ public class PHome extends javax.swing.JPanel {
         }
      }
      
+     void obtenerNCitas(){
+         try{
+             CCitas citas = new CCitas();
+             ResultSet rs;
+             rs=citas.obtenerNCitasHoyController();
+             if (rs.next())
+             {
+                 NcitasHoy=rs.getInt("N Citas");
+                 rs=citas.obtenerNCitasAyerController();
+                 if (rs.next())
+                 {
+                     NcitasAyer=rs.getInt("N Citas");
+                     rs=citas.obtenerNCitasAnteayerController();
+                     if (rs.next())
+                     {
+                         NcitasAnteayer=rs.getInt("N Citas");
+                     }else{
+                         System.out.println("error");
+                     }
+                 }else{
+                     System.out.println("error");
+                 }
+             }else{
+                 System.out.println("error");
+             }
+         }catch(SQLException e){
+             System.out.println(e);
+         }
+     }
      
+     void cargarGraficoCitas(){
+        lblTituloGrafico.setText("N° de citas");
+        jPanel12.add(chart1);
+        jPanel12.revalidate();
+        jPanel12.repaint();
+        chart1.start();
+     }
+     
+     void cargarGraficoPacientes(){
+        lblTituloGrafico.setText("Pacientes");
+        jPanel12.add(chart);
+        jPanel12.revalidate();
+        jPanel12.repaint();
+        chart.start();
+     }
+     
+     void cargarGraficoEmpleados(){
+         lblTituloGrafico.setText("Empleados");
+         jPanel12.add(lineChart);
+         jPanel12.revalidate();
+         jPanel12.repaint();
+        lineChart.start();
+     }
+     
+     
+     private void setBuscadorChanged(JTextField txt)
+    {
+        DocumentListener documentListener = new DocumentListener() {
 
+        @Override
+        public void changedUpdate(DocumentEvent documentEvent) {
+            printItBuscador(documentEvent);
+        }
+
+        @Override
+        public void insertUpdate(DocumentEvent documentEvent) {
+            printItBuscador(documentEvent);
+        }
+
+        @Override
+        public void removeUpdate(DocumentEvent documentEvent) {
+            printItBuscador(documentEvent);
+        }
+        };
+        txt.getDocument().addDocumentListener(documentListener);
+
+    }
+     
+     void init(){
+        chart1.addLegend("Citas de hoy", new Color(0, 31, 78),new Color(0, 31, 78));
+        chart1.addLegend("Citas de ayer", new Color(46, 52, 119), new Color(46, 52, 119));
+        chart1.addLegend("Citas de anteayer", new Color(93, 72, 159), new Color(93, 72, 159));
+        chart1.addData(new ModelChart("Hoy", new double[]{NcitasHoy,0,0}));
+        chart1.addData(new ModelChart("Ayer", new double[]{0,NcitasAyer,0}));
+        chart1.addData(new ModelChart("Anteayer", new double[]{0,0,NcitasAnteayer}));
+        chart.addLegend("paciente 1", new Color(0, 31, 78),new Color(0, 31, 78));
+        chart.addLegend("paciente 2", new Color(46, 52, 119), new Color(46, 52, 119));
+        chart.addLegend("paciente 3", new Color(93, 72, 159), new Color(93, 72, 159));
+        chart.addData(new ModelChart("prueba", new double[]{80,90,30,80,90,30}));
+        chart.addData(new ModelChart("prueba 2", new double[]{30,100,90,80,90,30}));
+        chart.addData(new ModelChart("prueba 3", new double[]{20,70,200,80,90,30}));
+        lineChart.addLegend("Income", new Color(12, 84, 175), new Color(0, 108, 247));
+        lineChart.addLegend("Expense", new Color(54, 4, 143), new Color(104, 49, 200));
+        lineChart.addLegend("Profit", new Color(5, 125, 0), new Color(95, 209, 69));
+        lineChart.addLegend("Cost", new Color(186, 37, 37), new Color(241, 100, 120));
+        lineChart.addData(new ModelChart("January", new double[]{500, 200, 80, 89}));
+        lineChart.addData(new ModelChart("February", new double[]{600, 750, 90, 150}));
+        lineChart.addData(new ModelChart("March", new double[]{200, 350, 460, 900}));
+        lineChart.addData(new ModelChart("April", new double[]{480, 150, 750, 700}));
+        lineChart.addData(new ModelChart("May", new double[]{350, 540, 300, 150}));
+        lineChart.addData(new ModelChart("June", new double[]{190, 280, 81, 200}));
+     }
+
+    private void printItBuscador(DocumentEvent documentEvent) {
+        DocumentEvent.EventType type = documentEvent.getType();
+
+        if (type.equals(DocumentEvent.EventType.CHANGE))
+        {
+            txtEjemploJTextFieldChangedBuscador();
+        }
+        else if (type.equals(DocumentEvent.EventType.INSERT))
+        {
+                        txtEjemploJTextFieldChangedBuscador();
+
+        }
+        else if (type.equals(DocumentEvent.EventType.REMOVE))
+        {
+                        txtEjemploJTextFieldChangedBuscador();
+
+        }
+    }
+
+    private void txtEjemploJTextFieldChangedBuscador()
+    {
+        switch (txtBuscar.getText())
+        {
+            case "Citas":
+                jPanel12.removeAll();
+                cargarGraficoCitas();
+                break;
+            case "Pacientes":
+                jPanel12.removeAll();
+                cargarGraficoPacientes();
+                break;
+            case "Empleados":
+                jPanel12.removeAll();
+                cargarGraficoEmpleados();
+            default:
+                System.out.println("nada");
+                break;
+        }
+    }
 
     /**
      * This method is called from within the constructor to initialize the form.
@@ -283,6 +452,8 @@ public class PHome extends javax.swing.JPanel {
         lblBienvenida = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         txtcambioTamanio = new javax.swing.JTextField();
+        jPanel12 = new javax.swing.JPanel();
+        lblTituloGrafico = new javax.swing.JLabel();
         Contenedor2 = new javax.swing.JPanel();
         jPanel3 = new javax.swing.JPanel();
         lblAgendaDia = new javax.swing.JLabel();
@@ -370,6 +541,15 @@ public class PHome extends javax.swing.JPanel {
         txtcambioTamanio.setEditable(false);
         txtcambioTamanio.setText("jTextField1");
 
+        jPanel12.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel12.setLayout(new java.awt.BorderLayout());
+
+        lblTituloGrafico.setForeground(new java.awt.Color(0, 0, 0));
+        lblTituloGrafico.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        lblTituloGrafico.setText("Titulo del grafico");
+        lblTituloGrafico.setVerticalAlignment(javax.swing.SwingConstants.BOTTOM);
+        lblTituloGrafico.setPreferredSize(new java.awt.Dimension(79, 25));
+
         javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
         jPanel1.setLayout(jPanel1Layout);
         jPanel1Layout.setHorizontalGroup(
@@ -378,26 +558,38 @@ public class PHome extends javax.swing.JPanel {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(30, 30, 30)
-                        .addComponent(lblBienvenida, javax.swing.GroupLayout.DEFAULT_SIZE, 608, Short.MAX_VALUE))
+                        .addComponent(lblBienvenida, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
+                        .addComponent(jLabel2, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addGap(294, 294, 294)
+                                .addComponent(txtcambioTamanio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addContainerGap()
+                                .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, 611, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addGap(0, 15, Short.MAX_VALUE)))
                 .addContainerGap())
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(294, 294, 294)
-                .addComponent(txtcambioTamanio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap()
+                .addComponent(lblTituloGrafico, javax.swing.GroupLayout.PREFERRED_SIZE, 611, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         jPanel1Layout.setVerticalGroup(
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(jPanel1Layout.createSequentialGroup()
-                .addGap(29, 29, 29)
+                .addContainerGap()
                 .addComponent(lblBienvenida, javax.swing.GroupLayout.PREFERRED_SIZE, 42, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(39, 39, 39)
+                .addGap(23, 23, 23)
                 .addComponent(jLabel2)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 288, Short.MAX_VALUE)
-                .addComponent(txtcambioTamanio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap())
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 25, Short.MAX_VALUE)
+                .addComponent(lblTituloGrafico, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jPanel12, javax.swing.GroupLayout.PREFERRED_SIZE, 271, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(txtcambioTamanio, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
         );
 
         jPanel2.add(jPanel1, java.awt.BorderLayout.CENTER);
@@ -606,6 +798,7 @@ public class PHome extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel10;
     private javax.swing.JPanel jPanel11;
+    private javax.swing.JPanel jPanel12;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
@@ -616,6 +809,7 @@ public class PHome extends javax.swing.JPanel {
     private javax.swing.JPanel jPanel9;
     private javax.swing.JLabel lblAgendaDia;
     private javax.swing.JLabel lblBienvenida;
+    private javax.swing.JLabel lblTituloGrafico;
     private OtrasClases.PanelRedondeado panelRedondeado1;
     private OtrasClases.PanelRedondeado panelRedondeado2;
     private OtrasClases.PanelRedondeado panelRedondeado3;

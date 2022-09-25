@@ -15,7 +15,7 @@ import java.sql.ResultSet;
  */
 public class CLogin {
     private MLogin loginM= new MLogin();
-    private String usuario;
+    public static String usuario;
     private String clave;
     private int intentos;
     

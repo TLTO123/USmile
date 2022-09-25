@@ -26,7 +26,7 @@ public class PMenuEmpleados extends javax.swing.JPanel {
      */
     public PMenuEmpleados() {
         initComponents();
-        txtcambioTamanio.setText("Uhlelo");
+        txtcambioTamanio.setText("Uhlelo2");
         tipoFuente = new Fuentes();
         btnEmpleado.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
         btnDentista.setFont(tipoFuente.fuente(tipoFuente.Inter, 1, 16));
@@ -38,10 +38,9 @@ public class PMenuEmpleados extends javax.swing.JPanel {
     
     public PMenuEmpleados(int tamanio){
         initComponents();
-        txtcambioTamanio.setText("Uhlelo2");
+        txtcambioTamanio.setText("Uhlelo");
         tipoFuente = new Fuentes();
         setJTexFieldChanged(txtcambioTamanio);
-        tamanioPequenio();
         menu=true;
         txtcambioTamanio.setVisible(false);
     }
@@ -137,7 +136,6 @@ public class PMenuEmpleados extends javax.swing.JPanel {
 
         Contenedor = new javax.swing.JPanel();
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
         txtcambioTamanio = new javax.swing.JTextField();
         jPanel2 = new javax.swing.JPanel();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
@@ -160,15 +158,6 @@ public class PMenuEmpleados extends javax.swing.JPanel {
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
         jPanel1.setPreferredSize(new java.awt.Dimension(1134, 60));
         jPanel1.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 15, 15));
-
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/flechaAtras.png"))); // NOI18N
-        jLabel1.setCursor(new java.awt.Cursor(java.awt.Cursor.DEFAULT_CURSOR));
-        jLabel1.addMouseListener(new java.awt.event.MouseAdapter() {
-            public void mouseClicked(java.awt.event.MouseEvent evt) {
-                jLabel1MouseClicked(evt);
-            }
-        });
-        jPanel1.add(jLabel1);
 
         txtcambioTamanio.setText("jTextField1");
         jPanel1.add(txtcambioTamanio);
@@ -271,11 +260,6 @@ public class PMenuEmpleados extends javax.swing.JPanel {
         add(Contenedor, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
-    private void jLabel1MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel1MouseClicked
-        // TODO add your handling code here:
-        new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PHome());
-    }//GEN-LAST:event_jLabel1MouseClicked
-
     private void btnEmpleadoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEmpleadoActionPerformed
         // TODO add your handling code here:
         new CambiaPanel(FrmPrincipal.ContenedorPaneles, new Paneles.PEmpleados());
@@ -297,7 +281,6 @@ public class PMenuEmpleados extends javax.swing.JPanel {
     private javax.swing.JPanel Contenedor;
     private OtrasClases.BotonPersonalizado btnDentista;
     private OtrasClases.BotonPersonalizado btnEmpleado;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JPanel jPanel1;

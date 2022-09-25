@@ -55,6 +55,8 @@ public class PExpedientes extends javax.swing.JPanel {
     public PExpedientes() {
         initComponents();
         fuentes();
+        CargarComboGeneros();
+        CargarComboPatologias();
     }
     
     void fuentes(){
@@ -468,6 +470,7 @@ public class PExpedientes extends javax.swing.JPanel {
         panelRedondeado2.setLayout(null);
 
         cmbPatologia.setBackground(new java.awt.Color(227, 209, 232));
+        cmbPatologia.setForeground(new java.awt.Color(132, 116, 161));
         cmbPatologia.setLabeText("");
         cmbPatologia.setPreferredSize(new java.awt.Dimension(200, 34));
         cmbPatologia.addItemListener(new java.awt.event.ItemListener() {
