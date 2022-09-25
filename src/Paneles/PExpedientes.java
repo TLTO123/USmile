@@ -12,6 +12,7 @@ import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import Vista.FrmLogin;
 import Vista.FrmPaciente;
+import Vista.FrmPrimerUso;
 import Vista.FrmPrincipal;
 import java.awt.Font;
 import java.awt.event.ItemEvent;
@@ -134,7 +135,7 @@ public class PExpedientes extends javax.swing.JPanel {
      */
     void guardarExpediente() {
         CExpediente expediente = new CExpediente();
-        FrmPrincipal principal = new FrmPrincipal();
+        FrmPrimerUso principal = new FrmPrimerUso();
         if (cmbPatologia.getSelectedIndex() == 0 || txtReceta.getText().isEmpty()) {
             NotificacionError error = new NotificacionError(principal, true);
             error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
@@ -387,30 +388,35 @@ public class PExpedientes extends javax.swing.JPanel {
 
         txtNombres.setBackground(new java.awt.Color(200, 240, 239));
         txtNombres.setForeground(new java.awt.Color(47, 186, 181));
+        txtNombres.setEnabled(false);
         txtNombres.setPreferredSize(new java.awt.Dimension(180, 38));
         panelRedondeado4.add(txtNombres);
         txtNombres.setBounds(30, 50, 180, 38);
 
         txtApellidos.setBackground(new java.awt.Color(200, 240, 239));
         txtApellidos.setForeground(new java.awt.Color(47, 186, 181));
+        txtApellidos.setEnabled(false);
         txtApellidos.setPreferredSize(new java.awt.Dimension(180, 38));
         panelRedondeado4.add(txtApellidos);
         txtApellidos.setBounds(235, 50, 180, 38);
 
         txtParentesco.setBackground(new java.awt.Color(200, 240, 239));
         txtParentesco.setForeground(new java.awt.Color(47, 186, 181));
+        txtParentesco.setEnabled(false);
         txtParentesco.setPreferredSize(new java.awt.Dimension(180, 38));
         panelRedondeado4.add(txtParentesco);
         txtParentesco.setBounds(440, 50, 180, 38);
 
         txtDUI.setBackground(new java.awt.Color(200, 240, 239));
         txtDUI.setForeground(new java.awt.Color(47, 186, 181));
+        txtDUI.setEnabled(false);
         txtDUI.setPreferredSize(new java.awt.Dimension(180, 38));
         panelRedondeado4.add(txtDUI);
         txtDUI.setBounds(235, 138, 180, 38);
 
         txtNPaciente.setBackground(new java.awt.Color(200, 240, 239));
         txtNPaciente.setForeground(new java.awt.Color(47, 186, 181));
+        txtNPaciente.setEnabled(false);
         txtNPaciente.setPreferredSize(new java.awt.Dimension(180, 38));
         panelRedondeado4.add(txtNPaciente);
         txtNPaciente.setBounds(440, 138, 180, 38);
@@ -432,6 +438,7 @@ public class PExpedientes extends javax.swing.JPanel {
 
         cmbGenero.setBackground(new java.awt.Color(200, 240, 239));
         cmbGenero.setForeground(new java.awt.Color(47, 185, 180));
+        cmbGenero.setEnabled(false);
         cmbGenero.setLabeText("");
         cmbGenero.setPreferredSize(new java.awt.Dimension(200, 34));
         cmbGenero.addItemListener(new java.awt.event.ItemListener() {
@@ -547,6 +554,7 @@ public class PExpedientes extends javax.swing.JPanel {
 
     private void btnVerResponsableActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnVerResponsableActionPerformed
         // TODO add your handling code here:
+        
     }//GEN-LAST:event_btnVerResponsableActionPerformed
 
     private void cmbGeneroItemStateChanged(java.awt.event.ItemEvent evt) {//GEN-FIRST:event_cmbGeneroItemStateChanged

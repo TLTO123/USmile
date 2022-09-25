@@ -38,7 +38,6 @@ public class PAcercaDe extends javax.swing.JPanel {
 "\n" +
 "-Mejorar notablemente tiempos de servicio de los principales procesos que se manejan actualmente en la clínica.");
         jLabel16.setUI(MultiLineLabelUI.labelUI);
-
     }
     
     void fuentes(){
