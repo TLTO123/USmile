@@ -272,7 +272,7 @@ public class FrmPrincipal extends javax.swing.JFrame {
             case 9:
                 obtenerCargoPequenio();
                 iconLabels(jLabel4, "/Imagenes/Rectangle 57_1.png");
-                iconLabels(iconAcercaDe, "/Imagenes/information-circle azulP.png");
+                iconLabels(iconAcercaDe,"/Imagenes/information-circle azulP.png");
                 iconLabels(jLabel24, "/Imagenes/exit (1).png");
             default:
                 obtenerCargoPequenio();
@@ -510,14 +510,14 @@ public class FrmPrincipal extends javax.swing.JFrame {
                     case 1:
                         iconLabels(iconPacientes, "/Imagenes/Rectangle 24_1.png");
                         iconLabels(iconExpedientes, "/Imagenes/Rectangle 28_1.png");
-                        iconLabels(iconHome, "/Imagenes/Rectangle 47Blanco.png");
                         iconLabels(iconAgenda, "/Imagenes/Rectangle 50_1.png");
                         iconLabels(iconConsultas, "/Imagenes/Rectangle 43_1.png");
                         iconLabels(iconFacturas, "/Imagenes/cart.png");
+                        iconLabels(iconHome, "/Imagenes/Rectangle 47Blanco.png");
                         iconLabels(iconConfig, "/Imagenes/Rectangle 52_1.png");
-                        iconLabels(iconAcercaDe, "/Imagenes/information-circle blancoP.png");
                         iconLabels(iconEmpleados, "/Imagenes/Rectangle 48_1.png");
                         iconLabels(iconUsuarios, "/Imagenes/Rectangle 51_1.png");
+                        iconLabels(iconAcercaDe, "/Imagenes/information-circle blancoP.png");
                         break;
                     case 2:
                         iconLabels(iconPacientes, "/Imagenes/Rectangle 24_1.png");
@@ -1786,6 +1786,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         CerrarSesionAzul();
         ConfiguracionAzul();
+        new CambiaPanel(ContenedorPaneles, new Paneles.PAcercaDe());
+        PanelSuperiorBlanco();
         menuSeleccion=9;
     }//GEN-LAST:event_AcercaDeMouseClicked
 
