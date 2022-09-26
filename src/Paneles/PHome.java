@@ -82,6 +82,7 @@ public class PHome extends javax.swing.JPanel {
         init();
         lblBienvenida.setText("Bienvenido "+clogin.getUsuario());
 //        cargarGraficoCitas();
+       cargarGraficoEmpleados();
     }
     
     public PHome(int tamanio){

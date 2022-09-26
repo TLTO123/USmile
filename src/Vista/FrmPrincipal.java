@@ -1734,6 +1734,8 @@ public class FrmPrincipal extends javax.swing.JFrame {
         UsuariosAzul();
         CerrarSesionAzul();
         AcercaDeAzul();
+        new CambiaPanel(ContenedorPaneles, new Paneles.PConfiguracion());
+        PanelSuperiorBlanco();
         menuSeleccion=8;
     }//GEN-LAST:event_ConfiguracionMouseClicked
 

@@ -13,6 +13,9 @@ import java.awt.Rectangle;
 import java.awt.Shape;
 import java.awt.Toolkit;
 import java.awt.geom.RoundRectangle2D;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
+
 
 
 /**
@@ -24,6 +27,7 @@ public class FrmPrimerUso extends javax.swing.JFrame {
      public boolean restaurarPantalla = false;
      private boolean colorContenedorAzul = true;
      int param;
+     public Clip clip;
      
     /**
      * Creates new form FrmPrimerUso
@@ -35,6 +39,7 @@ public class FrmPrimerUso extends javax.swing.JFrame {
         Shape forma = new RoundRectangle2D.Double(0, 0, this.getBounds().width, this.getBounds().height, 27, 27);
         this.setShape(forma);
         param=6;
+        sonido("PrimerUso1");
     }
     
     public FrmPrimerUso(int i){
@@ -43,6 +48,11 @@ public class FrmPrimerUso extends javax.swing.JFrame {
         Shape forma = new RoundRectangle2D.Double(0, 0, this.getBounds().width, this.getBounds().height, 27, 27);
         this.setShape(forma);
         param=i;
+         sonido("PrimerUso1");
+    }
+    
+    public FrmPrimerUso(String a){
+        initComponents();
     }
 
     @Override
@@ -50,7 +60,19 @@ public class FrmPrimerUso extends javax.swing.JFrame {
         Image retValue = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("imagenes/logo U-Smile (2).png"));
         return retValue;
     }
-
+    
+    void sonido(String ruta){
+        try
+        {
+            clip=AudioSystem.getClip();
+            clip.open(AudioSystem.getAudioInputStream(getClass().getResource("/Audios/"+ruta+".wav")));
+            clip.start();
+        } catch (Exception e)
+        {
+            System.out.println("error");
+        }
+    }
+    
     public void extender() {
         GraphicsEnvironment env
                 = GraphicsEnvironment.getLocalGraphicsEnvironment();
@@ -360,6 +382,7 @@ public class FrmPrimerUso extends javax.swing.JFrame {
 
     private void btnComenzarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnComenzarActionPerformed
         // TODO add your handling code here:
+        clip.stop();
         switch (param+ClaseMain.existenciaDatos())
         {
             /*Conexion existente*/

@@ -158,7 +158,7 @@ public class PAcercaDe extends javax.swing.JPanel {
         jPanel8.setBackground(new java.awt.Color(255, 255, 255));
         jPanel8.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 20));
 
-        panelRedondeado1.setBackground(new java.awt.Color(204, 171, 216));
+        panelRedondeado1.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado1.setToolTipText("");
         panelRedondeado1.setPreferredSize(new java.awt.Dimension(1000, 130));
         panelRedondeado1.setRoundBottomLeft(50);
@@ -167,7 +167,7 @@ public class PAcercaDe extends javax.swing.JPanel {
         panelRedondeado1.setRoundTopRight(50);
         panelRedondeado1.setLayout(new java.awt.BorderLayout());
 
-        panelRedondeado3.setBackground(new java.awt.Color(204, 171, 216));
+        panelRedondeado3.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado3.setRoundBottomLeft(50);
         panelRedondeado3.setRoundTopLeft(50);
 
@@ -184,7 +184,7 @@ public class PAcercaDe extends javax.swing.JPanel {
 
         panelRedondeado1.add(panelRedondeado3, java.awt.BorderLayout.LINE_START);
 
-        panelRedondeado4.setBackground(new java.awt.Color(204, 171, 216));
+        panelRedondeado4.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado4.setRoundBottomRight(50);
         panelRedondeado4.setRoundTopRight(50);
 
@@ -223,7 +223,7 @@ public class PAcercaDe extends javax.swing.JPanel {
         jPanel9.setBackground(new java.awt.Color(255, 255, 255));
         jPanel9.setLayout(new java.awt.FlowLayout(java.awt.FlowLayout.CENTER, 5, 20));
 
-        panelRedondeado2.setBackground(new java.awt.Color(204, 171, 216));
+        panelRedondeado2.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado2.setPreferredSize(new java.awt.Dimension(1000, 130));
         panelRedondeado2.setRoundBottomLeft(50);
         panelRedondeado2.setRoundBottomRight(50);
@@ -231,7 +231,7 @@ public class PAcercaDe extends javax.swing.JPanel {
         panelRedondeado2.setRoundTopRight(50);
         panelRedondeado2.setLayout(new java.awt.BorderLayout());
 
-        panelRedondeado5.setBackground(new java.awt.Color(204, 171, 216));
+        panelRedondeado5.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado5.setRoundBottomLeft(50);
         panelRedondeado5.setRoundTopLeft(50);
 
@@ -248,7 +248,7 @@ public class PAcercaDe extends javax.swing.JPanel {
 
         panelRedondeado2.add(panelRedondeado5, java.awt.BorderLayout.LINE_START);
 
-        panelRedondeado6.setBackground(new java.awt.Color(204, 171, 216));
+        panelRedondeado6.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado6.setRoundBottomRight(50);
         panelRedondeado6.setRoundTopRight(50);
 

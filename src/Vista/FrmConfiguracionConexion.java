@@ -22,6 +22,8 @@ import java.nio.file.LinkOption;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.util.Scanner;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import jnafilechooser.api.JnaFileChooser;
 
 /**
@@ -34,6 +36,7 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
      * Creates new form FrmConfiguracionConexion
      */
     public String ruta;
+    Clip clip;
 
     public FrmConfiguracionConexion() {
         initComponents();
@@ -41,6 +44,7 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
         Shape forma = new RoundRectangle2D.Double(0, 0, this.getBounds().width, this.getBounds().height, 27, 27);
         txtPassword.setEchoChar('•');
         this.setShape(forma);
+        sonido("PrimerUso2");
     }
     
     String valor = "";
@@ -49,6 +53,18 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
     public Image getIconImage() {
         Image retValue = Toolkit.getDefaultToolkit().getImage(ClassLoader.getSystemResource("imagenes/logo U-Smile (2).png"));
         return retValue;
+    }
+    
+    void sonido(String ruta){
+        try
+        {
+            clip=AudioSystem.getClip();
+            clip.open(AudioSystem.getAudioInputStream(getClass().getResource("/Audios/"+ruta+".wav")));
+            clip.start();
+        } catch (Exception e)
+        {
+            System.out.println("error");
+        }
     }
     
     public static void LeerArchivo(){
@@ -418,6 +434,7 @@ public class FrmConfiguracionConexion extends javax.swing.JFrame {
 
     private void jPanel3MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jPanel3MouseClicked
         // TODO add your handling code here: 
+        clip.stop();
         this.setVisible(false);
     }//GEN-LAST:event_jPanel3MouseClicked
 

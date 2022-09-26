@@ -22,6 +22,8 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.logging.Level;
 import java.util.logging.Logger;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.Clip;
 import javax.swing.DefaultComboBoxModel;
 import javax.swing.ImageIcon;
 import javax.swing.JFileChooser;
@@ -41,6 +43,7 @@ public class PPrimerUso1 extends javax.swing.JPanel {
     private int TipoEmpresa;
     private boolean disabled=true;
     DefaultComboBoxModel<String> modelocombo;
+    Clip clip;
     
     /**
      * Creates new form PPrimerUso1
@@ -56,6 +59,19 @@ public class PPrimerUso1 extends javax.swing.JPanel {
                 } catch (ClassNotFoundException | InstantiationException | IllegalAccessException | UnsupportedLookAndFeelException ex) {
                     Logger.getLogger(FrmPrimerUso.class.getName()).log(Level.SEVERE, null, ex);
                 }
+        sonido("PrimerUso3");
+    }
+    
+    void sonido(String ruta){
+        try
+        {
+            clip=AudioSystem.getClip();
+            clip.open(AudioSystem.getAudioInputStream(getClass().getResource("/Audios/"+ruta+".wav")));
+            clip.start();
+        } catch (Exception e)
+        {
+            System.out.println("error");
+        }
     }
         
     void textPrompt(){
