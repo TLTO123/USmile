@@ -6,6 +6,7 @@ package Paneles;
 
 import Controlador.CLogin;
 import OtrasClases.Fuentes;
+import OtrasClases.MultiLineLabelUI;
 import Vista.FrmLogin;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
@@ -37,6 +38,9 @@ public class PConfiguracion extends javax.swing.JPanel {
         fuentes();
         jLabel2.setText("Bienvenido, "+login.getUsuario());
         cargarImagenUser();
+        jLabel5.setUI(MultiLineLabelUI.labelUI);
+        jLabel8.setUI(MultiLineLabelUI.labelUI);
+        jLabel10.setUI(MultiLineLabelUI.labelUI);
     }
     
     void fuentes(){
@@ -44,6 +48,12 @@ public class PConfiguracion extends javax.swing.JPanel {
         jLabel1.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 28));
         jLabel2.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 20));
         jLabel3.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));
+        jLabel4.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 20));
+        jLabel5.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));
+        jLabel7.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 20));
+        jLabel8.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));
+        jLabel10.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 17));
+        jLabel9.setFont(tipoFuente.fuente(tipoFuente.Inter, 0, 20));
     }
     
      public void cargarImagenUser(){
@@ -90,12 +100,19 @@ public class PConfiguracion extends javax.swing.JPanel {
         jPanel8 = new javax.swing.JPanel();
         panelRedondeado1 = new OtrasClases.PanelRedondeado();
         panelRedondeado4 = new OtrasClases.PanelRedondeado();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
         panelRedondeado7 = new OtrasClases.PanelRedondeado();
+        jLabel6 = new javax.swing.JLabel();
         panelRedondeado2 = new OtrasClases.PanelRedondeado();
         panelRedondeado5 = new OtrasClases.PanelRedondeado();
+        jLabel7 = new javax.swing.JLabel();
+        jLabel8 = new javax.swing.JLabel();
         panelRedondeado8 = new OtrasClases.PanelRedondeado();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
         panelRedondeado6 = new OtrasClases.PanelRedondeado();
+        jLabel9 = new javax.swing.JLabel();
+        jLabel10 = new javax.swing.JLabel();
         panelRedondeado9 = new OtrasClases.PanelRedondeado();
 
         setLayout(new java.awt.BorderLayout());
@@ -178,34 +195,30 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado4.setPreferredSize(new java.awt.Dimension(275, 175));
         panelRedondeado4.setRoundBottomLeft(50);
         panelRedondeado4.setRoundTopLeft(50);
+        panelRedondeado4.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado4Layout = new javax.swing.GroupLayout(panelRedondeado4);
-        panelRedondeado4.setLayout(panelRedondeado4Layout);
-        panelRedondeado4Layout.setHorizontalGroup(
-            panelRedondeado4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 275, Short.MAX_VALUE)
-        );
-        panelRedondeado4Layout.setVerticalGroup(
-            panelRedondeado4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 175, Short.MAX_VALUE)
-        );
+        jLabel4.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel4.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel4.setText("Eliminar usuario");
+        jLabel4.setPreferredSize(new java.awt.Dimension(34, 50));
+        panelRedondeado4.add(jLabel4, java.awt.BorderLayout.PAGE_START);
+
+        jLabel5.setForeground(new java.awt.Color(95, 99, 104));
+        jLabel5.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel5.setText("Elimine su usuario de manera definitiva\n\n");
+        jLabel5.setPreferredSize(new java.awt.Dimension(240, 200));
+        panelRedondeado4.add(jLabel5, java.awt.BorderLayout.EAST);
 
         panelRedondeado1.add(panelRedondeado4, java.awt.BorderLayout.LINE_START);
 
         panelRedondeado7.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado7.setRoundBottomRight(50);
         panelRedondeado7.setRoundTopRight(50);
+        panelRedondeado7.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado7Layout = new javax.swing.GroupLayout(panelRedondeado7);
-        panelRedondeado7.setLayout(panelRedondeado7Layout);
-        panelRedondeado7Layout.setHorizontalGroup(
-            panelRedondeado7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 175, Short.MAX_VALUE)
-        );
-        panelRedondeado7Layout.setVerticalGroup(
-            panelRedondeado7Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 175, Short.MAX_VALUE)
-        );
+        jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/2444464.png"))); // NOI18N
+        panelRedondeado7.add(jLabel6, java.awt.BorderLayout.CENTER);
 
         panelRedondeado1.add(panelRedondeado7, java.awt.BorderLayout.CENTER);
 
@@ -223,17 +236,18 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado5.setPreferredSize(new java.awt.Dimension(275, 175));
         panelRedondeado5.setRoundBottomLeft(50);
         panelRedondeado5.setRoundTopLeft(50);
+        panelRedondeado5.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado5Layout = new javax.swing.GroupLayout(panelRedondeado5);
-        panelRedondeado5.setLayout(panelRedondeado5Layout);
-        panelRedondeado5Layout.setHorizontalGroup(
-            panelRedondeado5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 275, Short.MAX_VALUE)
-        );
-        panelRedondeado5Layout.setVerticalGroup(
-            panelRedondeado5Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 175, Short.MAX_VALUE)
-        );
+        jLabel7.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel7.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel7.setText("Pregunta de seguridad");
+        jLabel7.setPreferredSize(new java.awt.Dimension(34, 50));
+        panelRedondeado5.add(jLabel7, java.awt.BorderLayout.PAGE_START);
+
+        jLabel8.setForeground(new java.awt.Color(95, 99, 104));
+        jLabel8.setText("Elija una pregunta de seguridad para responderla y establecer un nuevo método para recuperar su contraseña");
+        jLabel8.setPreferredSize(new java.awt.Dimension(240, 200));
+        panelRedondeado5.add(jLabel8, java.awt.BorderLayout.LINE_END);
 
         panelRedondeado2.add(panelRedondeado5, java.awt.BorderLayout.LINE_START);
 
@@ -268,17 +282,18 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado6.setPreferredSize(new java.awt.Dimension(650, 150));
         panelRedondeado6.setRoundBottomLeft(50);
         panelRedondeado6.setRoundTopLeft(50);
+        panelRedondeado6.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado6Layout = new javax.swing.GroupLayout(panelRedondeado6);
-        panelRedondeado6.setLayout(panelRedondeado6Layout);
-        panelRedondeado6Layout.setHorizontalGroup(
-            panelRedondeado6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 650, Short.MAX_VALUE)
-        );
-        panelRedondeado6Layout.setVerticalGroup(
-            panelRedondeado6Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 150, Short.MAX_VALUE)
-        );
+        jLabel9.setForeground(new java.awt.Color(0, 0, 0));
+        jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel9.setText("Cambia tu contraseña");
+        jLabel9.setPreferredSize(new java.awt.Dimension(34, 50));
+        panelRedondeado6.add(jLabel9, java.awt.BorderLayout.PAGE_START);
+
+        jLabel10.setForeground(new java.awt.Color(95, 99, 104));
+        jLabel10.setText("Cambia tu contraseña de tres formas distintas: a través de la intervención de un usuario administrador, por el envío de un codigo al correo electrónico del usuario y mediante una pregunta de seguridad establecida anteriormente por el usuario");
+        jLabel10.setPreferredSize(new java.awt.Dimension(550, 15));
+        panelRedondeado6.add(jLabel10, java.awt.BorderLayout.LINE_END);
 
         panelRedondeado3.add(panelRedondeado6, java.awt.BorderLayout.LINE_START);
 
@@ -314,8 +329,15 @@ public class PConfiguracion extends javax.swing.JPanel {
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private OtrasClases.ImagenUsuario fotoUsuario;
     private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel10;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JLabel jLabel7;
+    private javax.swing.JLabel jLabel8;
+    private javax.swing.JLabel jLabel9;
     private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
