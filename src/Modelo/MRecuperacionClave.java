@@ -8,6 +8,8 @@ package Modelo;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.sql.SQLException;
+import javax.swing.JOptionPane;
 
 /**
  *
@@ -85,6 +87,38 @@ public class MRecuperacionClave {
             return false;
         }
         
+    }
+    
+    public ResultSet cargarPregunta(Connection con){
+        try {
+             String query="SELECT * FROM TbPreguntasSeguridad";      
+             ps=con.prepareStatement(query);
+             ResultSet rs =ps.executeQuery();
+             return rs;
+        } catch (Exception e) {
+            return null;
+        }
+    }
+    
+    public boolean RegistrarPregunta(int id_pregunta, int id_usuario, String respuesta, Connection con) {
+        try {
+            String query = "INSERT INTO TbRespuestasPreguntaSeguridad VALUES (?,?,?)";
+            ps = con.prepareStatement(query);
+            ps.setInt(1, id_pregunta);
+            ps.setInt(2, id_usuario);
+            ps.setString(3, respuesta);
+            if (ps.executeUpdate() == 1) {
+                return true;
+            } else {
+                return false;
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(null, "Error al ingresar los datos de la consulta. " + e.toString());
+            return false;
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null, "Error crítico. " + ex.toString());
+            return false;
+        }
     }
     
 }

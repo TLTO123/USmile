@@ -215,7 +215,7 @@ public class PPacientes extends javax.swing.JPanel {
     void guardarPaciente() {
         
         int años = MayoriaEdad();
-        FrmPrimerUso pacientes = new FrmPrimerUso();
+        FrmPrimerUso pacientes = new FrmPrimerUso("Uhlelo");
         if (txtNombres.getText().isEmpty() || txtApellidos.getText().isEmpty() || txtTelefono.getText().isEmpty() || txtCorreo.getText().isEmpty() || txtDireccion.getText().isEmpty() || cmbGenero.getSelectedIndex()==0 || cmbEstadoCivil.getSelectedIndex()==0) {
 
             NotificacionError error = new NotificacionError(pacientes, true);
@@ -273,7 +273,7 @@ public class PPacientes extends javax.swing.JPanel {
  * is a void method where the selected data row update determinated fields or the entire row in the table patients.
  */
     public void ActualizarPacientes() {
-                FrmPrimerUso pacientes = new FrmPrimerUso();
+                FrmPrimerUso pacientes = new FrmPrimerUso("Uhlelo");
                 int años = MayoriaEdad();
         if ((txtNombres.getText().isEmpty() || txtApellidos.getText().isEmpty() || txtTelefono.getText().isEmpty() || txtCorreo.getText().isEmpty() || txtDUI.getText().isEmpty() || txtDireccion.getText().isEmpty())) {
             NotificacionError error = new NotificacionError(pacientes, true);
@@ -326,7 +326,7 @@ public class PPacientes extends javax.swing.JPanel {
      * is a void method that delete a record row from table patients by selecting the id
      */
     void EliminarPaciente(){
-        FrmPrimerUso pacientes = new FrmPrimerUso();
+        FrmPrimerUso pacientes = new FrmPrimerUso("Uhlelo");
         int años = MayoriaEdad();
         CPaciente pac = new CPaciente();
         CResponsables res = new CResponsables();
@@ -984,7 +984,7 @@ public class PPacientes extends javax.swing.JPanel {
     private void btnBuscarFotoActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnBuscarFotoActionPerformed
         // TODO add your handling code here:
         CPaciente paciente = new CPaciente();
-        FrmPrimerUso principal = new FrmPrimerUso();
+        FrmPrimerUso principal = new FrmPrimerUso("Uhlelo");
         JnaFileChooser fc = new JnaFileChooser();
         fc.setTitle("Buscar imagen");
         FileNameExtensionFilter fil = new FileNameExtensionFilter("JPG, PNG & GIF", "jpg", "png", "gif");

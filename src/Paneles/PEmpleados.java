@@ -45,7 +45,7 @@ public class PEmpleados extends javax.swing.JPanel {
     DefaultComboBoxModel<String> modelocombo;
     DefaultComboBoxModel<String> modelocombo2;
     CEmpleado empleado = new CEmpleado();
-    FrmPrimerUso principal = new FrmPrimerUso();
+    FrmPrimerUso principal = new FrmPrimerUso("Uhlelo");
      private byte[] icono;
      private List myArrayList;
     

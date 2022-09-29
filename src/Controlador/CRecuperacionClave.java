@@ -21,6 +21,11 @@ public class CRecuperacionClave {
     public String clave_admin;
     public String clave_r;
     public String correo;
+    
+    
+    public int id_usuario;
+    public int id_pregunta;
+    public String respuesta;
 
     public String getUsuario_admin() {
         return usuario_admin;
@@ -69,6 +74,30 @@ public class CRecuperacionClave {
     public void setcorreo(String correo) {
         this.correo = correo;
     }
+
+    public int getId_usuario() {
+        return id_usuario;
+    }
+
+    public void setId_usuario(int id_usuario) {
+        this.id_usuario = id_usuario;
+    }
+
+    public int getId_pregunta() {
+        return id_pregunta;
+    }
+
+    public void setId_pregunta(int id_pregunta) {
+        this.id_pregunta = id_pregunta;
+    }
+
+    public String getRespuesta() {
+        return respuesta;
+    }
+
+    public void setRespuesta(String respuesta) {
+        this.respuesta = respuesta;
+    }
     
     
     
@@ -90,6 +119,14 @@ public class CRecuperacionClave {
     
     public boolean actualizarUsuario(){
         return recuperacionModelo.ActualizarUsuario(usuario_r,clave_r, CConexion.getConnectionController());
+    }
+    
+    public ResultSet cargarPreguntaController(){
+        return recuperacionModelo.cargarPregunta(CConexion.getConnectionController());
+    }
+    
+    public boolean RegistrarPregunta(){
+        return recuperacionModelo.RegistrarPregunta(id_pregunta, id_usuario, respuesta, CConexion.getConnectionController());
     }
     
 }

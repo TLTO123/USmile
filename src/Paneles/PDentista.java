@@ -12,6 +12,7 @@ import OtrasClases.CambiaPanel;
 import OtrasClases.Fuentes;
 import OtrasClases.TextPrompt;
 import Vista.FrmEmpleados;
+import Vista.FrmPrimerUso;
 import Vista.FrmPrincipal;
 import java.awt.Dimension;
 import java.awt.Font;
@@ -359,7 +360,7 @@ public class PDentista extends javax.swing.JPanel {
      */ 
     void guardarDentista(){
         CEmpleado empleado = new CEmpleado();
-        FrmPrincipal principal = new FrmPrincipal();
+        FrmPrimerUso principal = new FrmPrimerUso("Uhlelo");
         if (txtNombres.getText().isEmpty()||txtApellidos.getText().isEmpty()||txtCorreo.getText().isEmpty()||txtDUI.getText().isEmpty()||cmbGenero.getSelectedIndex()==0||cmbEspecialidad.getSelectedIndex()==0||icono==null) {
             NotificacionError error = new NotificacionError(principal, true);
                  error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
@@ -402,7 +403,7 @@ public class PDentista extends javax.swing.JPanel {
      */
     void actualizarDentista(){
         CEmpleado empleado = new CEmpleado();
-        FrmPrincipal principal = new FrmPrincipal();
+        FrmPrimerUso principal = new FrmPrimerUso("Uhlelo");
         if (txtNombres.getText().isEmpty()||txtApellidos.getText().isEmpty()||txtCorreo.getText().isEmpty()||txtDUI.getText().isEmpty()||cmbGenero.getSelectedIndex()==0||cmbEspecialidad.getSelectedIndex()==0) {
             NotificacionError error = new NotificacionError(principal, true);
                  error.texto.setText("Existen campos vacíos favor llenar todos los campos.");
@@ -442,7 +443,7 @@ public class PDentista extends javax.swing.JPanel {
      * is a void method that delete a record row from table employees by selecting the id
      */
     void EliminarDentista(){
-        FrmPrincipal principal = new FrmPrincipal();
+        FrmPrimerUso principal = new FrmPrimerUso("Uhlelo");
         CEmpleado empleado = new CEmpleado();
         empleado.setId_emp(Integer.parseInt(lblID.getText()));
         boolean respuesta1= empleado.EliminarDetalleDentistaController();

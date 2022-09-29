@@ -20,7 +20,7 @@ import javax.swing.JOptionPane;
  */
 public class Mfactura {
 
-    FrmPrimerUso fac = new FrmPrimerUso();
+    FrmPrimerUso fac = new FrmPrimerUso("Uhlelo");
     private PreparedStatement ps;
 
     /**

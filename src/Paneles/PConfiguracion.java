@@ -7,7 +7,10 @@ package Paneles;
 import Controlador.CLogin;
 import OtrasClases.Fuentes;
 import OtrasClases.MultiLineLabelUI;
+import Vista.FrmEliminarUsuario;
 import Vista.FrmLogin;
+import Vista.FrmMenuRecuperacion;
+import Vista.FrmPreguntaSeguridad;
 import java.awt.image.BufferedImage;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
@@ -41,6 +44,7 @@ public class PConfiguracion extends javax.swing.JPanel {
         jLabel5.setUI(MultiLineLabelUI.labelUI);
         jLabel8.setUI(MultiLineLabelUI.labelUI);
         jLabel10.setUI(MultiLineLabelUI.labelUI);
+        FrmMenuRecuperacion.login=false;
     }
     
     void fuentes(){
@@ -109,11 +113,13 @@ public class PConfiguracion extends javax.swing.JPanel {
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
         panelRedondeado8 = new OtrasClases.PanelRedondeado();
+        jLabel11 = new javax.swing.JLabel();
         panelRedondeado3 = new OtrasClases.PanelRedondeado();
         panelRedondeado6 = new OtrasClases.PanelRedondeado();
         jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         panelRedondeado9 = new OtrasClases.PanelRedondeado();
+        jLabel12 = new javax.swing.JLabel();
 
         setLayout(new java.awt.BorderLayout());
 
@@ -195,6 +201,11 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado4.setPreferredSize(new java.awt.Dimension(275, 175));
         panelRedondeado4.setRoundBottomLeft(50);
         panelRedondeado4.setRoundTopLeft(50);
+        panelRedondeado4.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                panelRedondeado4MouseClicked(evt);
+            }
+        });
         panelRedondeado4.setLayout(new java.awt.BorderLayout());
 
         jLabel4.setForeground(new java.awt.Color(0, 0, 0));
@@ -217,7 +228,12 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado7.setLayout(new java.awt.BorderLayout());
 
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/2444464.png"))); // NOI18N
+        jLabel6.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/MicrosoftTeams-image (16).png"))); // NOI18N
+        jLabel6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel6MouseClicked(evt);
+            }
+        });
         panelRedondeado7.add(jLabel6, java.awt.BorderLayout.CENTER);
 
         panelRedondeado1.add(panelRedondeado7, java.awt.BorderLayout.CENTER);
@@ -236,6 +252,11 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado5.setPreferredSize(new java.awt.Dimension(275, 175));
         panelRedondeado5.setRoundBottomLeft(50);
         panelRedondeado5.setRoundTopLeft(50);
+        panelRedondeado5.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                panelRedondeado5MouseClicked(evt);
+            }
+        });
         panelRedondeado5.setLayout(new java.awt.BorderLayout());
 
         jLabel7.setForeground(new java.awt.Color(0, 0, 0));
@@ -254,17 +275,16 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado8.setBackground(new java.awt.Color(243, 235, 243));
         panelRedondeado8.setRoundBottomRight(50);
         panelRedondeado8.setRoundTopRight(50);
+        panelRedondeado8.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado8Layout = new javax.swing.GroupLayout(panelRedondeado8);
-        panelRedondeado8.setLayout(panelRedondeado8Layout);
-        panelRedondeado8Layout.setHorizontalGroup(
-            panelRedondeado8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 175, Short.MAX_VALUE)
-        );
-        panelRedondeado8Layout.setVerticalGroup(
-            panelRedondeado8Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 175, Short.MAX_VALUE)
-        );
+        jLabel11.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel11.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/MicrosoftTeams-image (17).png"))); // NOI18N
+        jLabel11.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel11MouseClicked(evt);
+            }
+        });
+        panelRedondeado8.add(jLabel11, java.awt.BorderLayout.CENTER);
 
         panelRedondeado2.add(panelRedondeado8, java.awt.BorderLayout.CENTER);
 
@@ -282,6 +302,11 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado6.setPreferredSize(new java.awt.Dimension(650, 150));
         panelRedondeado6.setRoundBottomLeft(50);
         panelRedondeado6.setRoundTopLeft(50);
+        panelRedondeado6.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                panelRedondeado6MouseClicked(evt);
+            }
+        });
         panelRedondeado6.setLayout(new java.awt.BorderLayout());
 
         jLabel9.setForeground(new java.awt.Color(0, 0, 0));
@@ -300,17 +325,16 @@ public class PConfiguracion extends javax.swing.JPanel {
         panelRedondeado9.setBackground(new java.awt.Color(224, 244, 243));
         panelRedondeado9.setRoundBottomRight(50);
         panelRedondeado9.setRoundTopRight(50);
+        panelRedondeado9.setLayout(new java.awt.BorderLayout());
 
-        javax.swing.GroupLayout panelRedondeado9Layout = new javax.swing.GroupLayout(panelRedondeado9);
-        panelRedondeado9.setLayout(panelRedondeado9Layout);
-        panelRedondeado9Layout.setHorizontalGroup(
-            panelRedondeado9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
-        panelRedondeado9Layout.setVerticalGroup(
-            panelRedondeado9Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 150, Short.MAX_VALUE)
-        );
+        jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+        jLabel12.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Imagenes/MicrosoftTeams-image (18).png"))); // NOI18N
+        jLabel12.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jLabel12MouseClicked(evt);
+            }
+        });
+        panelRedondeado9.add(jLabel12, java.awt.BorderLayout.CENTER);
 
         panelRedondeado3.add(panelRedondeado9, java.awt.BorderLayout.CENTER);
 
@@ -325,11 +349,49 @@ public class PConfiguracion extends javax.swing.JPanel {
         add(jPanel1, java.awt.BorderLayout.CENTER);
     }// </editor-fold>//GEN-END:initComponents
 
+    private void panelRedondeado6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelRedondeado6MouseClicked
+        // TODO add your handling code here:
+        FrmMenuRecuperacion recu = new FrmMenuRecuperacion();
+        recu.setVisible(true);
+    }//GEN-LAST:event_panelRedondeado6MouseClicked
+
+    private void jLabel12MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel12MouseClicked
+        // TODO add your handling code here:
+        FrmMenuRecuperacion recu = new FrmMenuRecuperacion();
+        recu.setVisible(true);
+    }//GEN-LAST:event_jLabel12MouseClicked
+
+    private void panelRedondeado4MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelRedondeado4MouseClicked
+        // TODO add your handling code here:
+        FrmEliminarUsuario eliminar = new FrmEliminarUsuario();
+        eliminar.setVisible(true);
+    }//GEN-LAST:event_panelRedondeado4MouseClicked
+
+    private void jLabel6MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel6MouseClicked
+        // TODO add your handling code here:
+        FrmEliminarUsuario eliminar = new FrmEliminarUsuario();
+        eliminar.setVisible(true);
+    }//GEN-LAST:event_jLabel6MouseClicked
+
+    private void panelRedondeado5MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_panelRedondeado5MouseClicked
+        // TODO add your handling code here:
+        FrmPreguntaSeguridad seguridad = new FrmPreguntaSeguridad();
+        seguridad.setVisible(true);
+    }//GEN-LAST:event_panelRedondeado5MouseClicked
+
+    private void jLabel11MouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jLabel11MouseClicked
+        // TODO add your handling code here:
+        FrmPreguntaSeguridad seguridad = new FrmPreguntaSeguridad();
+        seguridad.setVisible(true);
+    }//GEN-LAST:event_jLabel11MouseClicked
+
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private OtrasClases.ImagenUsuario fotoUsuario;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
+    private javax.swing.JLabel jLabel11;
+    private javax.swing.JLabel jLabel12;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;

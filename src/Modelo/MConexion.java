@@ -25,14 +25,13 @@ public class MConexion {
                     + "database = " + DB + ";"
                     + "user = " + User + ";"
                     + "password = " + Password + ";"
-                    + "loginTimeOut = 10";
+                    + "loginTimeOut = 90";
             con = DriverManager.getConnection(url);
             return con;
         } catch (SQLException e) {
             System.out.println(e.toString());
             return null;
         }
-        
        
     }
 

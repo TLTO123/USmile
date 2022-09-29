@@ -28,7 +28,7 @@ public class PConsultas extends javax.swing.JPanel {
 
        Fuentes tipoFuente;
        DefaultTableModel modelo;
-       FrmPrimerUso principal = new FrmPrimerUso();
+       FrmPrimerUso principal = new FrmPrimerUso("Uhlelo");
     
     /**
      * Creates new form PConsultas
@@ -135,7 +135,7 @@ public class PConsultas extends javax.swing.JPanel {
      * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table queries.
      */
     void guardarConsultas(){
-        FrmPrimerUso pacientes = new FrmPrimerUso();
+        FrmPrimerUso pacientes = new FrmPrimerUso("Uhlelo");
         if (txtMotivo.getText().isEmpty() || cmbCita.getSelectedIndex()==0 || cmbExpediente.getSelectedIndex()==0) {
             NotificacionError error = new NotificacionError(pacientes, true);
             error.CodigoError.setText("UH-E0025: ");
@@ -164,7 +164,7 @@ public class PConsultas extends javax.swing.JPanel {
      */
     void actualizarConsulta(){
         if (txtMotivo.getText().isEmpty() || cmbCita.getSelectedIndex()==0 || cmbExpediente.getSelectedIndex()==0) {
-            FrmPrimerUso consultas = new FrmPrimerUso();
+            FrmPrimerUso consultas = new FrmPrimerUso("Uhlelo");
             NotificacionError error = new NotificacionError(consultas, true);
             error.CodigoError.setText("UH-E0025: ");
             error.texto.setText("No se permiten campos vacíos, favor llenar todos los campos. ");

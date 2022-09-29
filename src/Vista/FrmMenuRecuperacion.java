@@ -20,7 +20,7 @@ import java.awt.geom.RoundRectangle2D;
  */
 public class FrmMenuRecuperacion extends javax.swing.JFrame {
       public static int panel=0;
-    
+     public static boolean login;
     
     /**
      * Creates new form FrmMenuRecuperacion
@@ -117,9 +117,14 @@ public class FrmMenuRecuperacion extends javax.swing.JFrame {
         // TODO add your handling code here:
         switch (panel) {
             case 0:
-                FrmLogin login = new FrmLogin();
-                login.setVisible(true);                
-                this.dispose();
+                if (login==true)
+                {
+                    FrmLogin login = new FrmLogin();
+                    login.setVisible(true);                
+                    this.dispose();
+                }else{
+                    this.dispose();
+                }
                 break;
             case 1:
                 PIntervencionAdmin.jTextField1.setText("XD");

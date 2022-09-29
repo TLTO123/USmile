@@ -154,7 +154,7 @@ public class PFacturas extends javax.swing.JPanel {
      * is a void method that loads data for the table "tbcitas" wich show the entire information of each query.
      */
     final void CargarConsulta() {
-        FrmPrimerUso fac = new FrmPrimerUso();
+        FrmPrimerUso fac = new FrmPrimerUso("Uhlelo");
         Cfactura objfac = new Cfactura();
         myArrayList = new ArrayList();
         try {
@@ -186,7 +186,7 @@ public class PFacturas extends javax.swing.JPanel {
      * Is a void method that loads type of job into a combobox to select the required data 
      */
     final void CargarTipoTrabajo() {
-        FrmPrimerUso fac = new FrmPrimerUso();
+        FrmPrimerUso fac = new FrmPrimerUso("Uhlelo");
         Cfactura objfac2 = new Cfactura();
         myArrayList2 = new ArrayList();
         try {
@@ -218,7 +218,7 @@ public class PFacturas extends javax.swing.JPanel {
      * Is a void method that loads bills into a combobox to select the required data 
      */
     final void CargarFactura() {
-        FrmPrimerUso fac = new FrmPrimerUso();
+        FrmPrimerUso fac = new FrmPrimerUso("Uhlelo");
         Cfactura objfac2 = new Cfactura();
         myArrayList3 = new ArrayList();
         try {
@@ -247,7 +247,7 @@ public class PFacturas extends javax.swing.JPanel {
      * Is a void method that loads bill status into a combobox to select the required data 
      */
     final void CargarEstado() {
-        FrmPrimerUso fac1 = new FrmPrimerUso();
+        FrmPrimerUso fac1 = new FrmPrimerUso("Uhlelo");
         Cfactura objfac1 = new Cfactura();
         myArrayList1 = new ArrayList();
         try {
@@ -282,7 +282,7 @@ public class PFacturas extends javax.swing.JPanel {
      */
     void CrearFactura() {
         if (txtMonto.getText().trim().isEmpty()) {
-            FrmPrimerUso fac1 = new FrmPrimerUso();
+            FrmPrimerUso fac1 = new FrmPrimerUso("Uhlelo");
             NotificacionError error = new NotificacionError(fac1, true);
             error.CodigoError.setText("UH-E0025: ");
             error.texto.setText("Existen campos vacios, informacion incompleta");
@@ -299,13 +299,13 @@ public class PFacturas extends javax.swing.JPanel {
             add.setFecha_factura(fecha);
             boolean respuesta = add.FechaController();
             if (respuesta == true) {
-                FrmPrimerUso fac1 = new FrmPrimerUso();
+                FrmPrimerUso fac1 = new FrmPrimerUso("Uhlelo");
                 NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
                 gg.texto.setText("Factura generada exitosamente");
                 gg.setVisible(true);
                 limpiarCamposFactura();
             } else {
-                FrmPrimerUso fac2 = new FrmPrimerUso();
+                FrmPrimerUso fac2 = new FrmPrimerUso("Uhlelo");
                 NotificacionError error = new NotificacionError(fac2, true);
                 error.CodigoError.setText("UH-E0022: ");
                 error.texto.setText("Ocurrio un error al generar la factura");
@@ -340,7 +340,7 @@ public class PFacturas extends javax.swing.JPanel {
      */
     void CrearDetalleFactura() {
         if (txtCantidad.getText().trim().isEmpty() || txtTotalParcial.getText().trim().isEmpty()) {
-            FrmPrimerUso fac1 = new FrmPrimerUso();
+            FrmPrimerUso fac1 = new FrmPrimerUso("Uhlelo");
             NotificacionError error = new NotificacionError(fac1, true);
             error.CodigoError.setText("UH-E0025: ");
             error.texto.setText("Existen campos vacios, informacion incompleta");
@@ -357,14 +357,14 @@ public class PFacturas extends javax.swing.JPanel {
             add2.setTotal_parcial(total_parcial1);
             boolean respuesta2 = add2.DetalleFacturaControler();
             if (respuesta2 == true) {
-                FrmPrimerUso fac1 = new FrmPrimerUso();
+                FrmPrimerUso fac1 = new FrmPrimerUso("Uhlelo");
                 NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
                 gg.texto.setText("El detalle de la factura se a generado exitosamente");
                 gg.setVisible(true);
                 cargarTablaDetalle();
                 limpiarCamposDetalleFac();
             } else {
-                FrmPrimerUso fac2 = new FrmPrimerUso();
+                FrmPrimerUso fac2 = new FrmPrimerUso("Uhlelo");
                 NotificacionError error = new NotificacionError(fac2, true);
                 error.CodigoError.setText("UH-E0022: ");
                 error.texto.setText("Ocurrio un error al generar el detalle de la factura");
@@ -797,7 +797,7 @@ public class PFacturas extends javax.swing.JPanel {
     private void btnEliminarActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnEliminarActionPerformed
         // TODO add your handling code here:
         if (txtIDFactura.getText().trim().isEmpty()) {
-            FrmPrimerUso fac2 = new FrmPrimerUso();
+            FrmPrimerUso fac2 = new FrmPrimerUso("Uhlelo");
             NotificacionError error = new NotificacionError(fac2, true);
             error.CodigoError.setText("UH-E0022: ");
             error.texto.setText("Seleccione el registro");
@@ -807,7 +807,7 @@ public class PFacturas extends javax.swing.JPanel {
             objeliminar.setId_detalle_factura(Integer.parseInt(txtIDFactura.getText()));
             boolean valor = objeliminar.EliminarDetalleFactura();
             if (valor == true) {
-                FrmPrimerUso fac1 = new FrmPrimerUso();
+                FrmPrimerUso fac1 = new FrmPrimerUso("Uhlelo");
                 NotificacionCorrecta gg = new NotificacionCorrecta(fac1, true);
                 gg.texto.setText("El detalle de la factura se elimino exitosamente");
                 gg.setVisible(true);
@@ -815,7 +815,7 @@ public class PFacturas extends javax.swing.JPanel {
                 btnGuardar.setEnabled(true);
                  btnEliminar.setEnabled(false);
             }else{
-                FrmPrimerUso fac2 = new FrmPrimerUso();
+                FrmPrimerUso fac2 = new FrmPrimerUso("Uhlelo");
                 NotificacionError error = new NotificacionError(fac2, true);
                 error.CodigoError.setText("UH-E0022: ");
                 error.texto.setText("Ocurrio un error al eliminar el detalle de la factura");

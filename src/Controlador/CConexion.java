@@ -6,7 +6,6 @@
 package Controlador;
 
 import Modelo.MConexion;
-import Modelo.MConexionNG;
 import java.sql.Connection;
 
 /**
@@ -20,7 +19,4 @@ public class CConexion {
         return MConexion.getConnection(CConfiguracion.getIP(), CConfiguracion.getPort(), CConfiguracion.getDatabase(), CConfiguracion.getUser(), CConfiguracion.getPassword());
     }
     
-    public static Connection getConnection2(){
-        return MConexionNG.conectar(CConfiguracion.getUser(),CConfiguracion.getIP(), CConfiguracion.getPort(), CConfiguracion.getDatabase(), CConfiguracion.getPassword());
-    }
 }

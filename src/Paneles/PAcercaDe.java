@@ -58,7 +58,7 @@ public class PAcercaDe extends javax.swing.JPanel {
     void cargarFotos(JLabel label,String ruta){
                 ImageIcon imgi = new ImageIcon(getClass().getResource(ruta));
                  Image imgEscalada = imgi.getImage().getScaledInstance(200,
-                 150, Image.SCALE_SMOOTH);
+                 200, Image.SCALE_SMOOTH);
                  Icon iconoEscalado = new ImageIcon(imgEscalada);
                  label.setIcon(iconoEscalado);
     }

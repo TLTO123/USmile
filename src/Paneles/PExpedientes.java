@@ -135,7 +135,7 @@ public class PExpedientes extends javax.swing.JPanel {
      */
     void guardarExpediente() {
         CExpediente expediente = new CExpediente();
-        FrmPrimerUso principal = new FrmPrimerUso();
+        FrmPrimerUso principal = new FrmPrimerUso("Uhlelo");
         if (cmbPatologia.getSelectedIndex() == 0 || txtReceta.getText().isEmpty()) {
             NotificacionError error = new NotificacionError(principal, true);
             error.texto.setText("Existen campos vacíos favor llenar todos los campos.");

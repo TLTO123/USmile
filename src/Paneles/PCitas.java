@@ -13,7 +13,7 @@ import Notificaciones.NotificacionCorrecta;
 import Notificaciones.NotificacionError;
 import OtrasClases.TextPrompt;
 import Vista.FrmCitas;
-import Vista.FrmPrincipal;
+import Vista.FrmPrimerUso;
 import java.awt.event.ItemEvent;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -133,7 +133,7 @@ public class PCitas extends javax.swing.JPanel {
     public static int id_pac;
     public static int id_usuario;
     private Calendar c;
-    FrmPrincipal pacientes = new FrmPrincipal();
+    FrmPrimerUso pacientes = new FrmPrimerUso("Uhlelo");
     
     /**
      * is a void method where the writen data in each textfield and selected from each combobox is inserted into the table appointments.

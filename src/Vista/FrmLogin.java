@@ -50,7 +50,7 @@ public class FrmLogin extends javax.swing.JFrame {
         TextPrompt ph1 = new TextPrompt("Usuario", txtUsuario);
         TextPrompt ph2 = new TextPrompt("Contraseña", txtClave);
         txtClave.setEchoChar('•');
-        
+        FrmMenuRecuperacion.login=true;
     }
     
     @Override public Image getIconImage() {
